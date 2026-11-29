@@ -1,123 +1,152 @@
 # Przedpokój: ustalenia
 
 Oznaczenia wymiarów na rysunkach i w tabelach: TYLKO DUŻE LITERY.
-Założenia domyślne: `wspolne/zasady.md`; różnice zapisujemy tutaj. Pomiary: `pomiary.md`. Źródła: `zrodla/`.
+Założenia domyślne: `wspolne/zasady.md`; różnice zapisujemy tutaj. Pomiary: `pomiary.md`. Źródła: `zrodla/`. Audyt: `audyt/v1.md`.
 
 ## Pomieszczenie
 - Przedpokój A/P02 01 (rzut: `zrodla/rzut_z_zaznaczona_szafa.png`, szafa zaznaczona na zielono). Wymiary z rzutu poglądowe.
-- Szafa w narożniku między drzwiami łazienki D2 a pionem EI60, obok drzwi wejściowych DM1, ze zintegrowanym szezlongiem.
-  Część szafy zasłania rozdzielnicę: trzeba zapewnić do niej dostęp.
+- Szafa w narożniku między drzwiami łazienki D2 a pionem EI60, obok drzwi wejściowych DM1, ze zintegrowanym szezlongiem
+  oraz ukrytą komorą robota sprzątającego z funkcją mopowania (**MOVA Mobius 60**) na dole szafy wysokiej.
+  Część szafy nad szezlongiem zasłania rozdzielnicę: zapewniony pełny dostęp przez drzwi F2.
 - Układ modelu: ściana tylna (z = 0) = ściana z D2 i rozdzielnicą; ściana prawa (x = W) = ściana z DM1;
   pion w narożniku tylnej i prawej. Lewa i przednia ściana są umowne (przedpokój ciągnie się dalej).
   X w pomiarach od szczeliny D2; w modelu ta szczelina leży na x = XO = 1000.
-- D2 (łazienka) otwiera się do przedpokoju, zawiasy od strony szafy; otwarte skrzydło dochodzi do szezlonga.
-  Kolizja zaakceptowana, ta część ma pozostać użyteczna. DM1 otwiera się do środka, zawiasy po stronie dalszej od szafy.
-- Podłoga docelowa położona (płytki 60 × 60). Białe listwy przypodłogowe zostają, można je zdjąć, jeśli przeszkadzają.
-- Na czole pionu: domofon (na okrągłym zaczepie, kabel ze ściany) i włącznik światła.
+- D2 (łazienka) otwiera się do przedpokoju (`do ok. 91,4°`), zawiasy od strony szafy; otwarte skrzydło dochodzi do narożnika
+  szezlonga (nakleić przezroczysty odbojnik silikonowy na narożniku szezlonga; klamka na wysokości ok. 1000 mija głębię nad
+  siedziskiem bezkolizyjnie). DM1 otwiera się do środka, zawiasy po stronie dalszej od szafy.
+- Podłoga docelowa położona (płytki 60 × 60). Białe listwy przypodłogowe L 40 × 16 na ścianie tylnej za szafą (`X = 20–1100`)
+  oraz na lewym boku pionu EI60 zostają zdjęte / przycięte do krawędzi zabudowy.
+- Na czole pionu: domofon CAME (kabel ze ściany) i włącznik światła (puszka podtynkowa Ø60 pod dekielkiem malarskim —
+  przed wierceniem w `F6` zdjąć dekielek i zmierzyć rzeczywisty środek `WL1, WL2`).
 
-## Bryła (decyzje 2026-11-12)
+## Bryła i pionowość (aktualizacja po audycie v1, 2026-11-29)
 - Wzór: `zrodla/wzor_zabudowy.jpg` (szezlong z tapicerowanym siedziskiem, wysoka szafa do sufitu, zaślepka na pionie
-  z domofonem i włącznikiem, otwarta wnęka na buty u dołu). Wprowadzamy zmiany opisane niżej.
-- Szafa do sufitu. Montaż od góry (2026-11-12): najpierw korpusy górne (pawlacz PW, szafa góra SG) dopasowane do sufitu,
-  potem dolne wsuwane pod nie. Luz pod sufitem 1 (góra korpusów 2663, było 3 → 2661); między korpusem górnym a dolnym
-  luz 2 (schowany za frontami), fronty zachowują odstęp 3.
-- Fronty równo od sufitu (2026-11-12): góra frontów F3, F5 i zaślepki F6 na 2667, czyli 1 mm pod najniższym punktem
-  sufitu w linii frontów (HF 2668; sufit tam 2668–2671, szczelina 1–4). Korpusy górne kończą się na 2663 (H 2664 przy ścianie),
-  fronty wystają nad korpus 4 mm.
-- Korpusy szafy i pawlacza: głębokość 775. Front w jednej płaszczyźnie z zaślepką na pionie (z = 795).
-  W modelu korpusy odsunięte od ściany o 2 (przy podłodze); pion przy suficie wystaje do 783, więc u góry użytkownik
-  dokłada dystans (do 8), żeby całość licowała się z licem pionu.
-- Fronty bez uchwytów, otwierane TIP-ON. Fronty na razie białe; kolor do decyzji.
-- Fronty = wymiar korpusu minus 3 mm: 3 mm odstępu między frontami i między frontem a zaślepką.
-- Otwarta wnęka na buty 0–177 pod szezlongiem i pod szafą; fronty nad wnęką kończą się równo z jej krawędzią.
+  z domofonem i włącznikiem, otwarta wnęka u dołu na wysokość 177 mm).
+- **Idealna pionowość względem pochylonego pionu `EI60` (`B = 777` przy podłodze → `BG = 783` przy suficie, `PP-P1-06`):**
+  wszystkie korpusy `SZ`, `PW`, `SD`, `SG` (głębokość `KD = 775`) ustawione są **idealnie w pionie** na stałym odsunięciu
+  **`ODS = 8 mm`** od ściany tylnej (`przód korpusów ZK = 783 mm`, równo z górą pionu `BG = 783 mm`). Dzięki temu ciężka
+  wysuwana taca i szuflady pracują poziomo, a między frontami `F4` i `F5` nie ma uskoku. Zaślepka `F6` na pionie `EI60`
+  jest wyprowadzana do pionu warstwą kleju MS Polimer + twardych podkładek dystansowych u dołu (`~8 mm` u dołu → `~2 mm` u góry)
+  i licowana do rzeczywistej płaszczyzny zamkniętych frontów ze spoczynkową szczeliną `TIP-ON` (`+2,5..3,0 mm`, czyli `z ≈ 803,5–804`).
+- **Bezpieczny luz pod sufitem `LUZG = 4 mm` (`PP-P1-02`):** najniższy punkt sufitu w pokoju to `H = 2664` (`w linii frontów HF = 2668–2671`).
+  Góra korpusów górnych `PW` i `SG` kończy się na **`YT = 2660`**, a góra frontów `F3`, `F5` i zaślepki `F6` na **`YFT = 2661`**
+  — gwarantuje to min. `3 mm` luzu na całym łuku otwierania skrzydeł (do `z = 1358`) oraz równą szczelinę cieniową `7–10 mm` przy suficie.
+- **Ślizgacze `Y0 = 2 mm` i realne luzy montażowe `LUZK = 4 mm` (`PP-P0-03`):**
+  - Wszystkie 4 boki stojące na kafelkach (`SZBL`, `SZBP`, `SDBL`, `SDBP`) mają w modelu uwzględnione tworzywowowe ślizgacze `Y0 = 2 mm`
+    oraz **dolne krawędzie oklejone obrzeżem ABS** (dodać ręcznie w kalkulatorze!).
+  - Montaż od góry: najpierw korpusy górne (`PW`, `SG` na `2160–2660`) oraz `NS` (`434–2158`), potem dolne (`SD` wys. `2–2156`,
+    `SZ` wys. `2–430`) wsuwane poziomo pod nie z realnym luzem **`4 mm`** (oraz `2 mm` luzu między górą `NS` `2158` a spodem `PWD` `2160`).
+  - **Zero widocznych konfirmatów, gwintów i nieużywanych nawiertów (zarówno z zewnątrz, jak i przy otwartych szafkach/szufladach):**
+    wszystkie widoczne boki korpusów (`SZBL`, `NSB-1`, `PWB-1` od strony `D2` oraz `SDBL` nad szezlongiem), sufit wnęki na buty (`SZD`)
+    oraz wszystkie skrzynki szuflad `16 mm` (`SS`, `S1`, `S2`) łączone są **niewidocznymi złączami mimośrodowymi `Häfele Minifix 15` (`B24`)
+    + kołkami drewnianymi `Ø8 × 30 mm`**, dzięki czemu w całym przedpokoju liczba widocznych łbów konfirmatów wynosi **`0`**. Pozostałe `73`
+    konfirmaty `7 × 50` leżą wyłącznie na zakrytych licach międzykorpusowych (`PWB-2, SGB-1, SZBP, NSB-2`), od ściany/pionu i pod poduszką
+    (ich łby na stykach pogłębić fazownikiem `Ø10–11` o `0,5–1,0 mm`). Sąsiednie moduły skręcane są nieprzelotowymi wkrętami `Ø4 × 30 mm`
+    w pakiet `36 mm` od stron zakrytych (wnętrze `NS` i za szufladą `SS`), więc wewnątrz otwartej szafy `SD` nie wystaje żaden gwint ani tuleja.
+- Fronty bez uchwytów, otwierane `TIP-ON` na zawiasach bez sprężyny **`Blum CLIP top 110° INSERTA 70T3590.TL` (`0 mm`)** (`PP-P0-01`).
+  Kolor docelowy do decyzji (np. `Egger U702 ST9 Kaszmir` jak w pralni i garderobie).
 
-### Szezlong SZ (X 20–540)
-- Odstęp 20 od szczeliny D2. Szerokość 520, wysokość 460 razem z poduszką 30.
-- Front F1 w linii pozostałych frontów (2026-11-12, było 500 głębokości): korpus 775 jak szafa, poduszka 697 głębokości (98–795).
-- Prawy bok szezlonga zostaje (2026-11-13; 2026-11-12 był usunięty w całości), ale bez części we wnęce: SZBP stoi na dnie SZD.
-  Tak samo lewy bok szafy SDBL stoi na dnie SDD. Wnęka na buty pod szezlongiem i szafą jest wspólna (od SZBL do SDBP, ok. 1062).
-- Wzmocnienie styku den SZD i SDD (czoło do czoła na x 540): 2 kołki Ø8 × 40 w czołach, od spodu 2 płaskowniki stalowe
-  200 × 30 × 4 przykręcone do obu den, pod stykiem 2 nóżki regulowane (z tyłu przy ścianie i 150 za frontem korpusu).
-  Boki SZBP i SDBL skręcone ze sobą 3 śrubami łącznikowymi. Korpusy dolne przykręcone do ściany przez tyły.
-- Wnęka 0–177, dno 177–195, szuflada 195–412 (ok. 177 w środku), blat 412–430, poduszka 430–460.
-- Siedzisko jest schowkiem na buty: szuflada od frontu, Blum MOVENTO 700 + TIP-ON BLUMOTION (skrzynka niżej).
-- Front szuflady F1 zasłania krawędź blatu: 177–430.
-- D2 otwiera się do ok. 91° (skrzydło 800, szezlong do 795); klamka na wysokości ok. 1000, nad siedziskiem.
+### Szezlong SZ (X 20–540, w modelu x 1020–1540)
+- Szerokość 520 (`WB = 484`), głębokość korpusu `775` (`z = 8–783`), wysokość `460` z poduszką `30` (`520 × 683 × 30`, `z = 118–801`).
+- Samodzielny korpus na dwóch bokach `SZBL` i `SZBP` stojących na ślizgaczach `2 mm` (`y = 2–412`, wys. formatek `410`).
+  Lewy widoczny bok `SZBL` na mimośrodach `Minifix 15` + kołkach (gniazda `SZD` od góry pod szufladą `SS`, sufit wnęki na buty `0–177` gładki).
+- Boki `SZBP` i `SDBL` skręcone od wnętrza skrzyni szezlonga (za bokiem szuflady `SSB-2`) `4 wkrętami Ø4 × 30 mm` (nieprzelotowo w `36 mm`).
+- Szuflada na buty `SS` + bezpośredni front laserowy `F1` (`177–430`, `517 × 253`, konstrukcja 3-ścienna bez podwójnego czoła `SSC-1`!):
+  **`Blum MOVENTO 766H7000S` (`NL = 700, 60 kg`, pełna regulacja frontu 4D w prowadnicy i sprzęgłach)** + `T60L7340 (L1)` i wałek `T60.1125W` (`217 mm`).
+  Wszystkie gniazda mimośrodów `Minifix 15` i otwory czołowe w `SSB-1`, `SSB-2` i `SSD` wierci CNC w `centrum.meble.pl`, a na tył laserowego frontu `F1` (`1,0 mm` bezspoinowe) osie przenosi się w 2 minuty znacznikami kołkowymi `Ø8 mm` (z ogranicznikiem `11 mm`).
 
 ### Szafka nad szezlongiem NS (zasłania rozdzielnicę)
-- Korpus 80 (było 50), lico frontu 98 od ściany: przy 50 nie mieszczą się pewnie prowadniki zawiasów i TIP-ON.
-  Poduszka ma przez to 402 głębokości (98–500). Bez tyłu (rozdzielnica).
-- Wisi na ścianie pod pawlaczem (2163), dół 432: szezlong wsuwany pod nią z luzem 2. Drzwi F2 od 461,5 (nad poduszką) do 2161,5, zawiasy od D2.
-- Drzwiczki rozdzielnicy (zawiasy po prawej, krawędź ok. X 507) otwierają się przy prawym boku NS (X 522). Prawy bok NS
-  leży na ramce rozdzielnicy (X 522–537): ramka jest równo ze ścianą (potwierdzone 2026-11-12).
+- **Głębokość `ZN = 100 mm` (`z = 0–100`, lico frontu `F2` na `z = 118`, `PP-P2-01`):** spełnia próg `≥ 100 mm` kalkulatora
+  `centrum.meble.pl`, odblokowując pełne fabryczne nawierty CNC na `NSB-1`, `NSB-2`, `NSD` i `NSW` (w tym 8 pilotów `Ø3 × 12` pod zawiasy `F2` oraz mimośrody + kołki na `NSB-1`).
+- Wysokość korpusu `434–2158` (`1724 mm`): `4 mm` luzu nad blatem szezlonga `SZW` (`430`) i `2 mm` pod dnem pawlacza `PWD` (`2160`).
+  Drzwi `F2` (`517 × 1697`, `y = 461,5–2158,5`), zawiasy po lewej, **1 × długi `TIP-ON 956A1004 + 956A1201`** na `NSB-2` na `y ≈ 1125` (`PP-P1-05`).
+- Bez pleców: kotwiona do ściany `4 stalowymi kątownikami 30 × 30 × 2 mm` z maskownicami (na `NSB-1` i z dala od pionu kablowego rozdzielnicy!)
+  oraz spięta prawym bokiem `NSB-2` z `SDBL` (`4 × wkręt Ø4 × 30 mm` z wnętrza `NS` — nie przebija ścianki `SDBL`!). W razie występu blaszanej ramki rozdzielnicy (`2–3 mm`) podłożyć dystanse
+  pod `NSB-2` powyżej/poniżej rozdzielnicy; drzwiczki rozdzielnicy otwierają się wewnątrz `NS` swobodnie do `> 100°`.
 
 ### Pawlacz PW nad szezlongiem
-- Korpus 500 (2163–2663), front F3 do 2667 w linii szafy wysokiej, jedno skrzydło, zawiasy od D2.
-- Dół pawlacza (2163) powyżej skrzydła D2 (2030): D2 otwiera się pod nim.
+- Korpus `500` (`2160–2660`), front `F3` (`517 × 499,5`, `2161,5–2661`), zawiasy od D2, **1 × krótki `TIP-ON 956.1004`**, lewy bok `PWB-1` na mimośrodach + kołkach.
+- **Zakaz wiercenia w ścianie nad rozdzielnicą (`X = 150–540`, `PP-P1-04`):** lewą stronę `PW` zakotwić w bezpiecznej strefie przy `D2`
+  (`X ≈ 60–120`, po kontroli detektorem przewodów i grubości ścianki działowej łazienki!), a prawą stronę podwiesić `4 wkrętami Ø4 × 30 mm`
+  przez `PWB-2 → SGB-1` do zakotwionego korpusu `SG`.
 
-### Szafa wysoka SD + SG (X 540–1100, szerokość 560)
-- Przylega do boku pionu (2026-11-12; wcześniej luz 3 i 557), żeby front miał 3 mm do zaślepki.
-- Korpusy osobno: dolny SD (0–2161) i górny SG (2163–2663).
-- Fronty bez podziału pionowego: dół jeden front F4 (177–2161,5; 557 × 1984,5, 4 zawiasy, 2 TIP-ON), góra F5 (557 × 502,5).
-  Zawiasy po prawej (od pionu). Wszystkie szuflady szafy są wewnętrzne, za F4 (2026-11-13; wcześniej przez chwilę
-  osobne fronty F7–F9).
-  Otwarte F4 wchodzi ok. 560 w przejście (1235) i może zahaczać o otwarte DM1.
-- Wnętrze SD: 3 szuflady wewnętrzne S1, S2, S3 w przedziałach po 300 (195–495, 495–795, 795–1095; 2026-11-13), skrzynki 250,
-  MOVENTO 700 z BLUMOTION, wyciągane ręcznie (wycięcie na dłoń w czole skrzynki); od strony zawiasów F4 dystans 20 pod prowadnicą,
-  skrzynki cofnięte 25 za przód korpusu. Półka stała SDP 1095–1113, nad nią strefa kurtek
-  1113–2143 (1030 w świetle) z drążkiem (oś 2093, 50 pod wieńcem; pod drążkiem ok. 980). Część górna SG bez półki.
+### Szafa wysoka SD + SG (X 540–1100, szerokość 560, wnętrze WT = 524)
+- Korpus dolny `SD` (`y = 2–2156`, boki `SDBL` i `SDBP` wys. `2154` na ślizgaczach `2 mm`) oraz górny `SG` (`2160–2660`).
+- Plecy `SDT` (`80–2138`, wys. `2058`): dół `80 mm` nad kafelkami, **dolna krawędź obowiązkowo oklejona ABS** (`Krawędź 2`, ochrona przed parą `100°C`!).
+- Dół prawego boku `SDBP` ustabilizować na dokładnym świetle **`WT = 524,0 mm`** klejem MS Polimer z twardymi dystansami do boku pionu `EI60`
+  (prowadnice kulkowe `H53` wymagają tolerancji rozstawu `+0,5 / −0,2 mm`!).
+- Drzwi dolne `F4` (`557 × 1981,5`, `y = 177–2158,5`, po prawej **4 zawiasy o zerowym uskoku `Blum CLIP top 155° INSERTA 70T7590.TL` + klips ograniczający do `110°` (`70T7553.09`)** na wysokościach `cy = 277, 1167, 1612.5, 2058.5 mm` — 2. zawias przesunięty nad `SDP-2`, dzięki czemu cała strefa szuflad `638–1095` jest wolna od zawiasów i nie wymaga żadnych listew dystansowych!; **1 × długi `TIP-ON 956A1004 + 956A1201` na `SDBL` na `y = 1125`**), drzwi górne `F5` (`557 × 499,5`, `1 × krótki TIP-ON 956.1004`).
 
-### Zaślepka na pionie F6
-- Od podłogi do 2667 (góra jak fronty), szerokość 424,5: od 1,5 za narożnikiem pionu (3 mm od frontu F4) do 2 mm przed ścianą z DM1.
-- Przyklejona mocnym klejem do czoła pionu, bez stelaża.
-- Otwory Ø60 wierci użytkownik: kabel domofonu (środek 243,5 od lewej krawędzi zaślepki, 1474 od dołu)
-  i dystans włącznika (średnica standardowej puszki podtynkowej Ø60; środek 296,5 od lewej, 1214 od dołu).
-- Na istniejącą puszkę włącznika zostanie dodany dystans (przedłużka), włącznik montowany na licu zaślepki.
+#### Komora robota MOVA Mobius 60 i wysuwana taca serwisowa (0–620 mm, po audycie v1)
+- **Urządzenie:** **MOVA Mobius 60** (`stacja 416 × 467 × 589 mm`, robot `Ø350 × 89,5 mm`, masa zestawu z wodą `~25 kg`, z tacą `~33–35 kg`).
+  Wyjazd na co dzień dołem przez prześwit **`0–177 mm` (`524 × 177`)** pod zamkniętymi drzwiami `F4` (pierwsze mapowanie uruchomić ze stacji wsuniętej w szafie).
+- **Wysuwana taca stalowa (`z = 125–770`, dł. `645 mm`, góra blachy `y = 17,5 mm`, wysuw `+600 mm`, `PP-P0-04`):**
+  - Prowadnice z mechaniczną blokadą *Lock-In / Lock-Out*: **`1 para Amix DB/53 BLOK 600`** (lub `SISO HD5300L-600` / `Accuride 5321`,
+    dł. `600`, wysuw `+600`, wys. `53`, grubość `19,5–19,8 mm`, udźwig `100 kg`), przykręcone na `y = 13–66 mm` po `8–10 wkrętów` na stronę
+    (w `SDBP`: `Ø4,0 × 16`; w `SDBL` przylegającym do `SZBP`: dłuższe **`Ø4,0 × 30 mm`** w pakiet płyt `36 mm`!).
+  - **Prześwit pod ramą `Y_PRZESWIT = 10 mm`** (kompensuje sprężyste ugięcie prowadnic `4–7 mm` na pełnym wysuwie pod `35 kg` i mieści zakuwki nitów):
+    1. **2 × kątownik `40 × 30 × 3 mm` (`dł. 600 mm`, ucięty na prosto 1:1 z prowadnicą!):** kończy się na `z = 725 mm`, co automatycznie
+       odsłania przednie dźwignie zwalniające *Lock-In / Lock-Out* bez wycinania karbu oraz pozwala swobodnie odgiąć przednie `45 mm` blachy!
+       Kątownik łączyć z wewnętrzną szyną prowadnicy **śrubami `M4 × 10` z niskim łbem płaskim (`wys. łba ≤ 1,3–1,5 mm`, od wnętrza szyny)** z nakrętkami po stronie tacy;
+    2. **4 × płaskownik poprzeczny `30 × 3 mm` (`dł. 468 mm`, z zapasem na promień wewnętrzny kątownika i tolerancję szyn):** ułożone na `y = 13–16 mm`
+       **końcami opartymi po `21 mm` NA dolnych półkach kątowników** (`y = 10–13 mm`), znitowane z półkami kątowników;
+    3. **Blacha ocynkowana `1,5 mm` (`470 × 645 mm`, góra na `y = 17,5 mm`):** przynitowana od góry **nitami zrywalnymi stożkowymi (wpuszczanymi) `Ø4`**
+       do płaskowników (zakuwki pod spodem wiszą w strefie `10 mm` nad kafelkami!). Przednie `45 mm` blachy (`z = 725–770`) odgiąć łagodnie w dół do `~3–4 mm` nad płytkami jako zintegrowany najazd dla robota.
+  - **Pozycjonowanie stacji i pełne otwarcie pokrywy zbiorników (`PP-P1-03`):** stacja ustalona odbojnikami na **`x = 1595–2011`** (`47 mm` luzu
+    do otwartych drzwi `F4` i zawiasów `70T3590.TL`) oraz **`z = 235–702`** (`zadokowany robot kończy się na z ≈ 725`, `45 mm` przed końcem tacy!).
+    Po wysunięciu tacy o `+600 mm` tył wieży stacji staje na **`z = 835 mm` — aż `52 mm` przed przednią krawędzią półki `SDP-1` (`z = 783 mm`)**,
+    dzięki czemu tylno-zawiasowa pokrywa zbiorników odchyla się swobodnie za pion (`> 105°`) i nie opada na dłonie przy wyjmowaniu zbiornika `5,5 l`!
+- **Izolacja wilgoci, wentylacja i zasilanie 230V:**
+  - Półka szczelna **`SDP-1` (`620–638 mm`, `13,5 mm` nad stacją `606,5`)** z **miękką samoprzylepną uszczelką szczotkową włosową `4–5 mm`** na przedniej
+    krawędzi (nie stosować twardej uszczelki gumowej D/P, która zablokowałaby `2,5 mm` skoku wyzwalania `TIP-ON` w `F4`!).
+  - Wpuszczana aluminiowa **kratka wentylacyjna `60 × 250 mm`** w `SDBL` nad szezlongiem (`środek y = 565, z = 500`, nawiert `Ø5 × 5`;
+    nie zasłaniać poduszką wyższą niż `y = 530`!).
+  - Gniazdko natynkowe 230V IP44 na `SDT` za stacją (`z = 26–78`, zasilane przewodem `3 × 1,5 mm²` wyprowadzonym krótką bruzdą spod rozdzielnicy
+    w `NS` przez uszczelniony otwór `Ø12` w `NSB-2/SDBL` na `y = 545, z = 55`). Klips podtrzymujący kabel zasilający stacji (`dł. fabryczna 1,8 m`)
+    zamontować pod `SDP-1` **w połowie głębokości szafy (`z ≈ 400`)** z wolną pętlą **`85–95 cm`** (`PP-P1-03`).
 
-## Skrzynki szuflad (2026-11-13)
-Blum MOVENTO do szuflad drewnianych: szerokość wewnętrzna skrzynki SKW = LW − 42, długość boku = NL − 10,
-boki najwyżej 16 mm, dno wpuszczone min. 12 mm (przyjęte 13), w dnie otwory pod zaczepy prowadnic (wzornik Blum).
-Budowa: boki na całą długość, dno między bokami na całą długość (spód 13 nad dolną krawędzią boków),
-czoło i tył skrzynki między bokami, stoją na dnie; połączenia na konfirmatach. Płyta 16 mm (kolor wnętrza do wyboru).
-Skrzynki są formatkami 16 mm w modelu (`reguly.GRUBOSCI`); do zamówienia: `wyniki/formatki_16mm.csv`
-i `wyniki/kalkulator_nawierty_16mm.csv`.
+#### Pełnoszerokościowe 3-ścienne szuflady wewnętrzne S1+F7 i S2+F8 oraz strefa kurtek (638–2138 mm)
+- **Zero listew dystansowych (`pełne światło LW = WT = 524 mm`):** dzięki przesunięciu 2. zawiasu `F4` na `y = 1167 mm` (nad półkę `SDP-2`) oraz zastosowaniu na `F4` zawiasów o zerowym uskoku **`Blum 70T7590.TL` (`155°` + ogranicznik `110°` `70T7553.09` przed domofonem na `F6`)**, prowadnice `MOVENTO` przykręcane są bezpośrednio do ścianek `SDBL` i `SDBP`, a obie szuflady zyskują `+25 mm` szerokości (`F7, F8: 518 mm` symetrycznie w świetle `524 mm`).
+- **Konstrukcja 3-ścienna bez podwójnej płyty z przodu (`+19,5%` pojemności!):** fronty wewnętrzne **`F7` (`518 × 223`, `y = 642–865`)** oraz **`F8` (`518 × 186`, `y = 887–1073`)** są oklejone na 4 krawędziach obrzeżem `ABS 0,8 mm` (co w `centrum.meble.pl` odblokowuje fabryczne nawierty CNC na plecach frontów!) i stanowią **bezpośrednią przednią ściankę szuflady** (eliminując zbędne czoła `S1C-1` i `S2C-1`!). Boki skrzynek idą na pełną wysokość aż do górnej krawędzi frontów (`HSK1 = 211`, `HSK2 = 172`), wnętrze wydłuża się z `658` do `674 mm`, a łączna pojemność obu szuflad rośnie z `87,8 l` do **`104,9 l` (`+17,1 l`)**!
+- **Podwójny tryb otwierania i 100% gładkie wnętrze:** obie szuflady mają jednocześnie **`Blum TIP-ON BLUMOTION L1 (T60L7340)` + wałek `257 mm`** ORAZ symetryczne szczeliny chwytowe po **`22 mm`** (`865–887` i `1073–1095`), a dzięki mimośrodom `Minifix 15` i kołkom wszystkie 5 powierzchni wewnętrznych szuflad nie ma ani jednego wkrętu czy zaślepki!
 
-| SKRZYNKA | GDZIE | WYSOKOŚĆ BOKU | WNĘTRZE (SZER. × WYS. × GŁĘB.) |
-|---|---|---|---|
-| SS | szezlong (LW 484), front F1 | 200 | 442 × 171 × 658 |
-| S1 | szafa, szuflada wewnętrzna 1 (LW 524 − dystans 20), przedział 195–495 | 250 | 462 × 221 × 658 |
-| S2 | szafa, szuflada wewnętrzna 2, przedział 495–795 | 250 | 462 × 221 × 658 |
-| S3 | szafa, szuflada wewnętrzna 3, przedział 795–1095 | 250 | 462 × 221 × 658 |
+## Skrzynki szuflad (Blum MOVENTO 766H7000S + TIP-ON BLUMOTION, NL = 700 mm, 60 kg)
+Wszystkie 3 szuflady korzystają z uniwersalnych prowadnic **`Blum MOVENTO 766H7000S`** + **`TIP-ON BLUMOTION L1 (T60L7340)` + wałek `T60.1125W`** (`SKW = LW − 42`,
+`DB = 690`, `REC = 13`, `YPOD = 16`, górne krawędzie boków i tylników `16 mm` oklejone `ABS 0,8 mm W960`, **złącza niewidoczne `Minifix 15` (`Ø15 × 13`) + kołki `Ø8 × 30`**;
+2 otwory `Ø6 × 10` w tylnej krawędzi dna wiercone ze wzornikiem `Blum T65.1000.02`; przy montażu kontrolować miarką światło `LW` w tolerancji `+1,5 / −0,0 mm`):
 
-## Konstrukcja (2026-11-12)
-- Płyta 18 mm (`wspolne/zasady.md`), konfirmaty w obrębie korpusu, plecy 18 między bokami.
-- Moduły: SZ, NS, PW, SD, SG (kody formatek zaczynają się od nazwy modułu).
-- Okucia: `komponenty.md`. Zawiasy CLIP top bez sprężyny (TIP-ON wymaga zawiasów bez sprężyny), TIP-ON do drzwi,
-  w szufladach Blum MOVENTO: w szezlongu z TIP-ON BLUMOTION, w szafie (szuflada wewnętrzna) z BLUMOTION.
-- Skrzynki szuflad (warstwa „Szuflady (skrzynki)”, domyślnie ukryta) są tylko poglądowe: wymiary po wyborze prowadnic.
+| SKRZYNKA | FRONT | PRZEDZIAŁ (WYS.) | WYS. BOKU | WNĘTRZE (SZER. × WYS. × GŁĘB.) | OKUCIA |
+|---|---|---|---|---|---|
+| SS (szezlong, `LW = 484`, 3-ścienna) | `F1` (`517 × 253`, laser 1,0, bezpośr.) | 195–412 (217) | 190 | 442 × 161 × 674 (`48,0 l`) | `766H7000S` + `T60L7340` + wałek `217` |
+| S1 (szafa dół, `LW = 524`, 3-ścienna) | `F7` (`518 × 223`, ABS 0,8, bezpośr.) | 638–885 (247) | 211 | 482 × 182 × 674 (`59,1 l`) | `766H7000S` + `T60L7340` + wałek `257` (bez dystansów!) |
+| S2 (szafa góra, `LW = 524`, 3-ścienna) | `F8` (`518 × 186`, ABS 0,8, bezpośr.) | 885–1095 (210) | 172 | 482 × 143 × 674 (`46,5 l`) | `766H7000S` + `T60L7340` + wałek `257` (bez dystansów!) |
+
+## Ręczne uzupełnienia w kalkulatorze `centrum.meble.pl` (poza `kalkulator_nawierty.csv`)
+1. **Dodatkowe krawędzie okleiny `ABS 0,8 mm` na płytach `18 mm`:**
+   - `SZBL`, `SZBP` (`775 × 410`, CSV: `4`) → **dodać Krawędź `3`** (dół `775 mm`),
+   - `SZW` (`775 × 520`, CSV: `2`) → **dodać Krawędź `3`** (lewy widoczny bok od D2, `775 mm`),
+   - `PWB-1`, `PWB-2` (`775 × 500`, CSV: `4`) → **dodać Krawędź `3`** (dół widoczny od spodu nad NS, `775 mm`),
+   - `SDBL`, `SDBP` (`2154 × 775`, CSV: `1`) → **dodać Krawędź `4`** (dół przy kafelkach `775 mm`),
+   - `SDT` (`2058 × 524`, CSV: `brak`) → **dodać Krawędź `2`** (dolna krawędź `y = 80` w komorze robota, `524 mm`),
+   - `F7` (`518 × 223`, CSV: `brak`) oraz `F8` (`518 × 186`, CSV: `brak`) → **zaznaczyć wszystkie 4 krawędzie `ABS 0,8 mm`** (nie `1,0 mm`, żeby zachować aktywne `Wręgowanie i nawierty` na plecach!).
+2. **Górne krawędzie skrzynek `16 mm` (`W960 SM`):** w `SSB, SSC, S1B, S1C, S2B, S2C` zaznaczyć **Krawędź `1`** (górna dłuższa krawędź w układzie `kalkulator_nawierty_16mm.csv`) jako `ABS 0,8 mm`.
+3. **Szablony frontów zewnętrznych (`1,0 mm klejenie bezspoinowe`, puszka `BLUM 35mm inserta`, odl. `22,5 mm`):**
+   - `F2` (`517 × 1697`, `Front lewy`, 4 zawiasy): `x1 = 100`, `x2 = 100`, `x3 = ręcznie 599`, `x4 = ręcznie 599`,
+   - `F3` (`517 × 499,5`, `Front lewy`, 2 zawiasy): `x1 = 100`, `x2 = 100`,
+   - `F4` (`557 × 1981,5`, `Front prawy`, 4 zawiasy, przesunięte nad `SDP-2`!): **`x1 = 100` (od góry), `x2 = 100` (od dołu), `x3 = ręcznie 546` (od góry), `x4 = ręcznie 990` (od dołu)**,
+   - `F5` (`557 × 499,5`, `Front prawy`, 2 zawiasy): `x1 = 100`, `x2 = 100`,
+   - `F1, F6`: `Formatka bez nawiertów`, 4 krawędzie `1,0 mm klejenie bezspoinowe`.
 
 ## Etapy
-1. Wymiary: GOTOWE (2026-11-12)
-2. Bryła: GOTOWE (2026-11-12)
-3. Konstrukcja i formatki: wersja wstępna w modelu (2026-11-12)
-4. Skrzynki szuflad, dokładne położenie TIP-ON, instrukcja montażu: DO ZROBIENIA
-5. Ręczna weryfikacja przed zamówieniem: DO ZROBIENIA
-
-## Do ustalenia
-- Wysokość skrzynek S1–S3 przyjęta 250 (założenie; w przedziale 300 max ok. 280).
-- Dokładne położenie TIP-ON przy frontach (wzornik Blum).
+1. Wymiary: GOTOWE (2026-11-12; do potwierdzenia przed wierceniem w F6: rzeczywisty środek puszki włącznika `WL1, WL2` pod dekielkiem)
+2. Bryła i integracja robota MOVA Mobius 60: GOTOWE (2026-11-29)
+3. Konstrukcja, taca wysuwana, skrzynki szuflad z frontami wewnętrznymi i formatki: GOTOWE (2026-11-29)
+4. Niezależny audyt inżyniersko-stolarski (`audyt/v1.md`) i wdrożenie wszystkich poprawek `P0–P2`: GOTOWE (2026-11-29)
+5. Wybór docelowego koloru płyt (np. `Egger U702 ST9 Kaszmir`) i złożenie zamówienia: DO ZROBIENIA
 
 ## Dziennik zmian
-- 2026-11-12: nowe pomieszczenie: pomiary, bryła, konstrukcja wstępna (formatki, zawiasy, wyniki).
-- 2026-11-12: montaż od góry, luz pod sufitem 1 (było 3), luz 2 między korpusami; szafa przylega do pionu (560, było 557);
-  NS głębokość 80 (było 50); otwór pod włącznik Ø60; poduszka 30 potwierdzona; ramka rozdzielnicy równo ze ścianą;
-  prowadnice Blum MOVENTO.
-- 2026-11-12: szezlong do linii frontów (korpus 775) bez prawego boku; fronty górne i zaślepka do 2667 (HF 2668);
-  skrzynki szuflad MOVENTO 700.
-- 2026-11-13: prawy bok szezlonga przywrócony (SZBP, na dnie SZD); boki SZBP i SDBL bez części we wnęce, wspólna wnęka;
-  styk den: kołki, płaskowniki, 2 nóżki; kody boków SZBL, SZBP, SDBL, SDBP (były SZB-1, SDB-1, SDB-2).
-- 2026-11-13: szafa dół: 3 szuflady z frontami (253 w linii szezlonga, 100, 300), półka nad nimi, drzwi F4 nad szufladami;
-  skrzynki szuflad jako formatki 16 mm (pipeline: reguly.GRUBOSCI, osobne formatki_16mm.csv).
-- 2026-11-13: wszystkie szuflady szafy wewnętrzne za jednymi drzwiami F4 (177–2161,5, 4 zawiasy); fronty F7–F9 usunięte;
-  skrzynki S1–S3 z dystansem 20 od strony zawiasów, cofnięte 25.
-- 2026-11-13: szafa: 3 szuflady wewnętrzne w przedziałach po 300, półka 1095–1113, strefa kurtek 1030 (było 1303).
+- 2026-11-12..13: pomiary, bryła wstępna, montaż od góry, szezlong w linii frontów, szuflady wewnętrzne za F4.
+- 2026-11-29: integracja stacji **MOVA Mobius 60** na wysuwanej tacy u dołu szafy `SD` (`Opcja 2A`) oraz wdrożenie poprawek audytu `audyt/v1.md`:
+  - pionowe ustawienie korpusów na `ODS = 8` (`ZK = 783 = BG`), bezpieczny luz sufitowy `LUZG = 4`, ślizgacze `Y0 = 2` i luzy montażowe `LUZK = 4`, powiększenie `NS` do `ZN = 100` (pełne CNC w `centrum.meble.pl`);
+  - wymiana zawiasów na `Blum 70T3590.TL` (`0 mm`, bez sprężyny, INSERTA), dodanie oklejonych frontów wewnętrznych `F7` i `F8` pod zaczepy `T51.7601` w `S1`/`S2`, ujednolicenie prowadnic `766H7000S` i pełnych listew dystansowych `25 × 42 × 700`, pojedyncze `TIP-ON 956A1004` na `y = 1125`;
+  - dopracowanie tacy pod stację: prowadnice z blokadą `Amix DB/53 BLOK 600` (`100 kg`), wycięcia `45 × 40` na dźwignie *Lock-In/Out*, prześwit `10 mm` nad kafelkami (4 płaskowniki oparte na półkach kątowników + nity wpuszczane od góry), wysunięcie stacji na `ST_Z = 235` (`52 mm` przed `SDP-1` po wysuwie dla swobodnego otwarcia pokrywy zbiorników) i pętla kabla `90 cm` na `z = 400`.
