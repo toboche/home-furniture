@@ -2,7 +2,7 @@
  "formatki": {
   "pozycje": 29,
   "sztuki": 33,
-  "m2": 15.12
+  "m2": 15.14
  },
  "kalkulator": {
   "typy_formatek": 21,
@@ -52,8 +52,8 @@
    "S1D → S1C-1 (x 1936, y 661, z 732)",
    "S1D → S1C-2 (x 1714, y 661, z 58)",
    "S1D → S1C-2 (x 1901, y 661, z 58)",
-   "S2B-2 → S2C-1 (x 2058, y 1009, z 732)",
-   "S2B-2 → S2C-2 (x 2058, y 1009, z 58)",
+   "S2B-2 → S2C-1 (x 2058, y 1004, z 732)",
+   "S2B-2 → S2C-2 (x 2058, y 1004, z 58)",
    "S2B-2 → S2D (x 2058, y 940, z 100)",
    "S2B-2 → S2D (x 2058, y 940, z 370)",
    "S2B-2 → S2D (x 2058, y 940, z 640)",
@@ -87,7 +87,7 @@
  "formatki_16mm": {
   "pozycje": 9,
   "sztuki": 15,
-  "m2": 2.11
+  "m2": 2.09
  },
  "kalkulator_16mm": {
   "typy_formatek": 14,

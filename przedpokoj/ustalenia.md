@@ -104,8 +104,8 @@ Założenia domyślne: `wspolne/zasady.md`; różnice zapisujemy tutaj. Pomiary:
 #### Szuflady wewnętrzne S1+F7 i S2+F8 oraz strefa kurtek (638–2138 mm, po audycie v1)
 - Podział `638–903` (`S1`, `265 mm`) oraz `903–1095` (`S2`, `192 mm`) bezkolizyjnie omija 2. zawias `F4` (`cy = 870,8 mm`, prowadnik `851–889 mm`).
 - Pod prawe prowadnice `S1` i `S2` zastosowano **pełne listwy dystansowe ze sklejki brzozowej `25 × 42 × 700 mm`** przykręcone do `SDBP` równo z prowadnicami na `z = 36–736 mm` (`4 mm` za tylnym licem frontów wewnętrznych `F7/F8`, podpierające również tylną stopkę prowadnicy, `PP-P1-01`).
-- Szuflady `S1` i `S2` wyposażono w oklejone **fronty wewnętrzne `18 mm` (`F7: 493 × 218` i `F8: 493 × 158`, `COF = 43 mm`, `PP-P0-02`)**,
-  zapewniające pełne podparcie pod sprzęgła **`Blum T51.7601`** oraz wygodne szczeliny chwytowe od góry (`37 mm` nad `F7` i `24 mm` nad `F8`).
+- Szuflady `S1` i `S2` wyposażono w oklejone **fronty wewnętrzne `18 mm` (`F7: 493 × 241`, `y = 642–883` oraz `F8: 493 × 168`, `y = 905–1073`, `COF = 43 mm`, `PP-P0-02`)**,
+  zapewniające pełne podparcie pod sprzęgła **`Blum T51.7601`**, ranty chwytowe wystające ponad czoła skrzynek (`19 mm` nad `S1C-1` i `14 mm` nad `S2C-1`) oraz równe, symetryczne szczeliny chwytowe na palce po **`22 mm`** (`883–905` między `F7` a `F8` oraz `1073–1095` pod `SDP-2`).
 
 ## Skrzynki szuflad (Blum MOVENTO 766H7000S, NL = 700 mm, 60 kg)
 Wszystkie 3 szuflady korzystają z uniwersalnych prowadnic **`Blum MOVENTO 766H7000S`** (`wariant bez podcięć tylnika`, `SKW = LW − 42`,
@@ -115,8 +115,8 @@ Wszystkie 3 szuflady korzystają z uniwersalnych prowadnic **`Blum MOVENTO 766H7
 | SKRZYNKA | FRONT | PRZEDZIAŁ (WYS.) | WYS. BOKU | WNĘTRZE (SZER. × WYS. × GŁĘB.) | OKUCIA |
 |---|---|---|---|---|---|
 | SS (szezlong, `LW = 484`) | `F1` (`517 × 253`) | 195–412 (217) | 190 | 442 × 161 × 658 | `766H7000S` + `TIP-ON BLUMOTION L1 (T60L7340)` + `T60.1125W` |
-| S1 (szafa dół, `LW = 499`) | `F7` (`493 × 218`, wewn.) | 638–903 (265) | 210 | 457 × 181 × 658 | `766H7000S` + listwa `25 × 42 × 700` |
-| S2 (szafa góra, `LW = 499`) | `F8` (`493 × 158`, wewn.) | 903–1095 (192) | 150 | 457 × 121 × 658 | `766H7000S` + listwa `25 × 42 × 700` |
+| S1 (szafa dół, `LW = 499`) | `F7` (`493 × 241`, wewn.) | 638–903 (265) | 210 | 457 × 181 × 658 | `766H7000S` + listwa `25 × 42 × 700` |
+| S2 (szafa góra, `LW = 499`) | `F8` (`493 × 168`, wewn.) | 903–1095 (192) | 140 | 457 × 111 × 658 | `766H7000S` + listwa `25 × 42 × 700` |
 
 ## Ręczne uzupełnienia w kalkulatorze `centrum.meble.pl` (poza `kalkulator_nawierty.csv`)
 1. **Drugie krawędzie okleiny `ABS 0,8 mm` na płytach `18 mm`:**

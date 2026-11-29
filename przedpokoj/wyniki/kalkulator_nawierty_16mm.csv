@@ -71,21 +71,21 @@
 ;;;;;;;CZOŁO;Krawędź 3;322;;4;35
 ;;;;;;;CZOŁO;Krawędź 2;50;;4;35
 ;;;;;;;CZOŁO;Krawędź 2;131;;4;35
-11;S2B-1;S2B-1;1;690;150;brak;PLASZCZYZNA;Tył;8.0;90;5;przelotowo
+11;S2B-1;S2B-1;1;690;140;brak;PLASZCZYZNA;Tył;8.0;85;5;przelotowo
 ;;;;;;;PLASZCZYZNA;Tył;100;21.0;5;przelotowo
 ;;;;;;;PLASZCZYZNA;Tył;370;21.0;5;przelotowo
 ;;;;;;;PLASZCZYZNA;Tył;640;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;90;5;przelotowo
-12;S2B-2;S2B-2;1;690;150;brak;PLASZCZYZNA;Przód;8.0;90;5;przelotowo
+;;;;;;;PLASZCZYZNA;Tył;682.0;85;5;przelotowo
+12;S2B-2;S2B-2;1;690;140;brak;PLASZCZYZNA;Przód;8.0;85;5;przelotowo
 ;;;;;;;PLASZCZYZNA;Przód;100;21.0;5;przelotowo
 ;;;;;;;PLASZCZYZNA;Przód;370;21.0;5;przelotowo
 ;;;;;;;PLASZCZYZNA;Przód;640;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;682.0;90;5;przelotowo
-13;S2C-1;S2C-1;1;457;121;brak;CZOŁO;Krawędź 4;61;;4;35
+;;;;;;;PLASZCZYZNA;Przód;682.0;85;5;przelotowo
+13;S2C-1;S2C-1;1;457;111;brak;CZOŁO;Krawędź 4;56;;4;35
 ;;;;;;;CZOŁO;Krawędź 3;100;;4;35
 ;;;;;;;CZOŁO;Krawędź 3;357;;4;35
-;;;;;;;CZOŁO;Krawędź 2;61;;4;35
-14;S2C-2;S2C-2;1;457;121;brak;CZOŁO;Krawędź 4;61;;4;35
+;;;;;;;CZOŁO;Krawędź 2;56;;4;35
+14;S2C-2;S2C-2;1;457;111;brak;CZOŁO;Krawędź 4;56;;4;35
 ;;;;;;;CZOŁO;Krawędź 3;135;;4;35
 ;;;;;;;CZOŁO;Krawędź 3;322;;4;35
-;;;;;;;CZOŁO;Krawędź 2;61;;4;35
+;;;;;;;CZOŁO;Krawędź 2;56;;4;35

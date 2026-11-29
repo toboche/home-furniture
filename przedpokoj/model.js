@@ -118,11 +118,15 @@ function skrzynka(kod,opis,xl,lw,y0,h,dyst,cof){
 
 /* Szuflady wewnętrzne S1 i S2 w SD (między SDP-1 góra 638 a SDP-2 spód 1095, łącznie 457 mm):
    granica na y = 903 omija 2. zawias drzwi F4 (cy = 870,8 mm, prowadnik 173H7100 na y ≈ 849–893):
-   - S1 (dolna): przedział 638–903 (265), skrzynka HSK1 = 210 (654–864), front wewnętrzny F7 (648–866, wys. 218, nad nim 37 mm na dłoń);
-   - S2 (górna): przedział 903–1095 (192), skrzynka HSK2 = 150 (919–1069), front wewnętrzny F8 (913–1071, wys. 158, nad nim 24 mm na dłoń);
+   - S1 (dolna): przedział 638–903 (265), skrzynka HSK1 = 210 (654–864), front wewnętrzny F7 (642–883, wys. 241;
+     19 mm rantu chwytowego ponad S1C-1 i symetryczna szczelina 22 mm na palce między F7 a F8);
+   - S2 (górna): przedział 903–1095 (192), skrzynka HSK2 = 140 (919–1059), front wewnętrzny F8 (905–1073, wys. 168;
+     14 mm rantu chwytowego ponad S2C-1 i symetryczna szczelina 22 mm na palce pod SDP-2);
    - SS (szezlong): przedział 195–412 (217), skrzynka HSK_SS = 190 (211–401, 11 mm luzu pod SZW). */
 var YS1=YKR+P, YS2=903;                     /* S1: 638–903 (265), S2: 903–1095 (192) */
-var HSK1=210, HSK2=150, HSK_SS=190;         /* wysokości boków skrzynek S1, S2 i SS */
+var HSK1=210, HSK2=140, HSK_SS=190;         /* wysokości boków skrzynek S1, S2 i SS */
+var YF7=YS1+4, HF7=241;                     /* F7: 642–883 (4 mm nad SDP-1, 22 mm szczeliny pod F8) */
+var YF8=YS2+2, HF8=168;                     /* F8: 905–1073 (22 mm szczeliny nad F7 i 22 mm pod SDP-2) */
 var YPK=1113;                               /* góra półki stałej SDP-2 (1095–1113), strefa kurtek 1113–2138 */
 var DYS=25, COF=43;                         /* pełna listwa dystansowa ze sklejki 25 × 42 × 700 na SDBP; cofnięcie skrzynek za F7/F8: 43 mm */
 
@@ -199,9 +203,9 @@ var ITEMS=[
   {n:'SDP-2: Szafa dół: półka stała nad szufladami (1095–1113)',layer:'Półki',x:XT0+P,y:YPK-P,z:ODS+P,w:WT,h:P,d:KD-P,c:POL},
   {t:'cyl3',n:'Drążek na kurtki Ø25 (oś 2088, 50 pod wieńcem)',layer:'Wyposażenie',ax:'x',px:(XT0+XT1)/2,py:YD-P-50,pz:(ODS+P+ZK)/2,r:12.5,len:WT,c:0x9aa5ad},
   {n:'F4: Szafa dół: jedne drzwi (557 × 1981,5; prześwit 0–177 na wyjazd robota), zawiasy po prawej, 1 × TIP-ON 956A1004 na y 1125',layer:'Fronty',x:XT0+1.5,y:YN,z:ZK,w:XT1-XT0-3,h:YP-1.5-YN,d:P,c:FR,o:0.55},
-  /* Fronty wewnętrzne szuflad S1 i S2 (pełne podparcie i mocowanie sprzęgieł Blum T51.7601, u góry szczelina chwytowa na dłoń) */
-  {n:'F7: Front wewnętrzny szuflady dolnej S1 (493 × 218; nad nim 37 mm uchwytu na dłoń)',layer:'Fronty',x:XT0+P+3,y:YS1+10,z:ZK-COF,w:WT-DYS-6,h:HSK1+8,d:P,c:FR,o:0.75},
-  {n:'F8: Front wewnętrzny szuflady górnej S2 (493 × 158; nad nim 24 mm uchwytu na dłoń)',layer:'Fronty',x:XT0+P+3,y:YS2+10,z:ZK-COF,w:WT-DYS-6,h:HSK2+8,d:P,c:FR,o:0.75},
+  /* Fronty wewnętrzne szuflad S1 i S2 (pełne podparcie pod sprzęgła Blum T51.7601, u góry symetryczne szczeliny 22 mm na palce) */
+  {n:'F7: Front wewnętrzny szuflady dolnej S1 (493 × 241; nad nim 22 mm szczeliny na palce)',layer:'Fronty',x:XT0+P+3,y:YF7,z:ZK-COF,w:WT-DYS-6,h:HF7,d:P,c:FR,o:0.75},
+  {n:'F8: Front wewnętrzny szuflady górnej S2 (493 × 168; nad nim 22 mm szczeliny na palce)',layer:'Fronty',x:XT0+P+3,y:YF8,z:ZK-COF,w:WT-DYS-6,h:HF8,d:P,c:FR,o:0.75},
 
   /* Osprzęt, dystanse i prowadnice stałe komory robota */
   {n:'Kratka wentylacyjna komory robota w SDBL ('+KR_W+' × '+KR_H+', nad szezlongiem; wycięcie ok. 225 × 48)',layer:'Osprzęt',x:XT0-2,y:KR_Y-KR_H/2,z:KR_Z-KR_W/2,w:P+4,h:KR_H,d:KR_W,c:0xd4d8dd},
