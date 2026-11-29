@@ -1,6 +1,6 @@
-# Zamówienie robocze w `centrum.meble.pl`: Kuchnia (rozkrój `21928081`, 2026-11-24)
+# Zamówienie złożone i opłacone w `centrum.meble.pl`: Kuchnia (rozkrój bazowy `21928081`, 2026-11-24..29)
 
-Dokument zbiorczy do niezależnej weryfikacji zamówienia przez użytkownika i agenta prowadzącego pomieszczenie `kuchnia/`.
+Dokument zbiorczy zamówienia dla pomieszczenia `kuchnia/`.
 Rejestr wszystkich zamówień: `wspolne/zamowienia/README.md`.
 Praktyczna instrukcja obsługi kalkulatora `centrum.meble.pl`: `wspolne/centrum_meble.md`.
 
@@ -10,13 +10,13 @@ Praktyczna instrukcja obsługi kalkulatora `centrum.meble.pl`: `wspolne/centrum_
 
 | Pole | Wartość |
 |---|---|
-| **Numer rozkroju (aktualny w koszyku)** | **`21928081`** *(nazwa w koszyku: `Rozkrój 21928081 (import_ku_18mm)`)* |
-| **Link do podglądu / edycji** | `https://centrum.meble.pl/rozkroj,r21928081` |
+| **Numer rozkroju (bazowy)** | **`21928081`** *(sklep nie podał nowego numeru rozkroju po dodaniu usługi ciągłości usłojenia — obowiązuje numer `21928081` z adnotacją, że dział technologiczny sklepu mógł dokonać wewnętrznej modyfikacji rozkroju dla frontów `NrF 16–21`, łącząc je w dwa pasy surowe `NrF16` i `NrF17`, co udokumentował zatwierdzonym rysunkiem [2026-11-26_centrum-meble_kuchnia_21928081_uslojenie_sklep.png](2026-11-26_centrum-meble_kuchnia_21928081_uslojenie_sklep.png))* |
+| **Link do podglądu bazowego rozkroju** | `https://centrum.meble.pl/rozkroj,r21928081` |
 | **Ważność podglądu rozkroju** | do **`22.01.2027 r.`** |
-| **Status** | **`robocze w koszyku`** — **NIEOPŁACONE** (oczekuje w `/koszyk/` na odpowiedź `centrum@meble.pl` z wyceną ciągłości usłojenia frontów `NrF 16–21` po mailu wysłanym `2026-11-25` oraz na płatność użytkownika) |
-| **Status audytu** | **ZWERYFIKOWANE 100% NA ŻYWO Z SERWERA (`21/21` formatek / `23/23` szt., `164/164` unikalnych otworów / `170/170` z SZT + `3/3` puszki `KU-F1` = `173/173` operacji CNC, `0` różnic, maks. odchyłka `0,000000 mm` — live DOM + `17/17` SVG + widok wydruku `Drukuj`)** |
+| **Status** | **`złożone` — OPŁACONE I POTWIERDZONE (`2026-11-29`)** *(w realizacji u dostawcy)* |
+| **Status audytu** | **ZWERYFIKOWANE 100% (`21/21` formatek / `23/23` szt., `173/173` operacji CNC w bazowym `21928081` z odchyłką `0,000000 mm` + audyt wektorowy CAD zatwierdzonego rysunku sklepu `NrF16` / `NrF17` dla `6/6` frontów i `56/56` otworów `MAXIMERA`)** |
 | **Wariant cięcia** | **`PREMIUM`** (dokładność 0,3 mm; zakładka `Standard` niedostępna z uwagi na 19 z 23 szt. z obróbką CNC, a wszystkie 23 szt. mieszczą się na tych samych `1,5` arkusza `PREMIUM`) |
-| **Kwota rozkroju w koszyku** | **`1 502,24 PLN` brutto** (**`1 221,26 PLN` netto**) |
+| **Kwota bazowego rozkroju** | **`1 598,33 PLN` brutto** *(w nocy `2026-11-24` z tymczasowym rabatem `1 502,24 PLN` brutto / `1 221,26 PLN` netto; przed doliczeniem przez sklep usługi ciągłości usłojenia)* |
 | **Czas wysyłki / realizacji** | **`13 dni roboczych`** *(orientacyjnie ok. `11.12.2026`; obie pozycje materiałowe dostępne z magazynu: płyta `10,20 szt.`, obrzeże `pow. 50 mb`)* |
 | **Transport / odbiór osobisty** | **`Odbiór osobisty Kraków` (`ul. Gromadzka 54`) — `0,00 PLN`** *(brak opłaty paletowej `150 PLN` przy 1,5 arkusza i maks. długości 1978 mm; kurier `506,27 PLN`)* |
 | **Opcja odpadów (`+5 PLN`)** | **Domyślnie NIEWYBRANA w koszyku** *(rekomendacja audytu: przed płatnością zaznaczyć `TAK, chcę odpady (+5 PLN)` — ok. `3,44 m²` czystej płyty `H3710 18 mm` przyda się do próbnego frezowania rowków LED `17,2 × 6` i testu pogłębiania `Ø8 × 35 → 85`)* |
@@ -98,7 +98,11 @@ Praktyczna instrukcja obsługi kalkulatora `centrum.meble.pl`: `wspolne/centrum_
    - **`21927840`** — Checkpoint Partia B2 (`W5–W8`: `KU-SOT`, `KU-SOW`, `KU-SOP`, `KU-WSB-2`; wiercenia `9 szt.`),
    - **`21927908`** — Checkpoint Partia B3 (`W9–W11`: `KU-WST`, `KU-WSD/WSS`, `KU-WSW`; wiercenia `13 szt.`),
    - **`21927987`** — Checkpoint Partia C1 (`W16–W18`: `usłojenie 21a..21c`; wiercenia `16 szt.`),
-   - **`21928081`** — **Finalny rozkrój kompletny (`W1–W21`, wiercenia `19 szt.`, `1 502,24 PLN` brutto)**, zweryfikowany w 100% i dodany do `/koszyk/`.
+   - **`21928081`** — **Finalny rozkrój bazowy (`W1–W21`, wiercenia `19 szt.`)**, zweryfikowany w 100% i dodany do `/koszyk/`.
+3. Uzgodnienie ze sklepem ciągłości usłojenia i opłacenie zamówienia (`2026-11-25..29`):
+   - `2026-11-25`: wysłanie maila do `centrum@meble.pl` z rysunkiem frontów `NrF 16–21`; otrzymanie pierwszego rysunku CAD od sklepu (wykryta drobna omyłka etykiety `22b` zamiast `22a` na górnym froncie `597 × 197` w `NrF17`).
+   - `2026-11-26`: otrzymanie poprawionego rysunku CAD od sklepu ([2026-11-26_centrum-meble_kuchnia_21928081_uslojenie_sklep.png](2026-11-26_centrum-meble_kuchnia_21928081_uslojenie_sklep.png)), potwierdzenie wektorowe 100% zgodności wymiarów, etykiet `21a–21c` / `22a–22c` i wszystkich `56` otworów, ostateczna akceptacja rysunku.
+   - `2026-11-29`: **zamówienie opłacone i potwierdzone** (sklep nie nadał nowego numeru rozkroju dla klienta — zachowano referencję do `21928081` z udokumentowaną modyfikacją pasów `NrF16` / `NrF17`).
 
 ---
 
@@ -132,10 +136,14 @@ Praktyczna instrukcja obsługi kalkulatora `centrum.meble.pl`: `wspolne/centrum_
 
 ---
 
-## 8. Mail do `centrum@meble.pl` ws. ciągłości usłojenia `21a–21c` i `22a–22c` — WYSŁANY (`2026-11-25`)
+## 8. Modyfikacja produkcyjna sklepu dla ciągłości usłojenia (`NrF16` / `NrF17`) i finalizacja (`2026-11-25..29`)
 
-- **Status:** **WYSŁANY `2026-11-25`** przez użytkownika przed opłaceniem koszyka na adres `centrum@meble.pl` wraz z poglądowym rysunkiem obu kolumn z wymiarami i numerami pozycji `NrF 16–21` (oczekuje na wycenę i dopisanie usługi zachowania ciągłości usłojenia do rozkroju **`21928081`**).
-- **Zakres zgłoszenia w mailu:**
-  1. **KOLUMNA 1** — wyciąć kolejno w pionie z jednego pasa płyty (od góry do dołu): `NrF 16` (`usłojenie 21a`, `597 × 142 mm`) → `NrF 17` (`usłojenie 21b`, `597 × 397 mm`) → `NrF 18` (`usłojenie 21c`, `597 × 397 mm`).
-  2. **KOLUMNA 2** — wyciąć kolejno w pionie z jednego pasa płyty (od góry do dołu): `NrF 19` (`usłojenie 22a`, `597 × 197 mm`) → `NrF 20` (`usłojenie 22b`, `597 × 197 mm`) → `NrF 21` (`usłojenie 22c`, `597 × 397 mm`).
-  3. Kolumny 1 i 2 nie muszą mieć wspólnego usłojenia między sobą ani z frontem `KU-F1` (`549 × 1151 mm`, `NrF 15`); pozostałe formatki w rozkroju `21928081` nie wymagają ciągłości usłojenia; zastrzeżono zakaz obracania frontów `NrF 16–21` o `180°` ze względu na niesymetryczne nawierty pod szuflady od dolnej krawędzi na tylnej stronie.
+- **Status końcowy:** **ZAMÓWIENIE OPŁACONE I POTWIERDZONE (`2026-11-29`)**.
+- **Adnotacja dot. numeru rozkroju i modyfikacji sklepu:** po mailowym zgłoszeniu z `2026-11-25` sklep przygotował modyfikację technologiczną zapewniającą pionową ciągłość słojów na obu kolumnach frontów szuflad (`słoje przechodzące`, `ABS dookoła`), nie przekazując nowego numeru rozkroju w panelu klienta. Trzymamy się zatem bazowego numeru **`21928081`** z zastrzeżeniem, że po stronie produkcji pozycje `NrF 16–21` zostały zgrupowane w dwa pasy surowe **`NrF16`** i **`NrF17`** zgodnie z zatwierdzonym w dniu `2026-11-26` rysunkiem wykonawczym od `meble.pl`:
+  - Plik rysunku od sklepu: [2026-11-26_centrum-meble_kuchnia_21928081_uslojenie_sklep.png](2026-11-26_centrum-meble_kuchnia_21928081_uslojenie_sklep.png)
+- **Wynik audytu wektorowego zatwierdzonego rysunku CAD od `meble.pl` (`2026-11-26`):**
+  1. **`NrF16` (Kolumna 1):** kolejno od góry `21a` (`597 × 142 mm`, `4` otwory) → `21b` (`597 × 397 mm`, `12` otworów) → `21c` (`597 × 397 mm`, `12` otworów).
+  2. **`NrF17` (Kolumna 2):** kolejno od góry `22a` (`597 × 197 mm`, `8` otworów; poprawiona etykieta z pierwszej wersji rysunku) → `22b` (`597 × 197 mm`, `8` otworów) → `22c` (`597 × 397 mm`, `12` otworów).
+  3. **Współrzędne wszystkich `56 / 56` otworów `MAXIMERA` (`Ø5 × 12 mm`, `Tył`):** zweryfikowane bezpośrednio ze strumienia wektorowego PDF z dokładnością `0,1 mm` (`X = 32,0` i `565,0 mm`, `Y` od dolnej krawędzi każdego frontu: `39, 58` / `117, 136` / `185, 204`; naddatek między frontami w pasie `~8,5 mm` na rzaz i frezowanie wstępne pod obrzeże `ABS 0,8 mm`; żaden front nie jest obrócony o `180°`).
+
+![Zatwierdzony rysunek wykonawczy słoje przechodzące od meble.pl (NrF16 i NrF17)](2026-11-26_centrum-meble_kuchnia_21928081_uslojenie_sklep.png)
