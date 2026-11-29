@@ -5,85 +5,26 @@
   "m2": 15.14
  },
  "kalkulator": {
-  "typy_formatek": 21,
-  "wiersze": 208
+  "typy_formatek": 24,
+  "wiersze": 289
  },
  "laczniki": {
-  "konfirmaty": 155,
+  "konfirmaty": 73,
   "kolki": 0,
   "otwory_pod_kolki": 0,
-  "otwory_nieprzelotowe": 26,
+  "otwory_nieprzelotowe": 218,
   "puszki_zawiasow": 12
  },
  "zaslepki": {
-  "widoczne": 47,
-  "ukryte": 108,
-  "widoczne_wg_czesci": {
-   "NSB-1": 2,
-   "PWB-1": 8,
-   "S1B-2": 7,
-   "S1D": 4,
-   "S2B-2": 5,
-   "S2D": 4,
-   "SDBL": 6,
-   "SSD": 4,
-   "SZBL": 5,
-   "SZD": 2
-  },
-  "widoczne_miejsca": [
-   "NSB-1 → NSD (x 1014, y 443, z 50)",
-   "NSB-1 → NSW (x 1014, y 2149, z 50)",
-   "PWB-1 → PWD (x 1014, y 2169, z 58)",
-   "PWB-1 → PWD (x 1014, y 2169, z 396)",
-   "PWB-1 → PWD (x 1014, y 2169, z 733)",
-   "PWB-1 → PWT (x 1014, y 2228, z 17)",
-   "PWB-1 → PWT (x 1014, y 2592, z 17)",
-   "PWB-1 → PWW (x 1014, y 2651, z 58)",
-   "PWB-1 → PWW (x 1014, y 2651, z 396)",
-   "PWB-1 → PWW (x 1014, y 2651, z 733)",
-   "S1B-2 → S1C-1 (x 2058, y 733, z 732)",
-   "S1B-2 → S1C-1 (x 2058, y 814, z 732)",
-   "S1B-2 → S1C-2 (x 2058, y 733, z 58)",
-   "S1B-2 → S1C-2 (x 2058, y 814, z 58)",
-   "S1B-2 → S1D (x 2058, y 675, z 100)",
-   "S1B-2 → S1D (x 2058, y 675, z 370)",
-   "S1B-2 → S1D (x 2058, y 675, z 640)",
-   "S1D → S1C-1 (x 1679, y 661, z 732)",
-   "S1D → S1C-1 (x 1936, y 661, z 732)",
-   "S1D → S1C-2 (x 1714, y 661, z 58)",
-   "S1D → S1C-2 (x 1901, y 661, z 58)",
-   "S2B-2 → S2C-1 (x 2058, y 1004, z 732)",
-   "S2B-2 → S2C-2 (x 2058, y 1004, z 58)",
-   "S2B-2 → S2D (x 2058, y 940, z 100)",
-   "S2B-2 → S2D (x 2058, y 940, z 370)",
-   "S2B-2 → S2D (x 2058, y 940, z 640)",
-   "S2D → S2C-1 (x 1679, y 926, z 732)",
-   "S2D → S2C-1 (x 1936, y 926, z 732)",
-   "S2D → S2C-2 (x 1714, y 926, z 58)",
-   "S2D → S2C-2 (x 1901, y 926, z 58)",
-   "SDBL → SDP-1 (x 1534, y 629, z 405)",
-   "SDBL → SDP-1 (x 1534, y 629, z 733)",
-   "SDBL → SDP-2 (x 1534, y 1104, z 405)",
-   "SDBL → SDP-2 (x 1534, y 1104, z 733)",
-   "SDBL → SDW (x 1534, y 2147, z 396)",
-   "SDBL → SDW (x 1534, y 2147, z 733)",
-   "SSD → SSC-1 (x 1159, y 218, z 775)",
-   "SSD → SSC-1 (x 1401, y 218, z 775)",
-   "SSD → SSC-2 (x 1194, y 218, z 101)",
-   "SSD → SSC-2 (x 1366, y 218, z 101)",
-   "SZBL → SZD (x 1014, y 186, z 58)",
-   "SZBL → SZD (x 1014, y 186, z 396)",
-   "SZBL → SZD (x 1014, y 186, z 733)",
-   "SZBL → SZT (x 1014, y 245, z 17)",
-   "SZBL → SZT (x 1014, y 362, z 17)",
-   "SZD → SZT (x 1088, y 171, z 17)",
-   "SZD → SZT (x 1472, y 171, z 17)"
-  ]
+  "widoczne": 0,
+  "ukryte": 73,
+  "widoczne_wg_czesci": {},
+  "widoczne_miejsca": []
  },
- "polaczenia": 63,
- "otwory_lacznie": 336,
+ "polaczenia": 27,
+ "otwory_lacznie": 489,
  "kolizje_otworow": 0,
- "strony_arkusza": 35,
+ "strony_arkusza": 38,
  "formatki_16mm": {
   "pozycje": 9,
   "sztuki": 15,
@@ -91,6 +32,6 @@
  },
  "kalkulator_16mm": {
   "typy_formatek": 14,
-  "wiersze": 90
+  "wiersze": 166
  }
 }

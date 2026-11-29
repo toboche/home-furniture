@@ -117,6 +117,8 @@ function skrzynka(kod,opis,xl,lw,y0,h,dyst,cof){
 }
 
 /* Szuflady wewnętrzne S1 i S2 w SD (między SDP-1 góra 638 a SDP-2 spód 1095, łącznie 457 mm):
+   obie wyposażone w TIP-ON BLUMOTION L1 (T60L7340 + wałek T60.1125W) ORAZ symetryczne szczeliny 22 mm na palce
+   (można zarówno nacisnąć front na klik, jak i pociągnąć ręką za górny rant F7/F8 bez ryzyka dla mechanizmu!):
    granica na y = 903 omija 2. zawias drzwi F4 (cy = 870,8 mm, prowadnik 173H7100 na y ≈ 849–893):
    - S1 (dolna): przedział 638–903 (265), skrzynka HSK1 = 210 (654–864), front wewnętrzny F7 (642–883, wys. 241;
      19 mm rantu chwytowego ponad S1C-1 i symetryczna szczelina 22 mm na palce między F7 a F8);
@@ -203,9 +205,9 @@ var ITEMS=[
   {n:'SDP-2: Szafa dół: półka stała nad szufladami (1095–1113)',layer:'Półki',x:XT0+P,y:YPK-P,z:ODS+P,w:WT,h:P,d:KD-P,c:POL},
   {t:'cyl3',n:'Drążek na kurtki Ø25 (oś 2088, 50 pod wieńcem)',layer:'Wyposażenie',ax:'x',px:(XT0+XT1)/2,py:YD-P-50,pz:(ODS+P+ZK)/2,r:12.5,len:WT,c:0x9aa5ad},
   {n:'F4: Szafa dół: jedne drzwi (557 × 1981,5; prześwit 0–177 na wyjazd robota), zawiasy po prawej, 1 × TIP-ON 956A1004 na y 1125',layer:'Fronty',x:XT0+1.5,y:YN,z:ZK,w:XT1-XT0-3,h:YP-1.5-YN,d:P,c:FR,o:0.55},
-  /* Fronty wewnętrzne szuflad S1 i S2 (pełne podparcie pod sprzęgła Blum T51.7601, u góry symetryczne szczeliny 22 mm na palce) */
-  {n:'F7: Front wewnętrzny szuflady dolnej S1 (493 × 241; nad nim 22 mm szczeliny na palce)',layer:'Fronty',x:XT0+P+3,y:YF7,z:ZK-COF,w:WT-DYS-6,h:HF7,d:P,c:FR,o:0.75},
-  {n:'F8: Front wewnętrzny szuflady górnej S2 (493 × 168; nad nim 22 mm szczeliny na palce)',layer:'Fronty',x:XT0+P+3,y:YF8,z:ZK-COF,w:WT-DYS-6,h:HF8,d:P,c:FR,o:0.75},
+  /* Fronty wewnętrzne szuflad S1 i S2 (TIP-ON BLUMOTION + symetryczne szczeliny 22 mm na palce: działa i klik, i chwyt ręką) */
+  {n:'F7: Front wewnętrzny szuflady dolnej S1 (493 × 241; TIP-ON BLUMOTION + 22 mm szczeliny na palce)',layer:'Fronty',x:XT0+P+3,y:YF7,z:ZK-COF,w:WT-DYS-6,h:HF7,d:P,c:FR,o:0.75},
+  {n:'F8: Front wewnętrzny szuflady górnej S2 (493 × 168; TIP-ON BLUMOTION + 22 mm szczeliny na palce)',layer:'Fronty',x:XT0+P+3,y:YF8,z:ZK-COF,w:WT-DYS-6,h:HF8,d:P,c:FR,o:0.75},
 
   /* Osprzęt, dystanse i prowadnice stałe komory robota */
   {n:'Kratka wentylacyjna komory robota w SDBL ('+KR_W+' × '+KR_H+', nad szezlongiem; wycięcie ok. 225 × 48)',layer:'Osprzęt',x:XT0-2,y:KR_Y-KR_H/2,z:KR_Z-KR_W/2,w:P+4,h:KR_H,d:KR_W,c:0xd4d8dd},
@@ -214,8 +216,8 @@ var ITEMS=[
   {n:'Odbojnik TIP-ON 956A1004 + adapter 956A1201 drzwi F4 (na SDBL nad półką SDP-2, y 1125)',layer:'Osprzęt',x:XT0+P,y:1120,z:ZK-76,w:15,h:15,d:76,c:0x5a6068},
   {n:'Prowadnica kulkowa Amix DB/53 BLOK 600 (Lock-In/Out, 100 kg), lewa (stała szyna na SDBL, y 13–66)',layer:'Taca wysuwana',x:XT0+P,y:Y_PRZESWIT+KAT_G,z:ZT0,w:19.8,h:H53_H,d:600,c:0x5a6570},
   {n:'Prowadnica kulkowa Amix DB/53 BLOK 600 (Lock-In/Out, 100 kg), prawa (stała szyna na SDBP, y 13–66)',layer:'Taca wysuwana',x:XT1-P-19.8,y:Y_PRZESWIT+KAT_G,z:ZT0,w:19.8,h:H53_H,d:600,c:0x5a6570},
-  {n:'Listwa dystansowa ze sklejki brzozowej 25 × 42 × 700 pod prawą prowadnicę S1 (omija zawiasy F4)',layer:'Osprzęt',x:XT1-P-DYS,y:YS1,z:ZK-COF-700-4,w:DYS,h:42,d:700,c:0x8a939c},
-  {n:'Listwa dystansowa ze sklejki brzozowej 25 × 42 × 700 pod prawą prowadnicę S2 (powyżej 2. zawiasu F4)',layer:'Osprzęt',x:XT1-P-DYS,y:YS2,z:ZK-COF-700-4,w:DYS,h:42,d:700,c:0x8a939c},
+  {n:'Listwa dystansowa ze sklejki brzozowej 25 × 42 × 695 pod prawą prowadnicę S1 (omija zawiasy F4, 6 mm za F7 pod TIP-ON)',layer:'Osprzęt',x:XT1-P-DYS,y:YS1,z:ZK-COF-700-1,w:DYS,h:42,d:695,c:0x8a939c},
+  {n:'Listwa dystansowa ze sklejki brzozowej 25 × 42 × 695 pod prawą prowadnicę S2 (powyżej 2. zawiasu F4, 6 mm za F8 pod TIP-ON)',layer:'Osprzęt',x:XT1-P-DYS,y:YS2,z:ZK-COF-700-1,w:DYS,h:42,d:695,c:0x8a939c},
 
   /* ===== Szafa wysoka, część górna SG (2160–2660): bez półki ===== */
   {n:'SGB-1: Szafa góra: bok lewy',layer:'Ścianki boczne',x:XT0,y:YP,z:ODS,w:P,h:YT-YP,d:KD,c:BOK},

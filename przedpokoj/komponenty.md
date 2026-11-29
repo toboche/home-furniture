@@ -38,24 +38,27 @@ oraz `50` w skrzynkach szuflad `16 mm`), kołki `0`, widoczne łby w korpusach `
 | **Blum TIP-ON długi z magnesem (`956A1004`, skok `38 mm`)** + adapter prosty **`956A1201`** | 2 kpl. | po **1 szt.** na wysokie drzwi `F2` (na `NSB-2`, `y ≈ 1125`) i `F4` (na `SDBL`, `y ≈ 1125` tuż nad półką `SDP-2` — nie dawać 2 szt. na jedno skrzydło!) |
 | **Blum TIP-ON krótki z magnesem (`956.1004`, skok `17 mm`)** + adapter prosty **`956.1201`** | 2 kpl. | po **1 szt.** na niskie fronty górne `F3` (`PW`) i `F5` (`SG`) o wysokości `499,5 mm` |
 
-## 5. Szuflady: Blum MOVENTO 766H7000S (NL = 700 mm, 60 kg)
+## 5. Szuflady: Blum MOVENTO 766H7000S (NL = 700 mm, 60 kg) + TIP-ON BLUMOTION
 | Pozycja | Ilość | Uwagi |
 |---|---|---|
 | **Blum MOVENTO `766H7000S`** (`NL = 700 mm`, `60 kg`, `BLUMOTION S` — uniwersalna także pod `TIP-ON BLUMOTION`) | 3 kpl. | jednolicie dla wszystkich 3 szuflad: `SS` (`szezlong`), `S1` (`szafa dół`) i `S2` (`szafa góra`) |
-| **Blum TIP-ON BLUMOTION jednostka `L1` (`T60L7340`, `0–20 kg`)** (w komplecie z zabierakami i `2 × T60.000D`) | 1 kpl. | dla `SS` (`pusta skrzynka + F1 ≈ 10,4 kg`, wsad butów do `~9,5 kg`; przy stałym wsadzie `> 9,5 kg` wybrać `L3 T60L7540`) |
-| Wałek synchronizacji **Blum `T60.1125W`** | 1 szt. | dla `SS`, docinany na `LW − 267 = 484 − 267 = 217 mm` |
-| **Listwa dystansowa ze sklejki brzozowej / drewna liściastego `25 × 42 × 700 mm`** | 2 szt. | pod prawe szyny `S1` (`y = 638–680`) i `S2` (`y = 903–945`) na `SDBP` + `12 × wkręt Ø4,5 × 35 mm` (sztywne podparcie na całej długości 700 mm!) |
+| **Blum TIP-ON BLUMOTION jednostka `L1` (`T60L7340`, `0–20 kg`)** (w komplecie z zabierakami i `2 × T60.000D`) | 3 kpl. | dla **wszystkich 3 szuflad** (`SS`, `S1`, `S2`) — w `S1`/`S2` pozwala zarówno otwierać na klik, jak i łapać ręką za górny rant `F7`/`F8` bez ryzyka dla mechanizmu |
+| Wałek synchronizacji **Blum `T60.1125W`** | 3 szt. | docinane na `LW − 267`: `217 mm` dla `SS` (`LW = 484`) oraz `2 × 232 mm` dla `S1` i `S2` (`LW = 499`) |
+| **Listwa dystansowa ze sklejki brzozowej / drewna liściastego `25 × 42 × 695 mm`** | 2 szt. | pod prawe szyny `S1` (`y = 638–680`) i `S2` (`y = 903–945`) na `SDBP` (`z = 40–735`, `5 mm` za `F7/F8` na skok `TIP-ON`) + `12 × wkręt Ø4,5 × 35 mm` |
 | Sprzęgła / zaczepy frontowe **`Blum T51.7601` (L+P)** | 3 kpl. | mocowane do `F1`, `F7` i `F8` oraz den `SSD`, `S1D`, `S2D` wg wzornika **`Blum T65.1000.02`** |
-| Wkręty `Ø3,5 × 15 mm` (`~36 szt.` do szyn `766H` i `T51.7601`) + wkręty `Ø4,0 × 30 mm` z podkładkami (`12 szt.` do `F1, F7, F8`) | 1 zestaw | w dnie `16 mm` maks. długość `15 mm`; mocowanie frontów `F1, F7, F8` przez rozwiercone otwory `Ø6` w `SSC-1, S1C-1, S2C-1` dla regulacji `±2 mm` |
+| Wkręty `Ø3,5 × 15 mm` (`~36 szt.` do szyn `766H` i `T51.7601`) + wkręty `Ø4,0 × 30 mm` z zaślepkami `W960` (`12 szt.` do `F1, F7, F8`) | 1 zestaw | w dnie `16 mm` maks. długość `15 mm`; mocowanie frontów `F1, F7, F8` od wewnątrz `C-1` (`pakiet 34 mm`, gwint nie wychodzi na wylot) |
 
-## 6. Złącza korpusowe, kotwienie i wykończenie
+## 6. Niewidoczne złącza korpusowe (0 widocznych konfirmatów!), kotwienie i wykończenie
 | Pozycja | Ilość | Uwagi |
 |---|---|---|
-| Konfirmaty **`7 × 50 mm`** (`18 mm`) + konfirmaty **`5 × 40 mm`** (`skrzynki 16 mm`) | 105 + 50 szt. | kupić z zapasem (`120 + 60 szt.`); łby na stykach międzykorpusowych i w skrzynkach `16 mm` pogłębić fazownikiem `Ø10–11` |
-| Śruby łącznikowe meblowe `M4` (tuleja + śruba pod pakiet `36 mm`) | 12 szt. | `4 × SZBP ↔ SDBL`, `4 × NSB-2 ↔ SDBL`, `4 × PWB-2 ↔ SGB-1` |
-| Wkręty zespalające korpusy w pionie `Ø4,0 × 30 mm` + twarde podkładki dystansowe `2 mm` i `4 mm` | 12 szt. | `SGD → SDW` (`luz 4 mm`), `PWD → NSW` (`luz 2 mm`), `NSD → SZW` (`luz 4 mm`) |
+| **Häfele Minifix 15 do płyty `18 mm`**: obudowa `Ø15 × 13,5 mm` (`262.26.051`) | 29 szt. (kupić 35) | widoczne boki `SZBL`, `NSB-1`, `PWB-1` i `SDBL` — wszystkie gniazda ukryte od spodu/góry/tyłu (zero otworów przelotowych na widocznych bokach!) |
+| **Häfele Minifix 15 do płyty `16 mm`**: obudowa `Ø15 × 12,5 mm` (`262.26.031`) | 38 szt. (kupić 45) | skrzynki szuflad `SS`, `S1`, `S2` — gniazda od spodu dna, pod frontami `F1/F7/F8` i z tyłu (boki i wnętrza szuflad w 100% gładkie!) |
+| **Trzpień mimośrodu Häfele Minifix `B24`** (gwint Euro `Ø5 × 11 mm`, `262.27.042`) | 67 szt. (kupić 75) | wspólny dla `18 mm` (`29`) i `16 mm` (`38`) |
+| **Kołki drewniane bukowe ryflowane `Ø8 × 30 mm`** + klej do drewna D3 (Wikol) | 58 szt. (paczka 100) | `22 szt.` w korpusach `18 mm` + `36 szt.` w skrzynkach szuflad `16 mm` |
+| Zaślepki mimośrodów `Ø17 mm` w kolorze płyty `18 mm` | 6 szt. | tylko na `3` gniazda na górze `PWD` (wys. `2,18 m` w pawlaczu) i opcjonalnie `3` od spodu `SDP-2` |
+| Konfirmaty **`7 × 50 mm`** (wyłącznie w zakrytych ściankach wewnętrznych / od ściany) | 73 szt. (paczka 100) | **`0` widocznych konfirmatów w całym przedpokoju!** Łby na stykach międzykorpusowych pogłębić fazownikiem `Ø10–11` o `0,5–1 mm` |
+| Wkręty nieprzelotowe do drewna `Ø4,0 × 30 mm` (stożkowe PZ2, pakiet płyt `36 mm`) + podkładki dystansowe `2` i `4 mm` | 24 szt. | zespolenie sąsiednich korpusów z miejsc zakrytych: `SZBP → SDBL` (za szufladą `SS`), `NSB-2 → SDBL` (z wnętrza `NS`), `PWB-2 → SGB-1` oraz w pionie (`SGD → SDW`, `PWD → NSW`, `NSD → SZW`) — **zero wystających gwintów i tulei w szafach!** |
 | Kątowniki montażowe stalowe `30 × 30 × 2 mm` z maskownicami | 4 szt. | kotwienie bezplecowej szafki `NS` do ściany (z dala od pionu kablowego rozdzielnicy!) |
-| Zaślepki konfirmatów samoprzylepne w kolorze płyty `18 mm` | 23 szt. | widoczne łby korpusów (`SZBL`: 5, `SZD`: 2, `NSB-1`: 2, `PWB-1`: 8, `SDBL`: 6) |
 | Ślizgacze meblowe tworzywowe płaskie **`grubość 2,0 mm`** + odbojnik silikonowy pod drzwi `D2` + silikon sanitarny | 1 zestaw | pod `SZBL, SZBP, SDBL, SDBP`; odbojnik na lewy narożnik szezlonga (`D2` na `91,4°`) |
 | Drążek ubraniowy `Ø25 mm` (dł. `524 mm`) + 2 rozetki boczne + `6 × wkręt Ø3,5 × 16 mm` | 1 kpl. | wnętrze `SD` (`oś 2088 mm`) |
 | Klej montażowy hybrydowy MS Polimer + twarde podkładki dystansowe `2–8 mm` | 1–2 tubki | pionowanie i przyklejenie zaślepki `F6` na pionie `EI60` oraz stabilizacja dołu `SDBP` (`WT = 524,0 mm`) |

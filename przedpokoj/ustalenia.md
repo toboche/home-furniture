@@ -36,34 +36,38 @@ Założenia domyślne: `wspolne/zasady.md`; różnice zapisujemy tutaj. Pomiary:
     oraz **dolne krawędzie oklejone obrzeżem ABS** (dodać ręcznie w kalkulatorze!).
   - Montaż od góry: najpierw korpusy górne (`PW`, `SG` na `2160–2660`) oraz `NS` (`434–2158`), potem dolne (`SD` wys. `2–2156`,
     `SZ` wys. `2–430`) wsuwane poziomo pod nie z realnym luzem **`4 mm`** (oraz `2 mm` luzu między górą `NS` `2158` a spodem `PWD` `2160`).
-  - **Obowiązkowe fazowanie łbów konfirmatów na stykach modułów:** wszystkie otwory pod konfirmaty na płaszczyznach styku
-    `x = 1540` (`PWB-2, SGB-1, SZBP, SDBL, NSB-2`), górze `SZW`, górze `SDW` oraz spodzie `SGD` i `PWD` pogłębić fazownikiem
-    `Ø10–11 mm` o `0,5–1,0 mm` poniżej lica płyty przed złożeniem zestawu.
+  - **Zero widocznych konfirmatów, gwintów i nieużywanych nawiertów (zarówno z zewnątrz, jak i przy otwartych szafkach/szufladach):**
+    wszystkie widoczne boki korpusów (`SZBL`, `NSB-1`, `PWB-1` od strony `D2` oraz `SDBL` nad szezlongiem), sufit wnęki na buty (`SZD`)
+    oraz wszystkie skrzynki szuflad `16 mm` (`SS`, `S1`, `S2`) łączone są **niewidocznymi złączami mimośrodowymi `Häfele Minifix 15` (`B24`)
+    + kołkami drewnianymi `Ø8 × 30 mm`**, dzięki czemu w całym przedpokoju liczba widocznych łbów konfirmatów wynosi **`0`**. Pozostałe `73`
+    konfirmaty `7 × 50` leżą wyłącznie na zakrytych licach międzykorpusowych (`PWB-2, SGB-1, SZBP, NSB-2`), od ściany/pionu i pod poduszką
+    (ich łby na stykach pogłębić fazownikiem `Ø10–11` o `0,5–1,0 mm`). Sąsiednie moduły skręcane są nieprzelotowymi wkrętami `Ø4 × 30 mm`
+    w pakiet `36 mm` od stron zakrytych (wnętrze `NS` i za szufladą `SS`), więc wewnątrz otwartej szafy `SD` nie wystaje żaden gwint ani tuleja.
 - Fronty bez uchwytów, otwierane `TIP-ON` na zawiasach bez sprężyny **`Blum CLIP top 110° INSERTA 70T3590.TL` (`0 mm`)** (`PP-P0-01`).
   Kolor docelowy do decyzji (np. `Egger U702 ST9 Kaszmir` jak w pralni i garderobie).
 
 ### Szezlong SZ (X 20–540, w modelu x 1020–1540)
 - Szerokość 520 (`WB = 484`), głębokość korpusu `775` (`z = 8–783`), wysokość `460` z poduszką `30` (`520 × 683 × 30`, `z = 118–801`).
 - Samodzielny korpus na dwóch bokach `SZBL` i `SZBP` stojących na ślizgaczach `2 mm` (`y = 2–412`, wys. formatek `410`).
-  Dno `SZD` (`177–195`) na 6 konfirmatach między bokami; otwarta wnęka na buty `0–177` (`484 × 177`) bez żadnych nóżek pośrodku.
-- Boki `SZBP` i `SDBL` skręcone `4 śrubami łącznikowymi M4`.
+  Lewy widoczny bok `SZBL` na mimośrodach `Minifix 15` + kołkach (gniazda `SZD` od góry pod szufladą `SS`, sufit wnęki na buty `0–177` gładki).
+- Boki `SZBP` i `SDBL` skręcone od wnętrza skrzyni szezlonga (za bokiem szuflady `SSB-2`) `4 wkrętami Ø4 × 30 mm` (nieprzelotowo w `36 mm`).
 - Szuflada na buty `SS` + front `F1` (`177–430`, `517 × 253`): **`Blum MOVENTO 766H7000S` (`NL = 700, 60 kg`, wariant uniwersalny
   współpracujący z `TIP-ON BLUMOTION`, `PP-P1-01`)** + `T60L7340 (L1)` i wałek `T60.1125W` (docinany na `484 − 267 = 217 mm`).
 
 ### Szafka nad szezlongiem NS (zasłania rozdzielnicę)
 - **Głębokość `ZN = 100 mm` (`z = 0–100`, lico frontu `F2` na `z = 118`, `PP-P2-01`):** spełnia próg `≥ 100 mm` kalkulatora
-  `centrum.meble.pl`, odblokowując pełne fabryczne nawierty CNC na `NSB-1`, `NSB-2`, `NSD` i `NSW` (w tym 8 pilotów `Ø3 × 12` pod zawiasy `F2`).
+  `centrum.meble.pl`, odblokowując pełne fabryczne nawierty CNC na `NSB-1`, `NSB-2`, `NSD` i `NSW` (w tym 8 pilotów `Ø3 × 12` pod zawiasy `F2` oraz mimośrody + kołki na `NSB-1`).
 - Wysokość korpusu `434–2158` (`1724 mm`): `4 mm` luzu nad blatem szezlonga `SZW` (`430`) i `2 mm` pod dnem pawlacza `PWD` (`2160`).
   Drzwi `F2` (`517 × 1697`, `y = 461,5–2158,5`), zawiasy po lewej, **1 × długi `TIP-ON 956A1004 + 956A1201`** na `NSB-2` na `y ≈ 1125` (`PP-P1-05`).
 - Bez pleców: kotwiona do ściany `4 stalowymi kątownikami 30 × 30 × 2 mm` z maskownicami (na `NSB-1` i z dala od pionu kablowego rozdzielnicy!)
-  oraz spięta prawym bokiem `NSB-2` z `SDBL` (`4 × śruba M4`). W razie występu blaszanej ramki rozdzielnicy (`2–3 mm`) podłożyć dystanse
+  oraz spięta prawym bokiem `NSB-2` z `SDBL` (`4 × wkręt Ø4 × 30 mm` z wnętrza `NS` — nie przebija ścianki `SDBL`!). W razie występu blaszanej ramki rozdzielnicy (`2–3 mm`) podłożyć dystanse
   pod `NSB-2` powyżej/poniżej rozdzielnicy; drzwiczki rozdzielnicy otwierają się wewnątrz `NS` swobodnie do `> 100°`.
 
 ### Pawlacz PW nad szezlongiem
-- Korpus `500` (`2160–2660`), front `F3` (`517 × 499,5`, `2161,5–2661`), zawiasy od D2, **1 × krótki `TIP-ON 956.1004`**.
+- Korpus `500` (`2160–2660`), front `F3` (`517 × 499,5`, `2161,5–2661`), zawiasy od D2, **1 × krótki `TIP-ON 956.1004`**, lewy bok `PWB-1` na mimośrodach + kołkach.
 - **Zakaz wiercenia w ścianie nad rozdzielnicą (`X = 150–540`, `PP-P1-04`):** lewą stronę `PW` zakotwić w bezpiecznej strefie przy `D2`
-  (`X ≈ 60–120`, po kontroli detektorem przewodów i grubości ścianki działowej łazienki!), a prawą stronę podwiesić `4 śrubami łącznikowymi M4`
-  przez `PWB-2 ↔ SGB-1` do zakotwionego korpusu `SG`.
+  (`X ≈ 60–120`, po kontroli detektorem przewodów i grubości ścianki działowej łazienki!), a prawą stronę podwiesić `4 wkrętami Ø4 × 30 mm`
+  przez `PWB-2 → SGB-1` do zakotwionego korpusu `SG`.
 
 ### Szafa wysoka SD + SG (X 540–1100, szerokość 560, wnętrze WT = 524)
 - Korpus dolny `SD` (`y = 2–2156`, boki `SDBL` i `SDBP` wys. `2154` na ślizgaczach `2 mm`) oraz górny `SG` (`2160–2660`).
@@ -103,20 +107,19 @@ Założenia domyślne: `wspolne/zasady.md`; różnice zapisujemy tutaj. Pomiary:
 
 #### Szuflady wewnętrzne S1+F7 i S2+F8 oraz strefa kurtek (638–2138 mm, po audycie v1)
 - Podział `638–903` (`S1`, `265 mm`) oraz `903–1095` (`S2`, `192 mm`) bezkolizyjnie omija 2. zawias `F4` (`cy = 870,8 mm`, prowadnik `851–889 mm`).
-- Pod prawe prowadnice `S1` i `S2` zastosowano **pełne listwy dystansowe ze sklejki brzozowej `25 × 42 × 700 mm`** przykręcone do `SDBP` równo z prowadnicami na `z = 36–736 mm` (`4 mm` za tylnym licem frontów wewnętrznych `F7/F8`, podpierające również tylną stopkę prowadnicy, `PP-P1-01`).
-- Szuflady `S1` i `S2` wyposażono w oklejone **fronty wewnętrzne `18 mm` (`F7: 493 × 241`, `y = 642–883` oraz `F8: 493 × 168`, `y = 905–1073`, `COF = 43 mm`, `PP-P0-02`)**,
-  zapewniające pełne podparcie pod sprzęgła **`Blum T51.7601`**, ranty chwytowe wystające ponad czoła skrzynek (`19 mm` nad `S1C-1` i `14 mm` nad `S2C-1`) oraz równe, symetryczne szczeliny chwytowe na palce po **`22 mm`** (`883–905` między `F7` a `F8` oraz `1073–1095` pod `SDP-2`).
+- Pod prawe prowadnice `S1` i `S2` zastosowano **pełne listwy dystansowe ze sklejki brzozowej `25 × 42 × 695 mm`** przykręcone do `SDBP` na `z = 40–735 mm` (`5 mm` za tylnym licem frontów wewnętrznych `F7/F8`, co daje pełny zapas na `2,5 mm` skoku wyzwalania `TIP-ON BLUMOTION` oraz podparcie tylnej stopki prowadnicy, `PP-P1-01`).
+- Szuflady `S1` i `S2` wyposażono **jednocześnie w `Blum TIP-ON BLUMOTION L1 (T60L7340)` + wałek `T60.1125W` (`232 mm`) ORAZ w oklejone fronty wewnętrzne `18 mm` (`F7: 493 × 241`, `y = 642–883` i `F8: 493 × 168`, `y = 905–1073`, `COF = 43 mm`, `PP-P0-02`)** z symetrycznymi szczelinami chwytowymi po **`22 mm`** i rantami `19 mm`/`14 mm` ponad czołami skrzynek — można je zarówno nacisnąć na klik (`TIP-ON`), jak i pociągnąć ręką za górny rant frontu bez ryzyka dla mechanizmu.
 
-## Skrzynki szuflad (Blum MOVENTO 766H7000S, NL = 700 mm, 60 kg)
-Wszystkie 3 szuflady korzystają z uniwersalnych prowadnic **`Blum MOVENTO 766H7000S`** (`wariant bez podcięć tylnika`, `SKW = LW − 42`,
-`DB = 690`, `REC = 13`, `YPOD = 16`, górne krawędzie boków i czół/tyłów `16 mm` oklejone `ABS 0,8 mm W960`, konfirmaty `5 × 40`,
+## Skrzynki szuflad (Blum MOVENTO 766H7000S + TIP-ON BLUMOTION, NL = 700 mm, 60 kg)
+Wszystkie 3 szuflady korzystają z uniwersalnych prowadnic **`Blum MOVENTO 766H7000S`** + **`TIP-ON BLUMOTION L1 (T60L7340)` + wałek `T60.1125W`** (`wariant bez podcięć tylnika`, `SKW = LW − 42`,
+`DB = 690`, `REC = 13`, `YPOD = 16`, górne krawędzie boków i czół/tyłów `16 mm` oklejone `ABS 0,8 mm W960`, **złącza niewidoczne `Minifix 15` (`Ø15 × 13`) + kołki `Ø8 × 30`** — boki i wnętrza skrzynek w 100% gładkie bez konfirmatów;
 2 otwory `Ø6 × 10` w tylnej krawędzi dna wiercone ze wzornikiem `Blum T65.1000.02`; przy montażu kontrolować miarką światło `LW` w tolerancji `+1,5 / −0,0 mm`):
 
 | SKRZYNKA | FRONT | PRZEDZIAŁ (WYS.) | WYS. BOKU | WNĘTRZE (SZER. × WYS. × GŁĘB.) | OKUCIA |
 |---|---|---|---|---|---|
-| SS (szezlong, `LW = 484`) | `F1` (`517 × 253`) | 195–412 (217) | 190 | 442 × 161 × 658 | `766H7000S` + `TIP-ON BLUMOTION L1 (T60L7340)` + `T60.1125W` |
-| S1 (szafa dół, `LW = 499`) | `F7` (`493 × 241`, wewn.) | 638–903 (265) | 210 | 457 × 181 × 658 | `766H7000S` + listwa `25 × 42 × 700` |
-| S2 (szafa góra, `LW = 499`) | `F8` (`493 × 168`, wewn.) | 903–1095 (192) | 140 | 457 × 111 × 658 | `766H7000S` + listwa `25 × 42 × 700` |
+| SS (szezlong, `LW = 484`) | `F1` (`517 × 253`) | 195–412 (217) | 190 | 442 × 161 × 658 | `766H7000S` + `T60L7340` + wałek `217` |
+| S1 (szafa dół, `LW = 499`) | `F7` (`493 × 241`, wewn.) | 638–903 (265) | 210 | 457 × 181 × 658 | `766H7000S` + `T60L7340` + wałek `232` + listwa `25 × 42 × 695` |
+| S2 (szafa góra, `LW = 499`) | `F8` (`493 × 168`, wewn.) | 903–1095 (192) | 140 | 457 × 111 × 658 | `766H7000S` + `T60L7340` + wałek `232` + listwa `25 × 42 × 695` |
 
 ## Ręczne uzupełnienia w kalkulatorze `centrum.meble.pl` (poza `kalkulator_nawierty.csv`)
 1. **Drugie krawędzie okleiny `ABS 0,8 mm` na płytach `18 mm`:**

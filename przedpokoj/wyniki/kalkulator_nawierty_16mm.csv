@@ -1,91 +1,167 @@
 ﻿LP;FORMATKA;KODY;SZT;SZER=DL;WYS=SZ;OKLEJ KRAWEDZ NR;RODZAJ;POWIERZCHNIA/KRAWEDZ;X lub ODLEGLOSC OD 0;Y;SREDNICA;GLEBOKOSC
-1;SSB-1;SSB-1;1;690;190;brak;PLASZCZYZNA;Tył;8.0;79;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;8.0;140;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;100;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;370;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;640;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;79;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;140;5;przelotowo
-2;SSB-2;SSB-2;1;690;190;brak;PLASZCZYZNA;Przód;8.0;79;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;8.0;140;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;100;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;370;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;640;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;682.0;79;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;682.0;140;5;przelotowo
-3;SSD;SSD;1;690;442;brak;PLASZCZYZNA;Tył;8.0;135;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;8.0;307;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;100;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;342;5;przelotowo
-;;;;;;;CZOŁO;Krawędź 3;50;;4;35
-;;;;;;;CZOŁO;Krawędź 3;320;;4;35
-;;;;;;;CZOŁO;Krawędź 3;590;;4;35
-;;;;;;;CZOŁO;Krawędź 1;50;;4;35
-;;;;;;;CZOŁO;Krawędź 1;320;;4;35
-;;;;;;;CZOŁO;Krawędź 1;590;;4;35
-4;SSC-1;SSC-1;1;442;161;brak;CZOŁO;Krawędź 4;50;;4;35
-;;;;;;;CZOŁO;Krawędź 3;100;;4;35
-;;;;;;;CZOŁO;Krawędź 4;111;;4;35
-;;;;;;;CZOŁO;Krawędź 3;342;;4;35
-;;;;;;;CZOŁO;Krawędź 2;50;;4;35
-;;;;;;;CZOŁO;Krawędź 2;111;;4;35
-5;SSC-2;SSC-2;1;442;161;brak;CZOŁO;Krawędź 4;50;;4;35
-;;;;;;;CZOŁO;Krawędź 4;111;;4;35
-;;;;;;;CZOŁO;Krawędź 3;135;;4;35
-;;;;;;;CZOŁO;Krawędź 3;307;;4;35
-;;;;;;;CZOŁO;Krawędź 2;50;;4;35
-;;;;;;;CZOŁO;Krawędź 2;111;;4;35
-6;S1B-1;S1B-1;1;690;210;brak;PLASZCZYZNA;Tył;8.0;79;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;8.0;160;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;100;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;370;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;640;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;79;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;160;5;przelotowo
-7;S1B-2;S1B-2;1;690;210;brak;PLASZCZYZNA;Przód;8.0;79;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;8.0;160;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;100;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;370;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;640;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;682.0;79;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;682.0;160;5;przelotowo
-8;S1D;S1D, S2D;2;690;457;brak;PLASZCZYZNA;Tył;8.0;135;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;8.0;322;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;100;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;357;5;przelotowo
-;;;;;;;CZOŁO;Krawędź 3;50;;4;35
-;;;;;;;CZOŁO;Krawędź 3;320;;4;35
-;;;;;;;CZOŁO;Krawędź 3;590;;4;35
-;;;;;;;CZOŁO;Krawędź 1;50;;4;35
-;;;;;;;CZOŁO;Krawędź 1;320;;4;35
-;;;;;;;CZOŁO;Krawędź 1;590;;4;35
-9;S1C-1;S1C-1;1;457;181;brak;CZOŁO;Krawędź 4;50;;4;35
-;;;;;;;CZOŁO;Krawędź 3;100;;4;35
-;;;;;;;CZOŁO;Krawędź 4;131;;4;35
-;;;;;;;CZOŁO;Krawędź 3;357;;4;35
-;;;;;;;CZOŁO;Krawędź 2;50;;4;35
-;;;;;;;CZOŁO;Krawędź 2;131;;4;35
-10;S1C-2;S1C-2;1;457;181;brak;CZOŁO;Krawędź 4;50;;4;35
-;;;;;;;CZOŁO;Krawędź 4;131;;4;35
-;;;;;;;CZOŁO;Krawędź 3;135;;4;35
-;;;;;;;CZOŁO;Krawędź 3;322;;4;35
-;;;;;;;CZOŁO;Krawędź 2;50;;4;35
-;;;;;;;CZOŁO;Krawędź 2;131;;4;35
-11;S2B-1;S2B-1;1;690;140;brak;PLASZCZYZNA;Tył;8.0;85;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;100;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;370;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;640;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Tył;682.0;85;5;przelotowo
-12;S2B-2;S2B-2;1;690;140;brak;PLASZCZYZNA;Przód;8.0;85;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;100;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;370;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;640;21.0;5;przelotowo
-;;;;;;;PLASZCZYZNA;Przód;682.0;85;5;przelotowo
-13;S2C-1;S2C-1;1;457;111;brak;CZOŁO;Krawędź 4;56;;4;35
-;;;;;;;CZOŁO;Krawędź 3;100;;4;35
-;;;;;;;CZOŁO;Krawędź 3;357;;4;35
-;;;;;;;CZOŁO;Krawędź 2;56;;4;35
-14;S2C-2;S2C-2;1;457;111;brak;CZOŁO;Krawędź 4;56;;4;35
-;;;;;;;CZOŁO;Krawędź 3;135;;4;35
-;;;;;;;CZOŁO;Krawędź 3;322;;4;35
-;;;;;;;CZOŁO;Krawędź 2;56;;4;35
+1;SSB-1;SSB-1;1;690;190;brak;PLASZCZYZNA;Przód;8.0;59;5;11
+;;;;;;;PLASZCZYZNA;Przód;8.0;109;8;10
+;;;;;;;PLASZCZYZNA;Przód;8.0;160;5;11
+;;;;;;;PLASZCZYZNA;Przód;105;21.0;5;11
+;;;;;;;PLASZCZYZNA;Przód;195;21.0;8;10
+;;;;;;;PLASZCZYZNA;Przód;335;21.0;5;11
+;;;;;;;PLASZCZYZNA;Przód;480;21.0;8;10
+;;;;;;;PLASZCZYZNA;Przód;630;21.0;5;11
+;;;;;;;PLASZCZYZNA;Przód;682.0;59;5;11
+;;;;;;;PLASZCZYZNA;Przód;682.0;109;8;10
+;;;;;;;PLASZCZYZNA;Przód;682.0;160;5;11
+2;SSB-2;SSB-2;1;690;190;brak;PLASZCZYZNA;Tył;8.0;59;5;11
+;;;;;;;PLASZCZYZNA;Tył;8.0;109;8;10
+;;;;;;;PLASZCZYZNA;Tył;8.0;160;5;11
+;;;;;;;PLASZCZYZNA;Tył;105;21.0;5;11
+;;;;;;;PLASZCZYZNA;Tył;195;21.0;8;10
+;;;;;;;PLASZCZYZNA;Tył;335;21.0;5;11
+;;;;;;;PLASZCZYZNA;Tył;480;21.0;8;10
+;;;;;;;PLASZCZYZNA;Tył;630;21.0;5;11
+;;;;;;;PLASZCZYZNA;Tył;682.0;59;5;11
+;;;;;;;PLASZCZYZNA;Tył;682.0;109;8;10
+;;;;;;;PLASZCZYZNA;Tył;682.0;160;5;11
+3;SSD;SSD;1;690;442;brak;PLASZCZYZNA;Przód;8.0;135;8;10
+;;;;;;;PLASZCZYZNA;Przód;8.0;307;8;10
+;;;;;;;PLASZCZYZNA;Przód;682.0;100;8;10
+;;;;;;;PLASZCZYZNA;Przód;682.0;342;8;10
+;;;;;;;PLASZCZYZNA;Tył;60;24;15;13
+;;;;;;;PLASZCZYZNA;Tył;60;418;15;13
+;;;;;;;PLASZCZYZNA;Tył;355;24;15;13
+;;;;;;;PLASZCZYZNA;Tył;355;418;15;13
+;;;;;;;PLASZCZYZNA;Tył;585;24;15;13
+;;;;;;;PLASZCZYZNA;Tył;585;418;15;13
+;;;;;;;CZOŁO;Krawędź 3;60;;8;33
+;;;;;;;CZOŁO;Krawędź 3;210;;8;22
+;;;;;;;CZOŁO;Krawędź 3;355;;8;33
+;;;;;;;CZOŁO;Krawędź 3;495;;8;22
+;;;;;;;CZOŁO;Krawędź 3;585;;8;33
+;;;;;;;CZOŁO;Krawędź 1;60;;8;33
+;;;;;;;CZOŁO;Krawędź 1;210;;8;22
+;;;;;;;CZOŁO;Krawędź 1;355;;8;33
+;;;;;;;CZOŁO;Krawędź 1;495;;8;22
+;;;;;;;CZOŁO;Krawędź 1;585;;8;33
+4;SSC-1;SSC-1;1;442;161;brak;PLASZCZYZNA;Przód;24;30;15;13
+;;;;;;;PLASZCZYZNA;Przód;24;131;15;13
+;;;;;;;PLASZCZYZNA;Przód;418;30;15;13
+;;;;;;;PLASZCZYZNA;Przód;418;131;15;13
+;;;;;;;CZOŁO;Krawędź 4;30;;8;33
+;;;;;;;CZOŁO;Krawędź 4;80;;8;22
+;;;;;;;CZOŁO;Krawędź 3;100;;8;22
+;;;;;;;CZOŁO;Krawędź 4;131;;8;33
+;;;;;;;CZOŁO;Krawędź 3;342;;8;22
+;;;;;;;CZOŁO;Krawędź 2;30;;8;33
+;;;;;;;CZOŁO;Krawędź 2;80;;8;22
+;;;;;;;CZOŁO;Krawędź 2;131;;8;33
+5;SSC-2;SSC-2;1;442;161;brak;PLASZCZYZNA;Tył;24;30;15;13
+;;;;;;;PLASZCZYZNA;Tył;24;131;15;13
+;;;;;;;PLASZCZYZNA;Tył;418;30;15;13
+;;;;;;;PLASZCZYZNA;Tył;418;131;15;13
+;;;;;;;CZOŁO;Krawędź 4;30;;8;33
+;;;;;;;CZOŁO;Krawędź 4;80;;8;22
+;;;;;;;CZOŁO;Krawędź 4;131;;8;33
+;;;;;;;CZOŁO;Krawędź 3;135;;8;22
+;;;;;;;CZOŁO;Krawędź 3;307;;8;22
+;;;;;;;CZOŁO;Krawędź 2;30;;8;33
+;;;;;;;CZOŁO;Krawędź 2;80;;8;22
+;;;;;;;CZOŁO;Krawędź 2;131;;8;33
+6;S1B-1;S1B-1;1;690;210;brak;PLASZCZYZNA;Przód;8.0;59;5;11
+;;;;;;;PLASZCZYZNA;Przód;8.0;119;8;10
+;;;;;;;PLASZCZYZNA;Przód;8.0;180;5;11
+;;;;;;;PLASZCZYZNA;Przód;105;21.0;5;11
+;;;;;;;PLASZCZYZNA;Przód;195;21.0;8;10
+;;;;;;;PLASZCZYZNA;Przód;335;21.0;5;11
+;;;;;;;PLASZCZYZNA;Przód;480;21.0;8;10
+;;;;;;;PLASZCZYZNA;Przód;630;21.0;5;11
+;;;;;;;PLASZCZYZNA;Przód;682.0;59;5;11
+;;;;;;;PLASZCZYZNA;Przód;682.0;119;8;10
+;;;;;;;PLASZCZYZNA;Przód;682.0;180;5;11
+7;S1B-2;S1B-2;1;690;210;brak;PLASZCZYZNA;Tył;8.0;59;5;11
+;;;;;;;PLASZCZYZNA;Tył;8.0;119;8;10
+;;;;;;;PLASZCZYZNA;Tył;8.0;180;5;11
+;;;;;;;PLASZCZYZNA;Tył;105;21.0;5;11
+;;;;;;;PLASZCZYZNA;Tył;195;21.0;8;10
+;;;;;;;PLASZCZYZNA;Tył;335;21.0;5;11
+;;;;;;;PLASZCZYZNA;Tył;480;21.0;8;10
+;;;;;;;PLASZCZYZNA;Tył;630;21.0;5;11
+;;;;;;;PLASZCZYZNA;Tył;682.0;59;5;11
+;;;;;;;PLASZCZYZNA;Tył;682.0;119;8;10
+;;;;;;;PLASZCZYZNA;Tył;682.0;180;5;11
+8;S1D;S1D, S2D;2;690;457;brak;PLASZCZYZNA;Przód;8.0;135;8;10
+;;;;;;;PLASZCZYZNA;Przód;8.0;322;8;10
+;;;;;;;PLASZCZYZNA;Przód;682.0;100;8;10
+;;;;;;;PLASZCZYZNA;Przód;682.0;357;8;10
+;;;;;;;PLASZCZYZNA;Tył;60;24;15;13
+;;;;;;;PLASZCZYZNA;Tył;60;433;15;13
+;;;;;;;PLASZCZYZNA;Tył;355;24;15;13
+;;;;;;;PLASZCZYZNA;Tył;355;433;15;13
+;;;;;;;PLASZCZYZNA;Tył;585;24;15;13
+;;;;;;;PLASZCZYZNA;Tył;585;433;15;13
+;;;;;;;CZOŁO;Krawędź 3;60;;8;33
+;;;;;;;CZOŁO;Krawędź 3;210;;8;22
+;;;;;;;CZOŁO;Krawędź 3;355;;8;33
+;;;;;;;CZOŁO;Krawędź 3;495;;8;22
+;;;;;;;CZOŁO;Krawędź 3;585;;8;33
+;;;;;;;CZOŁO;Krawędź 1;60;;8;33
+;;;;;;;CZOŁO;Krawędź 1;210;;8;22
+;;;;;;;CZOŁO;Krawędź 1;355;;8;33
+;;;;;;;CZOŁO;Krawędź 1;495;;8;22
+;;;;;;;CZOŁO;Krawędź 1;585;;8;33
+9;S1C-1;S1C-1;1;457;181;brak;PLASZCZYZNA;Przód;24;30;15;13
+;;;;;;;PLASZCZYZNA;Przód;24;151;15;13
+;;;;;;;PLASZCZYZNA;Przód;433;30;15;13
+;;;;;;;PLASZCZYZNA;Przód;433;151;15;13
+;;;;;;;CZOŁO;Krawędź 4;30;;8;33
+;;;;;;;CZOŁO;Krawędź 4;90;;8;22
+;;;;;;;CZOŁO;Krawędź 3;100;;8;22
+;;;;;;;CZOŁO;Krawędź 4;151;;8;33
+;;;;;;;CZOŁO;Krawędź 3;357;;8;22
+;;;;;;;CZOŁO;Krawędź 2;30;;8;33
+;;;;;;;CZOŁO;Krawędź 2;90;;8;22
+;;;;;;;CZOŁO;Krawędź 2;151;;8;33
+10;S1C-2;S1C-2;1;457;181;brak;PLASZCZYZNA;Tył;24;30;15;13
+;;;;;;;PLASZCZYZNA;Tył;24;151;15;13
+;;;;;;;PLASZCZYZNA;Tył;433;30;15;13
+;;;;;;;PLASZCZYZNA;Tył;433;151;15;13
+;;;;;;;CZOŁO;Krawędź 4;30;;8;33
+;;;;;;;CZOŁO;Krawędź 4;90;;8;22
+;;;;;;;CZOŁO;Krawędź 3;135;;8;22
+;;;;;;;CZOŁO;Krawędź 4;151;;8;33
+;;;;;;;CZOŁO;Krawędź 3;322;;8;22
+;;;;;;;CZOŁO;Krawędź 2;30;;8;33
+;;;;;;;CZOŁO;Krawędź 2;90;;8;22
+;;;;;;;CZOŁO;Krawędź 2;151;;8;33
+11;S2B-1;S2B-1;1;690;140;brak;PLASZCZYZNA;Przód;8.0;57;8;10
+;;;;;;;PLASZCZYZNA;Przód;8.0;112;5;11
+;;;;;;;PLASZCZYZNA;Przód;105;21.0;5;11
+;;;;;;;PLASZCZYZNA;Przód;195;21.0;8;10
+;;;;;;;PLASZCZYZNA;Przód;335;21.0;5;11
+;;;;;;;PLASZCZYZNA;Przód;480;21.0;8;10
+;;;;;;;PLASZCZYZNA;Przód;630;21.0;5;11
+;;;;;;;PLASZCZYZNA;Przód;682.0;57;8;10
+;;;;;;;PLASZCZYZNA;Przód;682.0;112;5;11
+12;S2B-2;S2B-2;1;690;140;brak;PLASZCZYZNA;Tył;8.0;57;8;10
+;;;;;;;PLASZCZYZNA;Tył;8.0;112;5;11
+;;;;;;;PLASZCZYZNA;Tył;105;21.0;5;11
+;;;;;;;PLASZCZYZNA;Tył;195;21.0;8;10
+;;;;;;;PLASZCZYZNA;Tył;335;21.0;5;11
+;;;;;;;PLASZCZYZNA;Tył;480;21.0;8;10
+;;;;;;;PLASZCZYZNA;Tył;630;21.0;5;11
+;;;;;;;PLASZCZYZNA;Tył;682.0;57;8;10
+;;;;;;;PLASZCZYZNA;Tył;682.0;112;5;11
+13;S2C-1;S2C-1;1;457;111;brak;PLASZCZYZNA;Przód;24;83;15;13
+;;;;;;;PLASZCZYZNA;Przód;433;83;15;13
+;;;;;;;CZOŁO;Krawędź 4;28;;8;22
+;;;;;;;CZOŁO;Krawędź 4;83;;8;33
+;;;;;;;CZOŁO;Krawędź 3;100;;8;22
+;;;;;;;CZOŁO;Krawędź 3;357;;8;22
+;;;;;;;CZOŁO;Krawędź 2;28;;8;22
+;;;;;;;CZOŁO;Krawędź 2;83;;8;33
+14;S2C-2;S2C-2;1;457;111;brak;PLASZCZYZNA;Tył;24;83;15;13
+;;;;;;;PLASZCZYZNA;Tył;433;83;15;13
+;;;;;;;CZOŁO;Krawędź 4;28;;8;22
+;;;;;;;CZOŁO;Krawędź 4;83;;8;33
+;;;;;;;CZOŁO;Krawędź 3;135;;8;22
+;;;;;;;CZOŁO;Krawędź 3;322;;8;22
+;;;;;;;CZOŁO;Krawędź 2;28;;8;22
+;;;;;;;CZOŁO;Krawędź 2;83;;8;33
