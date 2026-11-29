@@ -32,30 +32,30 @@ oraz `50` w skrzynkach szuflad `16 mm`), kołki `0`, widoczne łby w korpusach `
 ## 4. Fronty na drzwiach: zawiasy Blum INSERTA + TIP-ON
 | Pozycja | Ilość | Uwagi |
 |---|---|---|
-| **Blum CLIP top 110°, nakładany prosty (`0 mm`), BEZ sprężyny, INSERTA: `70T3590.TL`** | 12 szt. | bezwkrętowy montaż w szablonie `BLUM puszka 35mm (inserta)` (`F2`: 4, `F3`: 2, `F4`: 4, `F5`: 2) |
-| Prowadnik **Blum CLIP `173H7100`** (krzyżakowy z mimośrodem `±2 mm`, dystans `0 mm`) | 12 szt. | w bokach: `NSB-1` (`F2`), `PWB-1` (`F3`), `SDBP` (`F4`), `SGB-2` (`F5`); piloty CNC `Ø3 × 12` `37 mm` od przodu boku |
+| **Blum CLIP top 110°, nakładany prosty (`0 mm`), BEZ sprężyny, INSERTA: `70T3590.TL`** | 8 szt. | bezwkrętowy montaż w szablonie `BLUM puszka 35mm (inserta)` (`F2`: 4, `F3`: 2, `F5`: 2) |
+| **Blum CLIP top 155° o zerowym uskoku (`0 mm`), BEZ sprężyny, INSERTA: `70T7590.TL`** + ogranicznik kąta **`110°` (`70T7553.09`)** | 4 kpl. | dla drzwi `F4` (`cy = 277, 1167, 1612.5, 2058.5` — 2. zawias nad `SDP-2`!); już od `92°` daje `0 mm` uskoku skrzydła (brak listew dystansowych szuflad!), a klips `110°` chroni domofon na `F6` |
+| Prowadnik **Blum CLIP `173H7100`** (krzyżakowy z mimośrodem `±2 mm`, dystans `0 mm`) | 12 szt. | wspólny dla `70T3590.TL` i `70T7590.TL` (`NSB-1`, `PWB-1`, `SDBP`, `SGB-2`); piloty CNC `Ø3 × 12` `37 mm` od przodu boku |
 | Wkręty do płyt wiórowych `Ø4,0 × 16 mm` (stożkowe PZ2, do 12 prowadników `173H7100`) | 24 szt. | pełne `0,5 mm` gwintu/stronę w pilotach CNC `Ø3 × 12` |
 | **Blum TIP-ON długi z magnesem (`956A1004`, skok `38 mm`)** + adapter prosty **`956A1201`** | 2 kpl. | po **1 szt.** na wysokie drzwi `F2` (na `NSB-2`, `y ≈ 1125`) i `F4` (na `SDBL`, `y ≈ 1125` tuż nad półką `SDP-2` — nie dawać 2 szt. na jedno skrzydło!) |
 | **Blum TIP-ON krótki z magnesem (`956.1004`, skok `17 mm`)** + adapter prosty **`956.1201`** | 2 kpl. | po **1 szt.** na niskie fronty górne `F3` (`PW`) i `F5` (`SG`) o wysokości `499,5 mm` |
 
-## 5. Szuflady: Blum MOVENTO 766H7000S (NL = 700 mm, 60 kg) + TIP-ON BLUMOTION
+## 5. Szuflady: Blum MOVENTO 766H7000S (NL = 700 mm, 60 kg) + TIP-ON BLUMOTION (bez dystansów!)
 | Pozycja | Ilość | Uwagi |
 |---|---|---|
-| **Blum MOVENTO `766H7000S`** (`NL = 700 mm`, `60 kg`, `BLUMOTION S` — uniwersalna także pod `TIP-ON BLUMOTION`) | 3 kpl. | jednolicie dla wszystkich 3 szuflad: `SS` (`szezlong`), `S1` (`szafa dół`) i `S2` (`szafa góra`) |
-| **Blum TIP-ON BLUMOTION jednostka `L1` (`T60L7340`, `0–20 kg`)** (w komplecie z zabierakami i `2 × T60.000D`) | 3 kpl. | dla **wszystkich 3 szuflad** (`SS`, `S1`, `S2`) — w `S1`/`S2` pozwala zarówno otwierać na klik, jak i łapać ręką za górny rant `F7`/`F8` bez ryzyka dla mechanizmu |
-| Wałek synchronizacji **Blum `T60.1125W`** | 3 szt. | docinane na `LW − 267`: `217 mm` dla `SS` (`LW = 484`) oraz `2 × 232 mm` dla `S1` i `S2` (`LW = 499`) |
-| **Listwa dystansowa ze sklejki brzozowej / drewna liściastego `25 × 42 × 695 mm`** | 2 szt. | pod prawe szyny `S1` (`y = 638–680`) i `S2` (`y = 903–945`) na `SDBP` (`z = 40–735`, `5 mm` za `F7/F8` na skok `TIP-ON`) + `12 × wkręt Ø4,5 × 35 mm` |
-| Sprzęgła / zaczepy frontowe **`Blum T51.7601` (L+P)** | 3 kpl. | mocowane do `F1`, `F7` i `F8` oraz den `SSD`, `S1D`, `S2D` wg wzornika **`Blum T65.1000.02`** |
-| Wkręty `Ø3,5 × 15 mm` (`~36 szt.` do szyn `766H` i `T51.7601`) + wkręty `Ø4,0 × 30 mm` z zaślepkami `W960` (`12 szt.` do `F1, F7, F8`) | 1 zestaw | w dnie `16 mm` maks. długość `15 mm`; mocowanie frontów `F1, F7, F8` od wewnątrz `C-1` (`pakiet 34 mm`, gwint nie wychodzi na wylot) |
+| **Blum MOVENTO `766H7000S`** (`NL = 700 mm`, `60 kg`, `BLUMOTION S` — uniwersalna także pod `TIP-ON BLUMOTION`) | 3 kpl. | bezpośrednio do boków korpusów we wszystkich 3 szufladach: `SS` (`LW = 484`), `S1` i `S2` (`pełna szerokość LW = 524` — zero listew dystansowych!) |
+| **Blum TIP-ON BLUMOTION jednostka `L1` (`T60L7340`, `0–20 kg`)** (w komplecie z zabierakami i `2 × T60.000D`) | 3 kpl. | dla **wszystkich 3 szuflad** (`SS`, `S1`, `S2`) — w `S1`/`S2` pozwala zarówno otwierać na klik, jak i łapać ręką za pojedynczy front `18 mm` (`F7`/`F8`) |
+| Wałek synchronizacji **Blum `T60.1125W`** | 3 szt. | docinane na `LW − 267`: `217 mm` dla `SS` (`LW = 484`) oraz **`2 × 257 mm`** dla pełnoszerokościowych `S1` i `S2` (`LW = 524`) |
+| Sprzęgła / zaczepy frontowe **`Blum T51.7601` (L+P)** | 3 kpl. | mocowane bezpośrednio do `F1`, `F7` i `F8` oraz den `SSD`, `S1D`, `S2D` wg wzornika **`Blum T65.1000.02`** |
+| Wkręty `Ø3,5 × 15 mm` (`~36 szt.` do szyn `766H` i `T51.7601`) + wkręty `Ø4,0 × 30 mm` z zaślepkami `W960` (`4 szt.` tylko do `F1`) | 1 zestaw | w `S1` i `S2` fronty `F7`/`F8` są bezpośrednio przednią ścianką szuflady na mimośrodach (wnętrza `S1` i `S2` bez ani jednego wkrętu!) |
 
 ## 6. Niewidoczne złącza korpusowe (0 widocznych konfirmatów!), kotwienie i wykończenie
 | Pozycja | Ilość | Uwagi |
 |---|---|---|
 | **Häfele Minifix 15 do płyty `18 mm`**: obudowa `Ø15 × 13,5 mm` (`262.26.051`) | 29 szt. (kupić 35) | widoczne boki `SZBL`, `NSB-1`, `PWB-1` i `SDBL` — wszystkie gniazda ukryte od spodu/góry/tyłu (zero otworów przelotowych na widocznych bokach!) |
-| **Häfele Minifix 15 do płyty `16 mm`**: obudowa `Ø15 × 12,5 mm` (`262.26.031`) | 38 szt. (kupić 45) | skrzynki szuflad `SS`, `S1`, `S2` — gniazda od spodu dna, pod frontami `F1/F7/F8` i z tyłu (boki i wnętrza szuflad w 100% gładkie!) |
-| **Trzpień mimośrodu Häfele Minifix `B24`** (gwint Euro `Ø5 × 11 mm`, `262.27.042`) | 67 szt. (kupić 75) | wspólny dla `18 mm` (`29`) i `16 mm` (`38`) |
-| **Kołki drewniane bukowe ryflowane `Ø8 × 30 mm`** + klej do drewna D3 (Wikol) | 58 szt. (paczka 100) | `22 szt.` w korpusach `18 mm` + `36 szt.` w skrzynkach szuflad `16 mm` |
-| Zaślepki mimośrodów `Ø17 mm` w kolorze płyty `18 mm` | 6 szt. | tylko na `3` gniazda na górze `PWD` (wys. `2,18 m` w pawlaczu) i opcjonalnie `3` od spodu `SDP-2` |
+| **Häfele Minifix 15 do płyty `16 mm`**: obudowa `Ø15 × 12,5 mm` (`262.26.031`) | 46 szt. (kupić 55) | skrzynki szuflad `SS` (`14`), `S1+F7` (`16`), `S2+F8` (`16`) — wnętrza szuflad w 100% gładkie bez wkrętów i bez konfirmatów! |
+| **Trzpień mimośrodu Häfele Minifix `B24`** (gwint Euro `Ø5 × 11 mm`, `262.27.042`) | 75 szt. (kupić 85) | wspólny dla `18 mm` (`29`) i skrzynek/frontów `16/18 mm` (`46`) |
+| **Kołki drewniane bukowe ryflowane `Ø8 × 30 mm`** + klej do drewna D3 (Wikol) | 54 szt. (paczka 100) | `22 szt.` w korpusach `18 mm` + `32 szt.` w skrzynkach szuflad `SS, S1, S2` |
+| Zaślepki mimośrodów `Ø17 mm` (`6 szt.` w kolorze korpusu `18 mm` + `8 szt.` białych `W960`) | 1 zestaw | `3` na górze `PWD` w pawlaczu, `3` od spodu `SDP-2` oraz `8` na zewnętrznych bokach `S1B/S2B` (schowane w `5 mm` luzie szyny) |
 | Konfirmaty **`7 × 50 mm`** (wyłącznie w zakrytych ściankach wewnętrznych / od ściany) | 73 szt. (paczka 100) | **`0` widocznych konfirmatów w całym przedpokoju!** Łby na stykach międzykorpusowych pogłębić fazownikiem `Ø10–11` o `0,5–1 mm` |
 | Wkręty nieprzelotowe do drewna `Ø4,0 × 30 mm` (stożkowe PZ2, pakiet płyt `36 mm`) + podkładki dystansowe `2` i `4 mm` | 24 szt. | zespolenie sąsiednich korpusów z miejsc zakrytych: `SZBP → SDBL` (za szufladą `SS`), `NSB-2 → SDBL` (z wnętrza `NS`), `PWB-2 → SGB-1` oraz w pionie (`SGD → SDW`, `PWD → NSW`, `NSD → SZW`) — **zero wystających gwintów i tulei w szafach!** |
 | Kątowniki montażowe stalowe `30 × 30 × 2 mm` z maskownicami | 4 szt. | kotwienie bezplecowej szafki `NS` do ściany (z dala od pionu kablowego rozdzielnicy!) |

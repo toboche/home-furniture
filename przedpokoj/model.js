@@ -83,54 +83,61 @@ var ST_X=XT0+P+37, ST_Z=235;       /* MOVA Mobius 60: x = 1595–2011, z = 235�
 var ST_W=416, ST_HW=589, ST_DW=410, ST_DR=57, ST_HR=32;
 var ROB_R=175, ROB_H=89.5;
 
-/* zawiasy: Blum CLIP top 110° bez sprężyny INSERTA (70T3590.TL), środek puszki 22,5 od krawędzi frontu, skrajne 100 od końców */
-function zawiasy(nazwa,fx,fy,fw,fh,strona,n){
-  var out=[],x=(strona==='lewa')?fx+5:fx+fw-40;
-  for(var i=0;i<n;i++){
-    var cy=fy+100+i*(fh-200)/(n-1);
-    out.push({n:'Zawias: '+nazwa+' ('+strona+')',layer:'Zawiasy',x:x,y:cy-17.5,z:ZF-P+1,w:35,h:35,d:11,c:0x2b3034});
-  }
-  return out;
+/* zawiasy: Blum CLIP top bez sprężyny INSERTA (70T3590.TL 110°, a w F4 zawias o zerowym uskoku 70T7590.TL 155° + ogr. 110°),
+   środek puszki 22,5 od krawędzi frontu */
+function zawiasyY(nazwa,fx,fw,cys,strona,z){
+  var x=(strona==='lewa')?fx+5:fx+fw-40;
+  return cys.map(function(cy){
+    return {n:'Zawias: '+nazwa+' ('+strona+')',layer:'Zawiasy',x:x,y:cy-17.5,z:z+1,w:35,h:35,d:11,c:0x2b3034};
+  });
 }
 function zawiasyN(nazwa,fx,fy,fw,fh,strona,n,z){
-  return zawiasy(nazwa,fx,fy,fw,fh,strona,n).map(function(it){it.z=z+1;return it;});
+  var cys=[];
+  for(var i=0;i<n;i++) cys.push(fy+100+i*(fh-200)/(n-1));
+  return zawiasyY(nazwa,fx,fw,cys,strona,z);
 }
 
 var BOK=0xcdbb95, TYL=0x9c8b6e, POL=0xe6d7b8, FR=0x2f9e8f, SKR=0xc9a227;
 
 /* Skrzynki szuflad Blum MOVENTO 766H7000S (klasa 60 kg, NL 700): płyta 16, SKW = LW − 42, DB = NL − 10 = 690,
    REC = 13, YPOD = 16 (29 mm do spodu dna ≥ 28,5 mm katalogu Blum), nad skrzynką min. 7 mm.
-   Szuflady wewnętrzne S1 i S2 mają własne oklejone fronty wewnętrzne 18 mm (F7, F8) na z = ZK − 43 .. ZK − 25
-   pod prawidłowe oparcie i przykręcenie sprzęgieł Blum T51.7601 (audyt PP-P0-02, COF = 43 → za skrzynką zostaje
-   783 − 26 − 43 = 714 mm ≥ NL + 3 = 703 mm!). */
+   - Szuflada zewnętrzna szezlonga SS ma osobne czoło SSC-1 za frontem laserowym F1 (1,0 mm bezspoinowe).
+   - Szuflady wewnętrzne S1 i S2 w SD mają konstrukcję 3-ścienną (bez zbędnej podwójnej ścianki C-1!):
+     oklejone obrzeżem ABS 0,8 mm fronty F7 i F8 SĄ przednią ścianką szuflady (łączone na Minifix 15 + kołki + zaczepy
+     T51.7601), a dzięki zawiasom F4 o zerowym uskoku 155° (70T7590.TL + ogr. 110°) i przesunięciu 2. zawiasu nad SDP-2
+     (cy = 1167) nie wymagają żadnych listew dystansowych po prawej stronie (pełna szerokość WT = 524!). */
 var G16=16, REC=13, YPOD=16, SKL=690;
-function skrzynka(kod,opis,xl,lw,y0,h,dyst,cof){
-  dyst=dyst||0; cof=cof||0;
-  var yb=y0+YPOD, x0=xl+5, ow=lw-dyst-10, sk=ow-2*G16, z0=ZK-cof-SKL;
-  return [
+function skrzynka(kod,opis,xl,lw,y0,h,cof,bezCzola){
+  cof=cof||0;
+  var yb=y0+YPOD, x0=xl+5, ow=lw-10, sk=ow-2*G16, z0=ZK-cof-SKL;
+  var out=[
     {n:kod+'B-1: '+opis+': bok lewy',layer:'Skrzynki szuflad',x:x0,y:yb,z:z0,w:G16,h:h,d:SKL,c:SKR},
     {n:kod+'B-2: '+opis+': bok prawy',layer:'Skrzynki szuflad',x:x0+ow-G16,y:yb,z:z0,w:G16,h:h,d:SKL,c:SKR},
-    {n:kod+'D: '+opis+': dno',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC,z:z0,w:sk,h:G16,d:SKL,c:SKR},
-    {n:kod+'C-1: '+opis+': czoło skrzynki',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC+G16,z:z0+SKL-G16,w:sk,h:h-REC-G16,d:G16,c:SKR},
-    {n:kod+'C-2: '+opis+': tył skrzynki',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC+G16,z:z0,w:sk,h:h-REC-G16,d:G16,c:SKR}
+    {n:kod+'D: '+opis+': dno',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC,z:z0,w:sk,h:G16,d:SKL,c:SKR}
   ];
+  if(bezCzola){
+    out.push({n:kod+'C: '+opis+': tył skrzynki',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC+G16,z:z0,w:sk,h:h-REC-G16,d:G16,c:SKR});
+  }else{
+    out.push(
+      {n:kod+'C-1: '+opis+': czoło skrzynki',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC+G16,z:z0+SKL-G16,w:sk,h:h-REC-G16,d:G16,c:SKR},
+      {n:kod+'C-2: '+opis+': tył skrzynki',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC+G16,z:z0,w:sk,h:h-REC-G16,d:G16,c:SKR}
+    );
+  }
+  return out;
 }
 
 /* Szuflady wewnętrzne S1 i S2 w SD (między SDP-1 góra 638 a SDP-2 spód 1095, łącznie 457 mm):
-   obie wyposażone w TIP-ON BLUMOTION L1 (T60L7340 + wałek T60.1125W) ORAZ symetryczne szczeliny 22 mm na palce
-   (można zarówno nacisnąć front na klik, jak i pociągnąć ręką za górny rant F7/F8 bez ryzyka dla mechanizmu!):
-   granica na y = 903 omija 2. zawias drzwi F4 (cy = 870,8 mm, prowadnik 173H7100 na y ≈ 849–893):
-   - S1 (dolna): przedział 638–903 (265), skrzynka HSK1 = 210 (654–864), front wewnętrzny F7 (642–883, wys. 241;
-     19 mm rantu chwytowego ponad S1C-1 i symetryczna szczelina 22 mm na palce między F7 a F8);
-   - S2 (górna): przedział 903–1095 (192), skrzynka HSK2 = 140 (919–1059), front wewnętrzny F8 (905–1073, wys. 168;
-     14 mm rantu chwytowego ponad S2C-1 i symetryczna szczelina 22 mm na palce pod SDP-2);
+   obie na pełną szerokość szafy (bez dystansów!) z 3-ścienną skrzynką (F7 i F8 są bezpośrednio przednią ścianką!),
+   wyposażone w TIP-ON BLUMOTION L1 (T60L7340 + wałek 257 mm) ORAZ symetryczne szczeliny 22 mm na palce:
+   - S1 (dolna): przedział 638–885 (247), boki skrzynki HSK1 = 211 (654–865, równo z górą F7!), front F7 (518 × 223, 642–865);
+   - S2 (górna): przedział 885–1095 (210), boki skrzynki HSK2 = 172 (901–1073, równo z górą F8!), front F8 (518 × 186, 887–1073);
    - SS (szezlong): przedział 195–412 (217), skrzynka HSK_SS = 190 (211–401, 11 mm luzu pod SZW). */
-var YS1=YKR+P, YS2=903;                     /* S1: 638–903 (265), S2: 903–1095 (192) */
-var HSK1=210, HSK2=140, HSK_SS=190;         /* wysokości boków skrzynek S1, S2 i SS */
-var YF7=YS1+4, HF7=241;                     /* F7: 642–883 (4 mm nad SDP-1, 22 mm szczeliny pod F8) */
-var YF8=YS2+2, HF8=168;                     /* F8: 905–1073 (22 mm szczeliny nad F7 i 22 mm pod SDP-2) */
+var YS1=YKR+P, YS2=885;                     /* S1: 638–885 (247), S2: 885–1095 (210) */
+var HSK1=211, HSK2=172, HSK_SS=190;         /* boki S1 i S2 na pełną wysokość do górnej krawędzi F7 i F8! */
+var YF7=YS1+4, HF7=223;                     /* F7: 642–865 (4 mm nad SDP-1, 22 mm szczeliny pod F8) */
+var YF8=YS2+2, HF8=186;                     /* F8: 887–1073 (22 mm szczeliny nad F7 i 22 mm pod SDP-2) */
 var YPK=1113;                               /* góra półki stałej SDP-2 (1095–1113), strefa kurtek 1113–2138 */
-var DYS=25, COF=43;                         /* pełna listwa dystansowa ze sklejki 25 × 42 × 700 na SDBP; cofnięcie skrzynek za F7/F8: 43 mm */
+var COF=24;                                 /* tylne lico F7/F8 na z = 759 (przód 777, 6 mm za zamkniętym F4; w głębi 733 mm ≥ 703) */
 
 /* Pomocnicze budowanie tacy i stacji (zadokowana oraz wysunięta +600 mm w wariancie serwisowym) */
 function tacaIStacja(dz,warstwaTaca,warstwaRobot,wysunieta){
@@ -204,20 +211,18 @@ var ITEMS=[
   {n:'SDP-1: Szafa dół: półka stała szczelna nad komorą robota (620–638)',layer:'Półki',x:XT0+P,y:YKR,z:ODS+P,w:WT,h:P,d:KD-P,c:POL},
   {n:'SDP-2: Szafa dół: półka stała nad szufladami (1095–1113)',layer:'Półki',x:XT0+P,y:YPK-P,z:ODS+P,w:WT,h:P,d:KD-P,c:POL},
   {t:'cyl3',n:'Drążek na kurtki Ø25 (oś 2088, 50 pod wieńcem)',layer:'Wyposażenie',ax:'x',px:(XT0+XT1)/2,py:YD-P-50,pz:(ODS+P+ZK)/2,r:12.5,len:WT,c:0x9aa5ad},
-  {n:'F4: Szafa dół: jedne drzwi (557 × 1981,5; prześwit 0–177 na wyjazd robota), zawiasy po prawej, 1 × TIP-ON 956A1004 na y 1125',layer:'Fronty',x:XT0+1.5,y:YN,z:ZK,w:XT1-XT0-3,h:YP-1.5-YN,d:P,c:FR,o:0.55},
-  /* Fronty wewnętrzne szuflad S1 i S2 (TIP-ON BLUMOTION + symetryczne szczeliny 22 mm na palce: działa i klik, i chwyt ręką) */
-  {n:'F7: Front wewnętrzny szuflady dolnej S1 (493 × 241; TIP-ON BLUMOTION + 22 mm szczeliny na palce)',layer:'Fronty',x:XT0+P+3,y:YF7,z:ZK-COF,w:WT-DYS-6,h:HF7,d:P,c:FR,o:0.75},
-  {n:'F8: Front wewnętrzny szuflady górnej S2 (493 × 168; TIP-ON BLUMOTION + 22 mm szczeliny na palce)',layer:'Fronty',x:XT0+P+3,y:YF8,z:ZK-COF,w:WT-DYS-6,h:HF8,d:P,c:FR,o:0.75},
+  {n:'F4: Szafa dół: jedne drzwi (557 × 1981,5; prześwit 0–177 na wyjazd robota), 4 × Blum 155° zero-uskoku (cy 277, 1167, 1612.5, 2058.5), TIP-ON 956A1004',layer:'Fronty',x:XT0+1.5,y:YN,z:ZK,w:XT1-XT0-3,h:YP-1.5-YN,d:P,c:FR,o:0.55},
+  /* Pełnoszerokościowe fronty wewnętrzne szuflad S1 i S2 (będące bezpośrednio przednią ścianką 3-ściennych skrzynek!) */
+  {n:'F7: Front szuflady wewnętrznej dolnej S1 (518 × 223; bezpośrednia ścianka przednia, TIP-ON BLUMOTION + 22 mm szczeliny)',layer:'Fronty',x:XT0+P+3,y:YF7,z:ZK-COF,w:WT-6,h:HF7,d:P,c:FR,o:0.75},
+  {n:'F8: Front szuflady wewnętrznej górnej S2 (518 × 186; bezpośrednia ścianka przednia, TIP-ON BLUMOTION + 22 mm szczeliny)',layer:'Fronty',x:XT0+P+3,y:YF8,z:ZK-COF,w:WT-6,h:HF8,d:P,c:FR,o:0.75},
 
-  /* Osprzęt, dystanse i prowadnice stałe komory robota */
+  /* Osprzęt i prowadnice stałe komory robota (bez listew dystansowych szuflad — pełna szerokość WT = 524!) */
   {n:'Kratka wentylacyjna komory robota w SDBL ('+KR_W+' × '+KR_H+', nad szezlongiem; wycięcie ok. 225 × 48)',layer:'Osprzęt',x:XT0-2,y:KR_Y-KR_H/2,z:KR_Z-KR_W/2,w:P+4,h:KR_H,d:KR_W,c:0xd4d8dd},
   {n:'Gniazdko natynkowe 230V IP44 dla stacji (na SDT za stacją, zasilane z rozdzielnicy; klips pętli 90 cm na z 400)',layer:'Osprzęt',x:XT0+P+20,y:510,z:ODS+P,w:65,h:65,d:52,c:0xe58a2b},
   {t:'cyl3',n:'Przepust kablowy Ø12 z szafki NS do komory robota (y '+PRZ_Y+', z '+PRZ_Z+')',layer:'Osprzęt',ax:'x',px:XT0,py:PRZ_Y,pz:PRZ_Z,r:6,len:2*P+2,c:0x2b3034},
   {n:'Odbojnik TIP-ON 956A1004 + adapter 956A1201 drzwi F4 (na SDBL nad półką SDP-2, y 1125)',layer:'Osprzęt',x:XT0+P,y:1120,z:ZK-76,w:15,h:15,d:76,c:0x5a6068},
   {n:'Prowadnica kulkowa Amix DB/53 BLOK 600 (Lock-In/Out, 100 kg), lewa (stała szyna na SDBL, y 13–66)',layer:'Taca wysuwana',x:XT0+P,y:Y_PRZESWIT+KAT_G,z:ZT0,w:19.8,h:H53_H,d:600,c:0x5a6570},
   {n:'Prowadnica kulkowa Amix DB/53 BLOK 600 (Lock-In/Out, 100 kg), prawa (stała szyna na SDBP, y 13–66)',layer:'Taca wysuwana',x:XT1-P-19.8,y:Y_PRZESWIT+KAT_G,z:ZT0,w:19.8,h:H53_H,d:600,c:0x5a6570},
-  {n:'Listwa dystansowa ze sklejki brzozowej 25 × 42 × 695 pod prawą prowadnicę S1 (omija zawiasy F4, 6 mm za F7 pod TIP-ON)',layer:'Osprzęt',x:XT1-P-DYS,y:YS1,z:ZK-COF-700-1,w:DYS,h:42,d:695,c:0x8a939c},
-  {n:'Listwa dystansowa ze sklejki brzozowej 25 × 42 × 695 pod prawą prowadnicę S2 (powyżej 2. zawiasu F4, 6 mm za F8 pod TIP-ON)',layer:'Osprzęt',x:XT1-P-DYS,y:YS2,z:ZK-COF-700-1,w:DYS,h:42,d:695,c:0x8a939c},
 
   /* ===== Szafa wysoka, część górna SG (2160–2660): bez półki ===== */
   {n:'SGB-1: Szafa góra: bok lewy',layer:'Ścianki boczne',x:XT0,y:YP,z:ODS,w:P,h:YT-YP,d:KD,c:BOK},
@@ -240,17 +245,17 @@ ITEMS=ITEMS
   .concat(tacaIStacja(0,'Taca wysuwana','Robot i stacja',false))
   .concat(tacaIStacja(WYSUW,'Taca wysunięta (serwis)','Taca wysunięta (serwis)',true));
 
-/* Skrzynki szuflad: szezlong SS (przedział 195–412); szafa: wewnętrzne S1 (638–903) i S2 (903–1095) */
+/* Skrzynki szuflad: szezlong SS (4-ścienna za frontem laserowym F1); szafa: 3-ścienne S1 (638–885) i S2 (885–1095) z bezpośrednimi frontami F7/F8 */
 ITEMS=ITEMS
-  .concat(skrzynka('SS','Szuflada szezlonga',XS0+P,WB,YN+P,HSK_SS))
-  .concat(skrzynka('S1','Szafa: szuflada wewnętrzna 1 (dolna)',XT0+P,WT,YS1,HSK1,DYS,COF))
-  .concat(skrzynka('S2','Szafa: szuflada wewnętrzna 2 (górna)',XT0+P,WT,YS2,HSK2,DYS,COF));
+  .concat(skrzynka('SS','Szuflada szezlonga',XS0+P,WB,YN+P,HSK_SS,0,false))
+  .concat(skrzynka('S1','Szafa: szuflada wewnętrzna 1 (dolna)',XT0+P,WT,YS1,HSK1,COF,true))
+  .concat(skrzynka('S2','Szafa: szuflada wewnętrzna 2 (górna)',XT0+P,WT,YS2,HSK2,COF,true));
 
-/* Zawiasy: Blum CLIP top 110° nakładany bez sprężyny INSERTA 70T3590.TL + prowadniki 173H7100 */
+/* Zawiasy: F2, F3, F5 -> Blum 70T3590.TL (110°); F4 -> Blum 70T7590.TL (155° zero-uskoku + ogr. 110°), 2. zawias na y = 1167 nad SDP-2! */
 ITEMS=ITEMS
   .concat(zawiasyN('nad szezlongiem',XS0+1.5,YC+1.5,XS1-XS0-3,YP-1.5-(YC+1.5),'lewa',4,ZN))
   .concat(zawiasyN('pawlacz',XS0+1.5,YP+1.5,XS1-XS0-3,YFT-YP-1.5,'lewa',2,ZK))
-  .concat(zawiasyN('szafa dół',XT0+1.5,YN,XT1-XT0-3,YP-1.5-YN,'prawa',4,ZK))
+  .concat(zawiasyY('szafa dół',XT0+1.5,XT1-XT0-3,[277,1167,1612.5,2058.5],'prawa',ZK))
   .concat(zawiasyN('szafa góra',XT0+1.5,YP+1.5,XT1-XT0-3,YFT-YP-1.5,'prawa',2,ZK));
 
 return {

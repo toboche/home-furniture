@@ -1,17 +1,19 @@
 """Reguły przedpokoju dla wspólnego pipeline'u (wspolne/pipeline/run.py przedpokoj).
 Moduły (korpusy osobno, łatwiejszy montaż): SZ szezlong, NS szafka nad szezlongiem, PW pawlacz,
 SD szafa wysoka dół (z komorą robota MOVA Mobius 60 na wysuwanej tacy u dołu), SG szafa wysoka góra.
-Fronty bez uchwytów (TIP-ON), zaślepka F6 klejona do pionu, szuflady wewnętrzne S1/S2 z frontami F7/F8
-i podwójnym trybem otwierania (TIP-ON BLUMOTION + szczelina chwytowa 22 mm).
-Wszystkie widoczne boki korpusów (SZBL, NSB-1, PWB-1, SDBL) oraz skrzynki szuflad (SS, S1, S2) łączone
-niewidocznymi złączami mimośrodowymi Häfele Minifix 15 + kołkami Ø8 × 30 -> 0 widocznych konfirmatów."""
+Fronty zewnętrzne F1–F6 bez uchwytów (okleina laserowa 1,0 mm, TIP-ON; na F4 zawiasy Blum 155° zero-uskoku 70T7590.TL
++ ogr. 110° z 2. zawiasem przesuniętym nad SDP-2 na y = 1167 -> zero listew dystansowych!).
+Szuflady wewnętrzne S1/S2 w SD: pełnoszerokościowa konstrukcja 3-ścienna (bez podwójnego czoła C-1!), w której fronty
+F7 i F8 (ABS 0,8 mm) są bezpośrednio przednią ścianką szuflady; otwieranie TIP-ON BLUMOTION + szczelina 22 mm na palce.
+Wszystkie widoczne boki korpusów oraz skrzynki szuflad łączone na Häfele Minifix 15 + kołki Ø8 × 30 -> 0 widocznych konfirmatów."""
 import math
 import os
 from formatki import F
 import model as M
 
-# warstwy modelu, w których leżą formatki korpusu (fronty są brane z warstwy 'Fronty')
-WARSTWY_FORMATEK = ['Ścianki boczne', 'Ścianki tylne', 'Półki', 'Skrzynki szuflad']
+# warstwy modelu z formatkami (Fronty włączone dla nawiertów CNC w bezpośrednich frontach F7 i F8; F1–F6 pomijane niżej)
+WARSTWY_FORMATEK = ['Ścianki boczne', 'Ścianki tylne', 'Półki', 'Skrzynki szuflad', 'Fronty']
+FRONTY_ZEWN = ('F1', 'F2', 'F3', 'F4', 'F5', 'F6')
 
 # korpusy i fronty 18 mm; skrzynki szuflad 16 mm (MOVENTO: bok najwyżej 16) -> wyniki/formatki_16mm.csv
 GRUBOSCI = (18, 16)
@@ -24,19 +26,28 @@ MF_GL_16 = 13     # głębokość gniazda obudowy Ø15 (model 12,5 mm do płyty 
 
 
 def modul_of(it):
-    """moduł (korpus) formatki = dwie pierwsze litery kodu; konfirmaty tylko w obrębie modułu"""
-    return it['n'][:2]
+    """moduł (korpus) formatki; bezpośrednie fronty szuflad F7 i F8 należą do modułów S1 i S2"""
+    n = it['n']
+    if n.startswith('F7:'):
+        return 'S1'
+    if n.startswith('F8:'):
+        return 'S2'
+    return n[:2]
 
 
 def pomijaj_czesc(p):
-    return False
+    """fronty zewnętrzne F1–F6 mają okleinę laserową 1,0 mm (szablony zawiasów / bez Wręgowania w kalkulatorze)"""
+    return p['code'] in FRONTY_ZEWN
 
 
 def pomijaj_polaczenie(face, edge):
     """bez konfirmatów:
+    - fronty zewnętrzne F1–F6 oraz bezpośrednie fronty szuflad F7 i F8 (Minifix 15 + kołki);
     - widoczne boki korpusów SZBL, NSB-1, PWB-1 (od D2) oraz SDBL (ściana nad szezlongiem): Minifix 15 + kołki;
     - styk SZD → SZT nad otwartą wnęką na buty: kołki Ø8 × 30 od góry SZD (sufit wnęki na buty w 100% gładki);
-    - wszystkie skrzynki szuflad SS, S1, S2 (płyta 16 mm): Minifix 15 + kołki (gładkie boki po otwarciu szafy/szuflad)"""
+    - wszystkie skrzynki szuflad SS, S1, S2 (płyta 16 mm): Minifix 15 + kołki"""
+    if face in FRONTY_ZEWN or edge in FRONTY_ZEWN or face in ('F7', 'F8') or edge in ('F7', 'F8'):
+        return True
     if face in BOKI_CZYSTE:
         return True
     if (face, edge) == ('SZD', 'SZT'):
@@ -104,6 +115,27 @@ def _minifix_bok_x(P, loc, bok_code, q_code, q_side, along_ax, mf_pts, kolki_pts
                     'Otwór Ø8 x 10 pod kołek (do %s)' % q_code)
 
 
+def _minifix_front_z(P, loc, fr_code, q_code, q_side, along_ax, mf_pts, kolki_pts, mf_depth=MF_GL_16):
+    """łączy bezpośredni front szuflady F7/F8 (t == 'z', lico B = -z) z przednim czołem boku lub dna skrzynki (q)"""
+    fr = P[fr_code]
+    q = P[q_code]
+    z_styk = fr['lo']['z']
+    z_mf = z_styk - MF_ODL
+    mid_ax = 'x' if along_ax == 'y' else 'y'
+    mid_val = (q['lo'][mid_ax] + q['hi'][mid_ax]) / 2
+    for a in mf_pts:
+        _face_blind(q, loc, q_side, {'z': z_mf, along_ax: a}, 15, mf_depth, fr_code,
+                    'Otwór Ø15 x %d pod obudowę mimośrodu' % mf_depth)
+        _edge_hole(q, loc, 'z', z_styk, along_ax, a, 8, MF_ODL + 9, fr_code,
+                   'Otwór Ø8 x 33 pod trzpień mimośrodu', do_obudowy=True)
+        _face_blind(fr, loc, 'B', {mid_ax: mid_val, along_ax: a}, 5, 11, q_code,
+                    'Otwór Ø5 x 11 pod trzpień mimośrodu (do %s)' % q_code)
+    for a in kolki_pts:
+        _edge_hole(q, loc, 'z', z_styk, along_ax, a, 8, 22, fr_code, 'Otwór Ø8 x 22 pod kołek')
+        _face_blind(fr, loc, 'B', {mid_ax: mid_val, along_ax: a}, 8, 10, q_code,
+                    'Otwór Ø8 x 10 pod kołek (do %s)' % q_code)
+
+
 def _kolki_dno_pion(P, loc, dno_code, pion_code, xs):
     """kołki pionowe Ø8 × 30 między górnym licem dna (A = +y, schowane pod płytą stojącą) a dolnym czołem płyty pionowej"""
     dno = P[dno_code]
@@ -119,7 +151,7 @@ def _kolki_dno_pion(P, loc, dno_code, pion_code, xs):
 def dodatkowe_otwory(P, parts, loc):
     """1) Nawierty środków Ø5 × 5 na wewnętrznym licu SDBL (+x, lico A) pod kratkę wentylacyjną i przepust Ø12.
     2) Niewidoczne złącza mimośrodowe Häfele Minifix 15 + kołki Ø8 × 30 na widocznych bokach korpusów
-       (SZBL, NSB-1, PWB-1, SDBL) oraz na wszystkich skrzynkach szuflad 16 mm (SS, S1, S2)."""
+       (SZBL, NSB-1, PWB-1, SDBL), w szufladzie SS (4-ścienna za F1) oraz w 3-ściennych szufladach S1+F7 i S2+F8."""
     dane = M.wczytaj(os.path.dirname(os.path.abspath(__file__)))
     items = dane['items']
     kr = [i for i in items if i.get('layer') == 'Osprzęt' and i['n'].startswith('Kratka wentylacyjna komory robota')][0]
@@ -130,47 +162,52 @@ def dodatkowe_otwory(P, parts, loc):
            5, 5, 'środek otworu Ø12 pod przewód 230V z szafki NS (wierci użytkownik)')
 
     # --- Widoczne boki korpusów 18 mm: Minifix 15 (gniazda Ø15 x 14 na niewidocznych licach) + kołki Ø8 x 30 ---
-    # Szezlong SZ: lewy bok SZBL + ukryte kołki SZD <-> SZT (sufit wnęki na buty w 100% gładki)
     _minifix_bok_x(P, loc, 'SZBL', 'SZD', 'A', 'z', (68, 396, 723), (232, 560))     # gniazda od góry SZD (pod szufladą SS)
     _minifix_bok_x(P, loc, 'SZBL', 'SZT', 'B', 'y', (235, 372), (304,))             # gniazda z tyłu SZT (od ściany)
     _kolki_dno_pion(P, loc, 'SZD', 'SZT', (1120, 1440))
 
-    # Szafka płytka NS (głęb. 100): lewy bok NSB-1 (gniazda NSD od spodu w szczelinie 4 mm, NSW od góry pod PWD)
     _minifix_bok_x(P, loc, 'NSB-1', 'NSD', 'B', 'z', (50,), (22, 78))
     _minifix_bok_x(P, loc, 'NSB-1', 'NSW', 'A', 'z', (50,), (22, 78))
 
-    # Pawlacz PW: lewy bok PWB-1 (gniazda PWD od góry na wys. 2178, PWW pod sufitem, PWT od ściany)
     _minifix_bok_x(P, loc, 'PWB-1', 'PWD', 'A', 'z', (68, 396, 723), (232, 560))
     _minifix_bok_x(P, loc, 'PWB-1', 'PWW', 'A', 'z', (68, 396, 723), (232, 560))
     _minifix_bok_x(P, loc, 'PWB-1', 'PWT', 'B', 'y', (2238, 2582), (2410,))
 
-    # Szafa dolna SD: lewy bok SDBL nad szezlongiem (gniazda SDP-1 i SDP-2 od spodu, SDW pod SGD, SDT od ściany)
     _minifix_bok_x(P, loc, 'SDBL', 'SDP-1', 'B', 'z', (86, 405, 723), (245, 564))
     _minifix_bok_x(P, loc, 'SDBL', 'SDP-2', 'B', 'z', (86, 405, 723), (245, 564))
     _minifix_bok_x(P, loc, 'SDBL', 'SDW', 'A', 'z', (68, 396, 723), (232, 560))
     _minifix_bok_x(P, loc, 'SDBL', 'SDT', 'B', 'y', (140, 480, 860, 1450, 2060), (310, 1755))
 
-    # --- Skrzynki szuflad 16 mm (SS, S1, S2): Minifix 15 (gniazda Ø15 x 13) + kołki Ø8 x 30 ---
-    # Gniazda D od spodu (w podcięciu 13 mm), C-1 od przodu (zakryte frontami F1/F7/F8!), C-2 od tyłu (do pleców)
-    for kod in ('SS', 'S1', 'S2'):
-        dno = P[kod + 'D']
-        c1 = P[kod + 'C-1']
+    # --- Szuflada szezlonga SS (4-ścienna za frontem laserowym F1): Minifix 15 (Ø15 x 13) + kołki Ø8 x 30 ---
+    dno_ss, c1_ss = P['SSD'], P['SSC-1']
+    z0s, z1s = int(dno_ss['lo']['z']), int(dno_ss['hi']['z'])
+    yc0s, yc1s = int(c1_ss['lo']['y']), int(c1_ss['hi']['y'])
+    for b_suf in ('B-1', 'B-2'):
+        _minifix_bok_x(P, loc, 'SS' + b_suf, 'SSD', 'B', 'z', (z0s + 60, z0s + 355, z1s - 105), (z0s + 210, z0s + 495), MF_GL_16)
+        _minifix_bok_x(P, loc, 'SS' + b_suf, 'SSC-1', 'A', 'y', (yc0s + 30, yc1s - 30), ((yc0s + yc1s) // 2,), MF_GL_16)
+        _minifix_bok_x(P, loc, 'SS' + b_suf, 'SSC-2', 'B', 'y', (yc0s + 30, yc1s - 30), ((yc0s + yc1s) // 2,), MF_GL_16)
+    x0s, x1s = int(dno_ss['lo']['x']), int(dno_ss['hi']['x'])
+    _kolki_dno_pion(P, loc, 'SSD', 'SSC-1', (x0s + 100, x1s - 100))
+    _kolki_dno_pion(P, loc, 'SSD', 'SSC-2', (x0s + 135, x1s - 135))
+
+    # --- Szuflady wewnętrzne 3-ścienne S1 + F7 oraz S2 + F8 (F7/F8 są bezpośrednio przednią ścianką szuflady!) ---
+    for kod, fr_code in (('S1', 'F7'), ('S2', 'F8')):
+        dno, tyl, b1 = P[kod + 'D'], P[kod + 'C'], P[kod + 'B-1']
         z0, z1 = int(dno['lo']['z']), int(dno['hi']['z'])
-        yc0, yc1 = int(c1['lo']['y']), int(c1['hi']['y'])
-        z_mf = (z0 + 60, z0 + 355, z1 - 105)     # omija haki z tyłu i zaczepy T51.7601 z przodu (105 mm od przodu)
-        z_kl = (z0 + 210, z0 + 495)
-        if yc1 - yc0 >= 150:
-            y_mf, y_kl = (yc0 + 30, yc1 - 30), ((yc0 + yc1) // 2,)
-        else:
-            y_mf, y_kl = (yc1 - 28,), (yc0 + 28,)
-        for b_suf in ('B-1', 'B-2'):
-            b_code = kod + b_suf
-            _minifix_bok_x(P, loc, b_code, kod + 'D', 'B', 'z', z_mf, z_kl, mf_depth=MF_GL_16)
-            _minifix_bok_x(P, loc, b_code, kod + 'C-1', 'A', 'y', y_mf, y_kl, mf_depth=MF_GL_16)
-            _minifix_bok_x(P, loc, b_code, kod + 'C-2', 'B', 'y', y_mf, y_kl, mf_depth=MF_GL_16)
+        yt0, yt1 = int(tyl['lo']['y']), int(tyl['hi']['y'])
+        yb0, yb1 = int(b1['lo']['y']), int(b1['hi']['y'])
         x0, x1 = int(dno['lo']['x']), int(dno['hi']['x'])
-        _kolki_dno_pion(P, loc, kod + 'D', kod + 'C-1', (x0 + 100, x1 - 100))
-        _kolki_dno_pion(P, loc, kod + 'D', kod + 'C-2', (x0 + 135, x1 - 135))
+        # Boki <-> Dno (gniazda od spodu dna) oraz Boki <-> Tył C (gniazda od tyłu)
+        for b_suf in ('B-1', 'B-2'):
+            _minifix_bok_x(P, loc, kod + b_suf, kod + 'D', 'B', 'z', (z0 + 60, z0 + 355, z1 - 105), (z0 + 210, z0 + 495), MF_GL_16)
+            _minifix_bok_x(P, loc, kod + b_suf, kod + 'C', 'B', 'y', (yt0 + 30, yt1 - 30), ((yt0 + yt1) // 2,), MF_GL_16)
+        _kolki_dno_pion(P, loc, kod + 'D', kod + 'C', (x0 + 135, x1 - 135))
+        # Bezpośredni front F7 / F8 <-> Boki B-1/B-2 (gniazda od zewnątrz w 5 mm szczelinie przy ściankach szafy) i Dno D (od spodu)
+        yf_mf = (yb0 + 50, yb1 - 30)
+        yf_kl = ((yb0 + 50 + yb1 - 30) // 2,)
+        _minifix_front_z(P, loc, fr_code, kod + 'B-1', 'B', 'y', yf_mf, yf_kl, MF_GL_16)
+        _minifix_front_z(P, loc, fr_code, kod + 'B-2', 'A', 'y', yf_mf, yf_kl, MF_GL_16)
+        _minifix_front_z(P, loc, fr_code, kod + 'D', 'B', 'x', (x0 + 110, x1 - 110), (x0 + 200, x1 - 200), MF_GL_16)
 
 
 ZAWIASY_BEZ_PROWADNIKA_W_SCIANCE = set()
@@ -180,9 +217,9 @@ def zawias_specjalny(code, fr, cx, cy, cyl):
     pass
 
 
-# tyły i skrzynki szuflad: bez automatycznej przedniej krawędzi z kalkulatora (górne krawędzie skrzynek i dół SDT
-# dopisywane ręcznie wg tabeli w ustalenia.md)
-BEZ_OKLEINY_PREFIKSY = ('SZT', 'PWT', 'SDT', 'SGT', 'SS', 'S1', 'S2')
+# tyły i skrzynki szuflad: bez automatycznej przedniej krawędzi z kalkulatora (górne krawędzie skrzynek, dół SDT
+# oraz 4 krawędzie ABS 0,8 na F7 i F8 dopisywane wg tabeli w ustalenia.md)
+BEZ_OKLEINY_PREFIKSY = ('SZT', 'PWT', 'SDT', 'SGT', 'SS', 'S1', 'S2', 'F7', 'F8')
 
 # łby konfirmatów zasłonięte przez bryły z tych warstw nie potrzebują zaślepek
 ZASLEPKI_ZASLANIAJA = ['Pion', 'Fronty', 'Tapicerka']
@@ -190,16 +227,17 @@ ZASLEPKI_ZASLANIAJA = ['Pion', 'Fronty', 'Tapicerka']
 PDF_LICA = {'x': ('PRAWA (od strony pionu)', 'LEWA (od strony D2)'), 'y': ('GÓRNA', 'DOLNA'),
             'z': ('PRZEDNIA (od strony przedpokoju)', 'TYLNA (do ściany)')}
 
-ZAW_INS = 'BLUM INSERTA (70T3590.TL, bez sprężyny, 0 mm), PUSZKA Ø35, ŚRODEK 22,5 MM OD KRAWĘDZI'
+ZAW_INS = 'BLUM INSERTA (70T3590.TL 110° bez sprężyny, 0 mm), PUSZKA Ø35, ŚRODEK 22,5 MM OD KRAWĘDZI'
+ZAW_F4 = 'BLUM INSERTA 155° ZERO-USKOKU (70T7590.TL bez sprężyny + ogr. 110° 70T7553.09), PUSZKA Ø35, ŚRODEK 22,5 MM OD KRAWĘDZI'
 DOL_SZ = 'DOLNA KRAWĘDŹ OKLEJONA ABS (stoi na ślizgaczach 2 mm na kafelkach; w kalkulatorze dodać ręcznie Krawędź 3)'
 DOL_SD = 'DOLNA KRAWĘDŹ OKLEJONA ABS (stoi na ślizgaczach 2 mm przy komorze robota; w kalkulatorze dodać ręcznie Krawędź 4)'
-SKR_BOK = ('płyta 16 (W960 SM); górna krawędź oklejona ABS 0,8 mm (dodać ręcznie); CZYSTE LICO ZEWNĘTRZNE (bez otworów '
-           'przelotowych): od wewnątrz trzpienie Minifix B24 Ø5 × 11 + kołki Ø8 × 10')
-SKR_DNO = ('płyta 16 (W960 SM); gniazda mimośrodów Minifix 15 Ø15 × 13 od SPODU (całkowicie niewidoczne) + kołki Ø8 × 10 '
-           'od góry pod ściankami C-1/C-2; otwory pod zaczepy MOVENTO T51.7601 wg wzornika Blum T65.1000.02; w TYLNEJ KRAWĘDZI '
-           'DNA 2 otwory Ø6 × 10 pod haki prowadnic: 7 nad spodem dna, 11 od wewnętrznego lica boków')
-SKR_CZOLO = ('płyta 16 (W960 SM); górna krawędź oklejona ABS 0,8 mm (dodać ręcznie); gniazda mimośrodów Minifix 15 Ø15 × 13 '
-             'na zewnętrznych licach (w C-1 zakryte frontem F1/F7/F8, w C-2 od strony pleców szafy — wnętrze szuflady gładkie!)')
+SKR_BOK_SS = ('płyta 16 (W960 SM); górna krawędź oklejona ABS 0,8 mm (dodać ręcznie); CZYSTE LICO ZEWNĘTRZNE: od wewnątrz '
+              'trzpienie Minifix B24 Ø5 × 11 + kołki Ø8 × 10')
+SKR_BOK_3 = ('płyta 16 (W960 SM); górna krawędź oklejona ABS 0,8 mm (dodać ręcznie); konstrukcja 3-ścienna (bezpośredni styk '
+             'z frontem F7/F8): od wewnątrz w100% gładkie (trzpienie do dna/tyłu, a 2 gniazda do F7/F8 na zewnątrz w 5 mm luzie szyny)')
+SKR_DNO = ('płyta 16 (W960 SM); wszystkie gniazda mimośrodów Minifix 15 Ø15 × 13 od SPODU (całkowicie niewidoczne) + kołki Ø8 × 10 '
+           'od góry pod tylnikiem; otwory pod zaczepy MOVENTO T51.7601 wg wzornika Blum T65.1000.02; w TYLNEJ KRAWĘDZI DNA 2 otwory '
+           'Ø6 × 10 pod haki prowadnic: 7 nad spodem dna, 11 od wewnętrznego lica boków')
 
 # Opisy formatek. Wymiary i ilości są liczone z modelu (model.js).
 FORMATKI = [
@@ -235,8 +273,8 @@ FORMATKI = [
       uwagi='zewnętrzne i wewnętrzne lico bez konfirmatów; na wewnętrznym licu 2 nawierty środków Ø5 × 5: (1) kratka 60 × 250 na y = 565, z = 500, '
             '(2) przepust Ø12 kabla 230V z NS na y = 545, z = 55; ' + DOL_SD),
     F('SDBP', 'Szafa dół: bok prawy przy pionie (stoi na ślizgaczach 2 mm, u dołu komora robota)', okleina='1DL + 1SZ (dół)',
-      nawierty='KONFIRMATY (od strony pionu) + NAWIERTY PILOTOWE Ø3 × 12 POD PROWADNIKI ZAWIASÓW F4',
-      uwagi='wszystkie konfirmaty ukryte od strony ściany pionu EI60; ' + DOL_SD),
+      nawierty='KONFIRMATY (od strony pionu) + NAWIERTY PILOTOWE Ø3 × 12 POD PROWADNIKI ZAWIASÓW F4 (cy 277, 1167, 1612.5, 2058.5)',
+      uwagi='2. zawias F4 przesunięty na y = 1167 (nad SDP-2!) — cała strefa szuflad 638–1095 wolna bez listew dystansowych; ' + DOL_SD),
     F('SDW', 'Szafa dół: wieniec górny', okleina='1SZ', nawierty='MIMOŚRODY OD GÓRY + KOŁKI (do SDBL) + KONFIRMATY',
       uwagi='wszystkie mimośrody i konfirmaty z góry przykryte dnem SGD — spód w strefie kurtek gładki (łby konfirmatów pogłębić)'),
     F('SDT', 'Szafa dół: tył (od 80 nad podłogą do wieńca SDW)', okleina='1SZ (dół)',
@@ -251,38 +289,41 @@ FORMATKI = [
     F('SGW', 'Szafa góra: wieniec górny', okleina='1SZ', nawierty='KONFIRMATY (od góry pod sufitem)'),
     F('SGT', 'Szafa góra: tył', okleina='', nawierty='KONFIRMATY'),
     F('SSB', 'Szuflada szezlonga: boki skrzynki (MOVENTO 766H7000S + TIP-ON BLUMOTION, wysokość 190)', okleina='1DL (góra)',
-      nawierty='TRZPIENIE MIMOŚRODÓW Ø5 × 11 + KOŁKI Ø8 × 10', uwagi=SKR_BOK),
+      nawierty='TRZPIENIE MIMOŚRODÓW Ø5 × 11 + KOŁKI Ø8 × 10', uwagi=SKR_BOK_SS),
     F('SSD', 'Szuflada szezlonga: dno skrzynki (13 nad dolną krawędzią boków)', okleina='',
       nawierty='MIMOŚRODY Ø15 × 13 OD SPODU + KOŁKI', uwagi=SKR_DNO),
     F('SSC', 'Szuflada szezlonga: czoło i tył skrzynki (wysokość 161)', okleina='1DL (góra)',
-      nawierty='MIMOŚRODY Ø15 × 13 + KOŁKI', uwagi=SKR_CZOLO + '; front F1 przykręcany do SSC-1 wkrętami Ø4 × 30'),
-    F('S1B', 'Szafa: szuflada wewnętrzna 1 (dolna): boki skrzynki (MOVENTO 766H7000S + TIP-ON BLUMOTION, wysokość 210)',
-      okleina='1DL (góra)', nawierty='TRZPIENIE MIMOŚRODÓW Ø5 × 11 + KOŁKI Ø8 × 10', uwagi=SKR_BOK),
-    F('S1D', 'Szafa: szuflada wewnętrzna 1 (dolna): dno skrzynki (13 nad dolną krawędzią boków)', okleina='',
-      nawierty='MIMOŚRODY Ø15 × 13 OD SPODU + KOŁKI', uwagi=SKR_DNO),
-    F('S1C', 'Szafa: szuflada wewnętrzna 1 (dolna): czoło i tył skrzynki (wysokość 181)', okleina='1DL (góra)',
-      nawierty='MIMOŚRODY Ø15 × 13 + KOŁKI', uwagi=SKR_CZOLO + '; front F7 przykręcany do S1C-1 wkrętami Ø4 × 30'),
-    F('S2B', 'Szafa: szuflada wewnętrzna 2 (górna): boki skrzynki (MOVENTO 766H7000S + TIP-ON BLUMOTION, wysokość 140)',
-      okleina='1DL (góra)', nawierty='TRZPIENIE MIMOŚRODÓW Ø5 × 11 + KOŁKI Ø8 × 10', uwagi=SKR_BOK),
-    F('S2D', 'Szafa: szuflada wewnętrzna 2 (górna): dno skrzynki (13 nad dolną krawędzią boków)', okleina='',
-      nawierty='MIMOŚRODY Ø15 × 13 OD SPODU + KOŁKI', uwagi=SKR_DNO),
-    F('S2C', 'Szafa: szuflada wewnętrzna 2 (górna): czoło i tył skrzynki (wysokość 111)', okleina='1DL (góra)',
-      nawierty='MIMOŚRODY Ø15 × 13 + KOŁKI', uwagi=SKR_CZOLO + '; front F8 przykręcany do S2C-1 wkrętami Ø4 × 30'),
-    F('F1', 'Front szuflady szezlonga (zasłania krawędź blatu)', okleina='2DL+2SZ', nawierty='BRAK (mocowanie frontu MOVENTO na wkręty)'),
-    F('F2', 'Drzwi nad szezlongiem, zawiasy po LEWEJ (od D2)', okleina='2DL+2SZ', nawierty='SZABLON FRONT LEWY: 4 ZAWIASY, ' + ZAW_INS,
+      nawierty='MIMOŚRODY Ø15 × 13 + KOŁKI',
+      uwagi='płyta 16 (W960 SM); góra oklejona ABS 0,8; gniazda mimośrodów na zewnątrz (w SSC-1 zakryte frontem laserowym F1, w SSC-2 od tyłu)'),
+    F('S1B', 'Szafa: szuflada wewnętrzna 1 (dolna, pełna szer. 514, 3-ścienna): boki (wysokość 211)',
+      okleina='1DL (góra)', nawierty='TRZPIENIE MIMOŚRODÓW + GNIAZDA DO F7 + KOŁKI', uwagi=SKR_BOK_3),
+    F('S1D', 'Szafa: szuflada wewnętrzna 1 (dolna, pełna szer., 3-ścienna): dno (482 × 690)', okleina='',
+      nawierty='MIMOŚRODY Ø15 × 13 OD SPODU (do boków i frontu F7) + KOŁKI', uwagi=SKR_DNO),
+    F('S1C', 'Szafa: szuflada wewnętrzna 1 (dolna, 3-ścienna): tył skrzynki (482 × 182; z przodu od razu F7!)', okleina='1DL (góra)',
+      nawierty='MIMOŚRODY Ø15 × 13 OD TYŁU + KOŁKI', uwagi='płyta 16 (W960 SM); góra oklejona ABS 0,8; tylko 1 szt. (brak zbędnego czoła C-1!)'),
+    F('S2B', 'Szafa: szuflada wewnętrzna 2 (górna, pełna szer. 514, 3-ścienna): boki (wysokość 172)',
+      okleina='1DL (góra)', nawierty='TRZPIENIE MIMOŚRODÓW + GNIAZDA DO F8 + KOŁKI', uwagi=SKR_BOK_3),
+    F('S2D', 'Szafa: szuflada wewnętrzna 2 (górna, pełna szer., 3-ścienna): dno (482 × 690)', okleina='',
+      nawierty='MIMOŚRODY Ø15 × 13 OD SPODU (do boków i frontu F8) + KOŁKI', uwagi=SKR_DNO),
+    F('S2C', 'Szafa: szuflada wewnętrzna 2 (górna, 3-ścienna): tył skrzynki (482 × 143; z przodu od razu F8!)', okleina='1DL (góra)',
+      nawierty='MIMOŚRODY Ø15 × 13 OD TYŁU + KOŁKI', uwagi='płyta 16 (W960 SM); góra oklejona ABS 0,8; tylko 1 szt. (brak zbędnego czoła C-1!)'),
+    F('F1', 'Front szuflady szezlonga (zasłania krawędź blatu)', okleina='2DL+2SZ (laser 1,0)', nawierty='BRAK (mocowanie frontu MOVENTO na wkręty)'),
+    F('F2', 'Drzwi nad szezlongiem, zawiasy po LEWEJ (od D2)', okleina='2DL+2SZ (laser 1,0)', nawierty='SZABLON FRONT LEWY: 4 ZAWIASY, ' + ZAW_INS,
       uwagi='1 × długi TIP-ON 956A1004 na NSB-2 (y = 1125); w szablonie: x1=100, x2=100, x3=599, x4=599'),
-    F('F3', 'Front pawlacza, zawiasy po LEWEJ (od D2)', okleina='2DL+2SZ', nawierty='SZABLON FRONT LEWY: 2 ZAWIASY, ' + ZAW_INS,
+    F('F3', 'Front pawlacza, zawiasy po LEWEJ (od D2)', okleina='2DL+2SZ (laser 1,0)', nawierty='SZABLON FRONT LEWY: 2 ZAWIASY, ' + ZAW_INS,
       uwagi='1 × krótki TIP-ON 956.1004; w szablonie: x1=100, x2=100'),
-    F('F4', 'Drzwi szafy (dół, jeden front; prześwit 0-177 na wyjazd robota), zawiasy po PRAWEJ (od pionu)', okleina='2DL+2SZ',
-      nawierty='SZABLON FRONT PRAWY: 4 ZAWIASY, ' + ZAW_INS,
-      uwagi='1 × długi TIP-ON 956A1004 na SDBL (y = 1125, nad SDP-2); w szablonie: x1=100, x2=100, x3=693.8, x4=693.8'),
-    F('F5', 'Front szafy, góra, zawiasy po PRAWEJ (od pionu)', okleina='2DL+2SZ', nawierty='SZABLON FRONT PRAWY: 2 ZAWIASY, ' + ZAW_INS,
+    F('F4', 'Drzwi szafy (dół, jeden front; prześwit 0-177 na wyjazd robota), zawiasy 155° zero-uskoku po PRAWEJ', okleina='2DL+2SZ (laser 1,0)',
+      nawierty='SZABLON FRONT PRAWY: 4 ZAWIASY, ' + ZAW_F4,
+      uwagi='2. zawias przesunięty nad SDP-2 (brak kolizji i brak dystansów szuflad!): w szablonie x1=100 (góra), x2=100 (dół), x3=ręcznie 546 (góra), x4=ręcznie 990 (dół)!'),
+    F('F5', 'Front szafy, góra, zawiasy po PRAWEJ (od pionu)', okleina='2DL+2SZ (laser 1,0)', nawierty='SZABLON FRONT PRAWY: 2 ZAWIASY, ' + ZAW_INS,
       uwagi='1 × krótki TIP-ON 956.1004; w szablonie: x1=100, x2=100'),
-    F('F6', 'Zaślepka na czole pionu (klejona w pionie, od podłogi do 2661)', okleina='2DL+2SZ', nawierty='BRAK; otwory wierci użytkownik',
+    F('F6', 'Zaślepka na czole pionu (klejona w pionie, od podłogi do 2661)', okleina='2DL+2SZ (laser 1,0)', nawierty='BRAK; otwory wierci użytkownik',
       uwagi='licować do zamkniętych frontów z TIP-ON; dwa otwory: Ø40–60 pod kabel domofonu (środek 243,5 od lewej krawędzi, 1474 od dołu) '
             'oraz Ø66–68 pod pierścień dystansowy Simet PD60×30 włącznika (zmierzyć środek puszki na pionie po zdjęciu dekla; założone 296,5 od lewej, 1214 od dołu)'),
-    F('F7', 'Front wewnętrzny szuflady dolnej S1 w szafie SD (TIP-ON BLUMOTION + 22 mm szczeliny na palce)', okleina='2DL+2SZ',
-      nawierty='BRAK (mocowanie do S1C-1 na wkręty Ø4 × 30 + zaczepy T51.7601; wystaje 19 mm ponad S1C-1 jako rant chwytowy)'),
-    F('F8', 'Front wewnętrzny szuflady górnej S2 w szafie SD (TIP-ON BLUMOTION + 22 mm szczeliny na palce)', okleina='2DL+2SZ',
-      nawierty='BRAK (mocowanie do S2C-1 na wkręty Ø4 × 30 + zaczepy T51.7601; wystaje 14 mm ponad S2C-1 jako rant chwytowy)'),
+    F('F7', 'Front szuflady wewnętrznej S1 (518 × 223; bezpośrednia ścianka przednia skrzynki, bez podwójnej płyty!)', okleina='2DL+2SZ (ABS 0,8)',
+      nawierty='WRĘGOWANIE CNC NA PLECACH (Tył B): 6 × Ø5 × 11 (trzpienie Minifix B24) + 4 × Ø8 × 10 (kołki)',
+      uwagi='w kalkulatorze zaznaczyć 4 krawędzie ABS 0,8 mm (odblokowuje Wręgowanie CNC!); zaczepy T51.7601 wg wzornika T65.1000.02; wnętrze i przód w 100% gładkie bez wkrętów!'),
+    F('F8', 'Front szuflady wewnętrznej S2 (518 × 186; bezpośrednia ścianka przednia skrzynki, bez podwójnej płyty!)', okleina='2DL+2SZ (ABS 0,8)',
+      nawierty='WRĘGOWANIE CNC NA PLECACH (Tył B): 6 × Ø5 × 11 (trzpienie Minifix B24) + 4 × Ø8 × 10 (kołki)',
+      uwagi='w kalkulatorze zaznaczyć 4 krawędzie ABS 0,8 mm (odblokowuje Wręgowanie CNC!); zaczepy T51.7601 wg wzornika T65.1000.02; wnętrze i przód w 100% gładkie bez wkrętów!'),
 ]

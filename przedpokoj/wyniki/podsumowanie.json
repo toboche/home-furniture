@@ -2,17 +2,17 @@
  "formatki": {
   "pozycje": 29,
   "sztuki": 33,
-  "m2": 15.14
+  "m2": 15.15
  },
  "kalkulator": {
-  "typy_formatek": 24,
-  "wiersze": 289
+  "typy_formatek": 26,
+  "wiersze": 309
  },
  "laczniki": {
   "konfirmaty": 73,
   "kolki": 0,
   "otwory_pod_kolki": 0,
-  "otwory_nieprzelotowe": 218,
+  "otwory_nieprzelotowe": 234,
   "puszki_zawiasow": 12
  },
  "zaslepki": {
@@ -22,16 +22,16 @@
   "widoczne_miejsca": []
  },
  "polaczenia": 27,
- "otwory_lacznie": 489,
+ "otwory_lacznie": 513,
  "kolizje_otworow": 0,
  "strony_arkusza": 38,
  "formatki_16mm": {
   "pozycje": 9,
-  "sztuki": 15,
-  "m2": 2.09
+  "sztuki": 13,
+  "m2": 2.06
  },
  "kalkulator_16mm": {
-  "typy_formatek": 14,
+  "typy_formatek": 12,
   "wiersze": 166
  }
 }

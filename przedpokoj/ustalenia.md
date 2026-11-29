@@ -74,8 +74,7 @@ Założenia domyślne: `wspolne/zasady.md`; różnice zapisujemy tutaj. Pomiary:
 - Plecy `SDT` (`80–2138`, wys. `2058`): dół `80 mm` nad kafelkami, **dolna krawędź obowiązkowo oklejona ABS** (`Krawędź 2`, ochrona przed parą `100°C`!).
 - Dół prawego boku `SDBP` ustabilizować na dokładnym świetle **`WT = 524,0 mm`** klejem MS Polimer z twardymi dystansami do boku pionu `EI60`
   (prowadnice kulkowe `H53` wymagają tolerancji rozstawu `+0,5 / −0,2 mm`!).
-- Drzwi dolne `F4` (`557 × 1981,5`, `y = 177–2158,5`, 4 zawiasy po prawej, **1 × długi `TIP-ON 956A1004 + 956A1201` na `SDBL` na `y = 1125`**,
-  bezpośrednio nad półką `SDP-2`), drzwi górne `F5` (`557 × 499,5`, `1 × krótki TIP-ON 956.1004`).
+- Drzwi dolne `F4` (`557 × 1981,5`, `y = 177–2158,5`, po prawej **4 zawiasy o zerowym uskoku `Blum CLIP top 155° INSERTA 70T7590.TL` + klips ograniczający do `110°` (`70T7553.09`)** na wysokościach `cy = 277, 1167, 1612.5, 2058.5 mm` — 2. zawias przesunięty nad `SDP-2`, dzięki czemu cała strefa szuflad `638–1095` jest wolna od zawiasów i nie wymaga żadnych listew dystansowych!; **1 × długi `TIP-ON 956A1004 + 956A1201` na `SDBL` na `y = 1125`**), drzwi górne `F5` (`557 × 499,5`, `1 × krótki TIP-ON 956.1004`).
 
 #### Komora robota MOVA Mobius 60 i wysuwana taca serwisowa (0–620 mm, po audycie v1)
 - **Urządzenie:** **MOVA Mobius 60** (`stacja 416 × 467 × 589 mm`, robot `Ø350 × 89,5 mm`, masa zestawu z wodą `~25 kg`, z tacą `~33–35 kg`).
@@ -105,36 +104,37 @@ Założenia domyślne: `wspolne/zasady.md`; różnice zapisujemy tutaj. Pomiary:
     w `NS` przez uszczelniony otwór `Ø12` w `NSB-2/SDBL` na `y = 545, z = 55`). Klips podtrzymujący kabel zasilający stacji (`dł. fabryczna 1,8 m`)
     zamontować pod `SDP-1` **w połowie głębokości szafy (`z ≈ 400`)** z wolną pętlą **`85–95 cm`** (`PP-P1-03`).
 
-#### Szuflady wewnętrzne S1+F7 i S2+F8 oraz strefa kurtek (638–2138 mm, po audycie v1)
-- Podział `638–903` (`S1`, `265 mm`) oraz `903–1095` (`S2`, `192 mm`) bezkolizyjnie omija 2. zawias `F4` (`cy = 870,8 mm`, prowadnik `851–889 mm`).
-- Pod prawe prowadnice `S1` i `S2` zastosowano **pełne listwy dystansowe ze sklejki brzozowej `25 × 42 × 695 mm`** przykręcone do `SDBP` na `z = 40–735 mm` (`5 mm` za tylnym licem frontów wewnętrznych `F7/F8`, co daje pełny zapas na `2,5 mm` skoku wyzwalania `TIP-ON BLUMOTION` oraz podparcie tylnej stopki prowadnicy, `PP-P1-01`).
-- Szuflady `S1` i `S2` wyposażono **jednocześnie w `Blum TIP-ON BLUMOTION L1 (T60L7340)` + wałek `T60.1125W` (`232 mm`) ORAZ w oklejone fronty wewnętrzne `18 mm` (`F7: 493 × 241`, `y = 642–883` i `F8: 493 × 168`, `y = 905–1073`, `COF = 43 mm`, `PP-P0-02`)** z symetrycznymi szczelinami chwytowymi po **`22 mm`** i rantami `19 mm`/`14 mm` ponad czołami skrzynek — można je zarówno nacisnąć na klik (`TIP-ON`), jak i pociągnąć ręką za górny rant frontu bez ryzyka dla mechanizmu.
+#### Pełnoszerokościowe 3-ścienne szuflady wewnętrzne S1+F7 i S2+F8 oraz strefa kurtek (638–2138 mm)
+- **Zero listew dystansowych (`pełne światło LW = WT = 524 mm`):** dzięki przesunięciu 2. zawiasu `F4` na `y = 1167 mm` (nad półkę `SDP-2`) oraz zastosowaniu na `F4` zawiasów o zerowym uskoku **`Blum 70T7590.TL` (`155°` + ogranicznik `110°` `70T7553.09` przed domofonem na `F6`)**, prowadnice `MOVENTO` przykręcane są bezpośrednio do ścianek `SDBL` i `SDBP`, a obie szuflady zyskują `+25 mm` szerokości (`F7, F8: 518 mm` symetrycznie w świetle `524 mm`).
+- **Konstrukcja 3-ścienna bez podwójnej płyty z przodu (`+19,5%` pojemności!):** fronty wewnętrzne **`F7` (`518 × 223`, `y = 642–865`)** oraz **`F8` (`518 × 186`, `y = 887–1073`)** są oklejone na 4 krawędziach obrzeżem `ABS 0,8 mm` (co w `centrum.meble.pl` odblokowuje fabryczne nawierty CNC na plecach frontów!) i stanowią **bezpośrednią przednią ściankę szuflady** (eliminując zbędne czoła `S1C-1` i `S2C-1`!). Boki skrzynek idą na pełną wysokość aż do górnej krawędzi frontów (`HSK1 = 211`, `HSK2 = 172`), wnętrze wydłuża się z `658` do `674 mm`, a łączna pojemność obu szuflad rośnie z `87,8 l` do **`104,9 l` (`+17,1 l`)**!
+- **Podwójny tryb otwierania i 100% gładkie wnętrze:** obie szuflady mają jednocześnie **`Blum TIP-ON BLUMOTION L1 (T60L7340)` + wałek `257 mm`** ORAZ symetryczne szczeliny chwytowe po **`22 mm`** (`865–887` i `1073–1095`), a dzięki mimośrodom `Minifix 15` i kołkom wszystkie 5 powierzchni wewnętrznych szuflad nie ma ani jednego wkrętu czy zaślepki!
 
 ## Skrzynki szuflad (Blum MOVENTO 766H7000S + TIP-ON BLUMOTION, NL = 700 mm, 60 kg)
-Wszystkie 3 szuflady korzystają z uniwersalnych prowadnic **`Blum MOVENTO 766H7000S`** + **`TIP-ON BLUMOTION L1 (T60L7340)` + wałek `T60.1125W`** (`wariant bez podcięć tylnika`, `SKW = LW − 42`,
-`DB = 690`, `REC = 13`, `YPOD = 16`, górne krawędzie boków i czół/tyłów `16 mm` oklejone `ABS 0,8 mm W960`, **złącza niewidoczne `Minifix 15` (`Ø15 × 13`) + kołki `Ø8 × 30`** — boki i wnętrza skrzynek w 100% gładkie bez konfirmatów;
+Wszystkie 3 szuflady korzystają z uniwersalnych prowadnic **`Blum MOVENTO 766H7000S`** + **`TIP-ON BLUMOTION L1 (T60L7340)` + wałek `T60.1125W`** (`SKW = LW − 42`,
+`DB = 690`, `REC = 13`, `YPOD = 16`, górne krawędzie boków i tylników `16 mm` oklejone `ABS 0,8 mm W960`, **złącza niewidoczne `Minifix 15` (`Ø15 × 13`) + kołki `Ø8 × 30`**;
 2 otwory `Ø6 × 10` w tylnej krawędzi dna wiercone ze wzornikiem `Blum T65.1000.02`; przy montażu kontrolować miarką światło `LW` w tolerancji `+1,5 / −0,0 mm`):
 
 | SKRZYNKA | FRONT | PRZEDZIAŁ (WYS.) | WYS. BOKU | WNĘTRZE (SZER. × WYS. × GŁĘB.) | OKUCIA |
 |---|---|---|---|---|---|
-| SS (szezlong, `LW = 484`) | `F1` (`517 × 253`) | 195–412 (217) | 190 | 442 × 161 × 658 | `766H7000S` + `T60L7340` + wałek `217` |
-| S1 (szafa dół, `LW = 499`) | `F7` (`493 × 241`, wewn.) | 638–903 (265) | 210 | 457 × 181 × 658 | `766H7000S` + `T60L7340` + wałek `232` + listwa `25 × 42 × 695` |
-| S2 (szafa góra, `LW = 499`) | `F8` (`493 × 168`, wewn.) | 903–1095 (192) | 140 | 457 × 111 × 658 | `766H7000S` + `T60L7340` + wałek `232` + listwa `25 × 42 × 695` |
+| SS (szezlong, `LW = 484`, 4-ścienna) | `F1` (`517 × 253`, laser 1,0) | 195–412 (217) | 190 | 442 × 161 × 658 (`46,8 l`) | `766H7000S` + `T60L7340` + wałek `217` |
+| S1 (szafa dół, `LW = 524`, 3-ścienna) | `F7` (`518 × 223`, bezpośr.) | 638–885 (247) | 211 | 482 × 182 × 674 (`59,1 l`) | `766H7000S` + `T60L7340` + wałek `257` (bez dystansów!) |
+| S2 (szafa góra, `LW = 524`, 3-ścienna) | `F8` (`518 × 186`, bezpośr.) | 885–1095 (210) | 172 | 482 × 143 × 674 (`46,5 l`) | `766H7000S` + `T60L7340` + wałek `257` (bez dystansów!) |
 
 ## Ręczne uzupełnienia w kalkulatorze `centrum.meble.pl` (poza `kalkulator_nawierty.csv`)
-1. **Drugie krawędzie okleiny `ABS 0,8 mm` na płytach `18 mm`:**
+1. **Dodatkowe krawędzie okleiny `ABS 0,8 mm` na płytach `18 mm`:**
    - `SZBL`, `SZBP` (`775 × 410`, CSV: `4`) → **dodać Krawędź `3`** (dół `775 mm`),
    - `SZW` (`775 × 520`, CSV: `2`) → **dodać Krawędź `3`** (lewy widoczny bok od D2, `775 mm`),
    - `PWB-1`, `PWB-2` (`775 × 500`, CSV: `4`) → **dodać Krawędź `3`** (dół widoczny od spodu nad NS, `775 mm`),
    - `SDBL`, `SDBP` (`2154 × 775`, CSV: `1`) → **dodać Krawędź `4`** (dół przy kafelkach `775 mm`),
-   - `SDT` (`2058 × 524`, CSV: `brak`) → **dodać Krawędź `2`** (dolna krawędź `y = 80` w komorze robota, `524 mm`).
+   - `SDT` (`2058 × 524`, CSV: `brak`) → **dodać Krawędź `2`** (dolna krawędź `y = 80` w komorze robota, `524 mm`),
+   - `F7` (`518 × 223`, CSV: `brak`) oraz `F8` (`518 × 186`, CSV: `brak`) → **zaznaczyć wszystkie 4 krawędzie `ABS 0,8 mm`** (nie `1,0 mm`, żeby zachować aktywne `Wręgowanie i nawierty` na plecach!).
 2. **Górne krawędzie skrzynek `16 mm` (`W960 SM`):** w `SSB, SSC, S1B, S1C, S2B, S2C` zaznaczyć **Krawędź `1`** (górna dłuższa krawędź w układzie `kalkulator_nawierty_16mm.csv`) jako `ABS 0,8 mm`.
-3. **Szablony frontów (`1,0 mm klejenie bezspoinowe`, puszka `BLUM 35mm inserta`, odl. `22,5 mm`):**
+3. **Szablony frontów zewnętrznych (`1,0 mm klejenie bezspoinowe`, puszka `BLUM 35mm inserta`, odl. `22,5 mm`):**
    - `F2` (`517 × 1697`, `Front lewy`, 4 zawiasy): `x1 = 100`, `x2 = 100`, `x3 = ręcznie 599`, `x4 = ręcznie 599`,
    - `F3` (`517 × 499,5`, `Front lewy`, 2 zawiasy): `x1 = 100`, `x2 = 100`,
-   - `F4` (`557 × 1981,5`, `Front prawy`, 4 zawiasy): `x1 = 100`, `x2 = 100`, `x3 = ręcznie 693.8`, `x4 = ręcznie 693.8`,
+   - `F4` (`557 × 1981,5`, `Front prawy`, 4 zawiasy, przesunięte nad `SDP-2`!): **`x1 = 100` (od góry), `x2 = 100` (od dołu), `x3 = ręcznie 546` (od góry), `x4 = ręcznie 990` (od dołu)**,
    - `F5` (`557 × 499,5`, `Front prawy`, 2 zawiasy): `x1 = 100`, `x2 = 100`,
-   - `F1, F6, F7, F8`: `Formatka bez nawiertów`, 4 krawędzie `1,0 mm bezspoinowe`.
+   - `F1, F6`: `Formatka bez nawiertów`, 4 krawędzie `1,0 mm klejenie bezspoinowe`.
 
 ## Etapy
 1. Wymiary: GOTOWE (2026-11-12; do potwierdzenia przed wierceniem w F6: rzeczywisty środek puszki włącznika `WL1, WL2` pod dekielkiem)

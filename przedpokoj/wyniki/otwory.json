@@ -652,6 +652,27 @@
 "v": "y"
 },
 {
+"DL": 517.0,
+"SZ": 253,
+"code": "F1",
+"hi": {
+"x": 1538.5,
+"y": 430,
+"z": 801
+},
+"holes": [],
+"lo": {
+"x": 1021.5,
+"y": 177,
+"z": 783
+},
+"mod": "F1",
+"rh": true,
+"t": "z",
+"u": "x",
+"v": "y"
+},
+{
 "DL": 1724,
 "SZ": 100,
 "code": "NSB-1",
@@ -1044,6 +1065,27 @@
 "t": "y",
 "u": "x",
 "v": "z"
+},
+{
+"DL": 1697.0,
+"SZ": 517.0,
+"code": "F2",
+"hi": {
+"x": 1538.5,
+"y": 2158.5,
+"z": 118
+},
+"holes": [],
+"lo": {
+"x": 1021.5,
+"y": 461.5,
+"z": 100
+},
+"mod": "F2",
+"rh": false,
+"t": "z",
+"u": "y",
+"v": "x"
 },
 {
 "DL": 775,
@@ -1839,6 +1881,27 @@
 "v": "y"
 },
 {
+"DL": 517.0,
+"SZ": 499.5,
+"code": "F3",
+"hi": {
+"x": 1538.5,
+"y": 2661.0,
+"z": 801
+},
+"holes": [],
+"lo": {
+"x": 1021.5,
+"y": 2161.5,
+"z": 783
+},
+"mod": "F3",
+"rh": true,
+"t": "z",
+"u": "x",
+"v": "y"
+},
+{
 "DL": 2154,
 "SZ": 775,
 "code": "SDBL",
@@ -2329,7 +2392,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 852.833333,
+"u": 1149.0,
 "v": 738
 },
 {
@@ -2342,7 +2405,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 884.833333,
+"u": 1181.0,
 "v": 738
 },
 {
@@ -2355,7 +2418,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 1446.666667,
+"u": 1594.5,
 "v": 738
 },
 {
@@ -2368,7 +2431,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 1478.666667,
+"u": 1626.5,
 "v": 738
 },
 {
@@ -3243,6 +3306,311 @@
 "v": "x"
 },
 {
+"DL": 1981.5,
+"SZ": 557.0,
+"code": "F4",
+"hi": {
+"x": 2098.5,
+"y": 2158.5,
+"z": 801
+},
+"holes": [],
+"lo": {
+"x": 1541.5,
+"y": 177,
+"z": 783
+},
+"mod": "F4",
+"rh": false,
+"t": "z",
+"u": "y",
+"v": "x"
+},
+{
+"DL": 518,
+"SZ": 223,
+"code": "F7",
+"hi": {
+"x": 2079,
+"y": 865,
+"z": 777
+},
+"holes": [
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1B-1)",
+"partner": "S1B-1",
+"pin": true,
+"side": "B",
+"u": 10.0,
+"v": 62
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1B-1)",
+"partner": "S1B-1",
+"pin": true,
+"side": "B",
+"u": 10.0,
+"v": 193
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S1B-1)",
+"partner": "S1B-1",
+"pin": true,
+"side": "B",
+"u": 10.0,
+"v": 127
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1B-2)",
+"partner": "S1B-2",
+"pin": true,
+"side": "B",
+"u": 508.0,
+"v": 62
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1B-2)",
+"partner": "S1B-2",
+"pin": true,
+"side": "B",
+"u": 508.0,
+"v": 193
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S1B-2)",
+"partner": "S1B-2",
+"pin": true,
+"side": "B",
+"u": 508.0,
+"v": 127
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1D)",
+"partner": "S1D",
+"pin": true,
+"side": "B",
+"u": 128,
+"v": 33.0
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1D)",
+"partner": "S1D",
+"pin": true,
+"side": "B",
+"u": 390,
+"v": 33.0
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S1D)",
+"partner": "S1D",
+"pin": true,
+"side": "B",
+"u": 218,
+"v": 33.0
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S1D)",
+"partner": "S1D",
+"pin": true,
+"side": "B",
+"u": 300,
+"v": 33.0
+}
+],
+"lo": {
+"x": 1561,
+"y": 642,
+"z": 759
+},
+"mod": "S1",
+"rh": true,
+"t": "z",
+"u": "x",
+"v": "y"
+},
+{
+"DL": 518,
+"SZ": 186,
+"code": "F8",
+"hi": {
+"x": 2079,
+"y": 1073,
+"z": 777
+},
+"holes": [
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2B-1)",
+"partner": "S2B-1",
+"pin": true,
+"side": "B",
+"u": 10.0,
+"v": 64
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2B-1)",
+"partner": "S2B-1",
+"pin": true,
+"side": "B",
+"u": 10.0,
+"v": 156
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2B-1)",
+"partner": "S2B-1",
+"pin": true,
+"side": "B",
+"u": 10.0,
+"v": 110
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2B-2)",
+"partner": "S2B-2",
+"pin": true,
+"side": "B",
+"u": 508.0,
+"v": 64
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2B-2)",
+"partner": "S2B-2",
+"pin": true,
+"side": "B",
+"u": 508.0,
+"v": 156
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2B-2)",
+"partner": "S2B-2",
+"pin": true,
+"side": "B",
+"u": 508.0,
+"v": 110
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2D)",
+"partner": "S2D",
+"pin": true,
+"side": "B",
+"u": 128,
+"v": 35.0
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2D)",
+"partner": "S2D",
+"pin": true,
+"side": "B",
+"u": 390,
+"v": 35.0
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2D)",
+"partner": "S2D",
+"pin": true,
+"side": "B",
+"u": 218,
+"v": 35.0
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2D)",
+"partner": "S2D",
+"pin": true,
+"side": "B",
+"u": 300,
+"v": 35.0
+}
+],
+"lo": {
+"x": 1561,
+"y": 887,
+"z": 759
+},
+"mod": "S2",
+"rh": true,
+"t": "z",
+"u": "x",
+"v": "y"
+},
+{
 "DL": 775,
 "SZ": 500,
 "code": "SGB-1",
@@ -3821,6 +4189,48 @@
 "t": "z",
 "u": "x",
 "v": "y"
+},
+{
+"DL": 557.0,
+"SZ": 499.5,
+"code": "F5",
+"hi": {
+"x": 2098.5,
+"y": 2661.0,
+"z": 801
+},
+"holes": [],
+"lo": {
+"x": 1541.5,
+"y": 2161.5,
+"z": 783
+},
+"mod": "F5",
+"rh": true,
+"t": "z",
+"u": "x",
+"v": "y"
+},
+{
+"DL": 2661,
+"SZ": 424.5,
+"code": "F6",
+"hi": {
+"x": 2526.0,
+"y": 2661,
+"z": 801
+},
+"holes": [],
+"lo": {
+"x": 2101.5,
+"y": 0,
+"z": 783
+},
+"mod": "F6",
+"rh": false,
+"t": "z",
+"u": "y",
+"v": "x"
 },
 {
 "DL": 690,
@@ -4719,13 +5129,13 @@
 },
 {
 "DL": 690,
-"SZ": 210,
+"SZ": 211,
 "code": "S1B-1",
 "g": 16,
 "hi": {
 "x": 1579,
-"y": 864,
-"z": 740
+"y": 865,
+"z": 759
 },
 "holes": [
 {
@@ -4793,44 +5203,8 @@
 "d": 5,
 "depth": 11,
 "kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C-1)",
-"partner": "S1C-1",
-"pin": true,
-"side": "A",
-"u": 8.0,
-"v": 59
-},
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C-1)",
-"partner": "S1C-1",
-"pin": true,
-"side": "A",
-"u": 8.0,
-"v": 180
-},
-{
-"axis_n": "-",
-"d": 8,
-"depth": 10,
-"kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S1C-1)",
-"partner": "S1C-1",
-"pin": true,
-"side": "A",
-"u": 8.0,
-"v": 119
-},
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C-2)",
-"partner": "S1C-2",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C)",
+"partner": "S1C",
 "pin": true,
 "side": "A",
 "u": 682.0,
@@ -4841,30 +5215,89 @@
 "d": 5,
 "depth": 11,
 "kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C-2)",
-"partner": "S1C-2",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C)",
+"partner": "S1C",
 "pin": true,
 "side": "A",
 "u": 682.0,
-"v": 180
+"v": 181
 },
 {
 "axis_n": "-",
 "d": 8,
 "depth": 10,
 "kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S1C-2)",
-"partner": "S1C-2",
+"opis": "Otwór Ø8 x 10 pod kołek (do S1C)",
+"partner": "S1C",
 "pin": true,
 "side": "A",
 "u": 682.0,
-"v": 119
+"v": 120
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F7",
+"pin": true,
+"side": "B",
+"u": 24,
+"v": 50
+},
+{
+"along": 50,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F7"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F7",
+"pin": true,
+"side": "B",
+"u": 24,
+"v": 181
+},
+{
+"along": 181,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F7"
+},
+{
+"along": 115,
+"d": 8,
+"depth": 22,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "F7"
 }
 ],
 "lo": {
 "x": 1563,
 "y": 654,
-"z": 50
+"z": 69
 },
 "mod": "S1",
 "rh": false,
@@ -4874,13 +5307,13 @@
 },
 {
 "DL": 690,
-"SZ": 210,
+"SZ": 211,
 "code": "S1B-2",
 "g": 16,
 "hi": {
-"x": 2052,
-"y": 864,
-"z": 740
+"x": 2077,
+"y": 865,
+"z": 759
 },
 "holes": [
 {
@@ -4948,44 +5381,8 @@
 "d": 5,
 "depth": 11,
 "kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C-1)",
-"partner": "S1C-1",
-"pin": true,
-"side": "B",
-"u": 8.0,
-"v": 59
-},
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C-1)",
-"partner": "S1C-1",
-"pin": true,
-"side": "B",
-"u": 8.0,
-"v": 180
-},
-{
-"axis_n": "-",
-"d": 8,
-"depth": 10,
-"kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S1C-1)",
-"partner": "S1C-1",
-"pin": true,
-"side": "B",
-"u": 8.0,
-"v": 119
-},
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C-2)",
-"partner": "S1C-2",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C)",
+"partner": "S1C",
 "pin": true,
 "side": "B",
 "u": 682.0,
@@ -4996,30 +5393,89 @@
 "d": 5,
 "depth": 11,
 "kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C-2)",
-"partner": "S1C-2",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S1C)",
+"partner": "S1C",
 "pin": true,
 "side": "B",
 "u": 682.0,
-"v": 180
+"v": 181
 },
 {
 "axis_n": "-",
 "d": 8,
 "depth": 10,
 "kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S1C-2)",
-"partner": "S1C-2",
+"opis": "Otwór Ø8 x 10 pod kołek (do S1C)",
+"partner": "S1C",
 "pin": true,
 "side": "B",
 "u": 682.0,
-"v": 119
+"v": 120
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F7",
+"pin": true,
+"side": "A",
+"u": 24,
+"v": 50
+},
+{
+"along": 50,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F7"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F7",
+"pin": true,
+"side": "A",
+"u": 24,
+"v": 181
+},
+{
+"along": 181,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F7"
+},
+{
+"along": 115,
+"d": 8,
+"depth": 22,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "F7"
 }
 ],
 "lo": {
-"x": 2036,
+"x": 2061,
 "y": 654,
-"z": 50
+"z": 69
 },
 "mod": "S1",
 "rh": false,
@@ -5029,13 +5485,13 @@
 },
 {
 "DL": 690,
-"SZ": 457,
+"SZ": 482,
 "code": "S1D",
 "g": 16,
 "hi": {
-"x": 2036,
+"x": 2061,
 "y": 683,
-"z": 740
+"z": 759
 },
 "holes": [
 {
@@ -5142,14 +5598,14 @@
 "pin": true,
 "side": "B",
 "u": 60,
-"v": 433
+"v": 458
 },
 {
 "along": 60,
 "d": 8,
 "depth": 33,
 "do_obudowy": true,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
@@ -5166,14 +5622,14 @@
 "pin": true,
 "side": "B",
 "u": 355,
-"v": 433
+"v": 458
 },
 {
 "along": 355,
 "d": 8,
 "depth": 33,
 "do_obudowy": true,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
@@ -5190,14 +5646,14 @@
 "pin": true,
 "side": "B",
 "u": 585,
-"v": 433
+"v": 458
 },
 {
 "along": 585,
 "d": 8,
 "depth": 33,
 "do_obudowy": true,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
@@ -5208,7 +5664,7 @@
 "along": 210,
 "d": 8,
 "depth": 22,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
@@ -5219,7 +5675,7 @@
 "along": 495,
 "d": 8,
 "depth": 22,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
@@ -5231,32 +5687,8 @@
 "d": 8,
 "depth": 10,
 "kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S1C-1)",
-"partner": "S1C-1",
-"pin": true,
-"side": "A",
-"u": 682.0,
-"v": 100
-},
-{
-"axis_n": "-",
-"d": 8,
-"depth": 10,
-"kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S1C-1)",
-"partner": "S1C-1",
-"pin": true,
-"side": "A",
-"u": 682.0,
-"v": 357
-},
-{
-"axis_n": "-",
-"d": 8,
-"depth": 10,
-"kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S1C-2)",
-"partner": "S1C-2",
+"opis": "Otwór Ø8 x 10 pod kołek (do S1C)",
+"partner": "S1C",
 "pin": true,
 "side": "A",
 "u": 8.0,
@@ -5267,18 +5699,88 @@
 "d": 8,
 "depth": 10,
 "kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S1C-2)",
-"partner": "S1C-2",
+"opis": "Otwór Ø8 x 10 pod kołek (do S1C)",
+"partner": "S1C",
 "pin": true,
 "side": "A",
 "u": 8.0,
-"v": 322
+"v": 347
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F7",
+"pin": true,
+"side": "B",
+"u": 666,
+"v": 110
+},
+{
+"along": 110,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 690,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F7"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F7",
+"pin": true,
+"side": "B",
+"u": 666,
+"v": 372
+},
+{
+"along": 372,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 690,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F7"
+},
+{
+"along": 200,
+"d": 8,
+"depth": 22,
+"edge_coord": 690,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "F7"
+},
+{
+"along": 282,
+"d": 8,
+"depth": 22,
+"edge_coord": 690,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "F7"
 }
 ],
 "lo": {
 "x": 1579,
 "y": 667,
-"z": 50
+"z": 69
 },
 "mod": "S1",
 "rh": true,
@@ -5287,177 +5789,14 @@
 "v": "x"
 },
 {
-"DL": 457,
-"SZ": 181,
-"code": "S1C-1",
+"DL": 482,
+"SZ": 182,
+"code": "S1C",
 "g": 16,
 "hi": {
-"x": 2036,
-"y": 864,
-"z": 740
-},
-"holes": [
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S1B-1",
-"pin": true,
-"side": "A",
-"u": 24,
-"v": 30
-},
-{
-"along": 30,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S1B-1"
-},
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S1B-1",
-"pin": true,
-"side": "A",
-"u": 24,
-"v": 151
-},
-{
-"along": 151,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S1B-1"
-},
-{
-"along": 90,
-"d": 8,
-"depth": 22,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S1B-1"
-},
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S1B-2",
-"pin": true,
-"side": "A",
-"u": 433,
-"v": 30
-},
-{
-"along": 30,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S1B-2"
-},
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S1B-2",
-"pin": true,
-"side": "A",
-"u": 433,
-"v": 151
-},
-{
-"along": 151,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S1B-2"
-},
-{
-"along": 90,
-"d": 8,
-"depth": 22,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S1B-2"
-},
-{
-"along": 100,
-"d": 8,
-"depth": 22,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S1D"
-},
-{
-"along": 357,
-"d": 8,
-"depth": 22,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S1D"
-}
-],
-"lo": {
-"x": 1579,
-"y": 683,
-"z": 724
-},
-"mod": "S1",
-"rh": true,
-"t": "z",
-"u": "x",
-"v": "y"
-},
-{
-"DL": 457,
-"SZ": 181,
-"code": "S1C-2",
-"g": 16,
-"hi": {
-"x": 2036,
-"y": 864,
-"z": 66
+"x": 2061,
+"y": 865,
+"z": 85
 },
 "holes": [
 {
@@ -5494,10 +5833,10 @@
 "pin": true,
 "side": "B",
 "u": 24,
-"v": 151
+"v": 152
 },
 {
-"along": 151,
+"along": 152,
 "d": 8,
 "depth": 33,
 "do_obudowy": true,
@@ -5509,7 +5848,7 @@
 "partner": "S1B-1"
 },
 {
-"along": 90,
+"along": 91,
 "d": 8,
 "depth": 22,
 "edge_coord": 0,
@@ -5528,7 +5867,7 @@
 "partner": "S1B-2",
 "pin": true,
 "side": "B",
-"u": 433,
+"u": 458,
 "v": 30
 },
 {
@@ -5536,7 +5875,7 @@
 "d": 8,
 "depth": 33,
 "do_obudowy": true,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
@@ -5552,15 +5891,15 @@
 "partner": "S1B-2",
 "pin": true,
 "side": "B",
-"u": 433,
-"v": 151
+"u": 458,
+"v": 152
 },
 {
-"along": 151,
+"along": 152,
 "d": 8,
 "depth": 33,
 "do_obudowy": true,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
@@ -5568,10 +5907,10 @@
 "partner": "S1B-2"
 },
 {
-"along": 90,
+"along": 91,
 "d": 8,
 "depth": 22,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
@@ -5590,7 +5929,7 @@
 "partner": "S1D"
 },
 {
-"along": 322,
+"along": 347,
 "d": 8,
 "depth": 22,
 "edge_coord": 0,
@@ -5604,7 +5943,7 @@
 "lo": {
 "x": 1579,
 "y": 683,
-"z": 50
+"z": 69
 },
 "mod": "S1",
 "rh": true,
@@ -5614,13 +5953,13 @@
 },
 {
 "DL": 690,
-"SZ": 140,
+"SZ": 172,
 "code": "S2B-1",
 "g": 16,
 "hi": {
 "x": 1579,
-"y": 1059,
-"z": 740
+"y": 1073,
+"z": 759
 },
 "holes": [
 {
@@ -5688,398 +6027,32 @@
 "d": 5,
 "depth": 11,
 "kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2C-1)",
-"partner": "S2C-1",
-"pin": true,
-"side": "A",
-"u": 8.0,
-"v": 112
-},
-{
-"axis_n": "-",
-"d": 8,
-"depth": 10,
-"kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2C-1)",
-"partner": "S2C-1",
-"pin": true,
-"side": "A",
-"u": 8.0,
-"v": 57
-},
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2C-2)",
-"partner": "S2C-2",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2C)",
+"partner": "S2C",
 "pin": true,
 "side": "A",
 "u": 682.0,
-"v": 112
+"v": 59
 },
 {
 "axis_n": "-",
-"d": 8,
-"depth": 10,
+"d": 5,
+"depth": 11,
 "kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2C-2)",
-"partner": "S2C-2",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2C)",
+"partner": "S2C",
 "pin": true,
 "side": "A",
 "u": 682.0,
-"v": 57
-}
-],
-"lo": {
-"x": 1563,
-"y": 919,
-"z": 50
-},
-"mod": "S2",
-"rh": false,
-"t": "x",
-"u": "z",
-"v": "y"
-},
-{
-"DL": 690,
-"SZ": 140,
-"code": "S2B-2",
-"g": 16,
-"hi": {
-"x": 2052,
-"y": 1059,
-"z": 740
-},
-"holes": [
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2D)",
-"partner": "S2D",
-"pin": true,
-"side": "B",
-"u": 630,
-"v": 21.0
-},
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2D)",
-"partner": "S2D",
-"pin": true,
-"side": "B",
-"u": 335,
-"v": 21.0
-},
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2D)",
-"partner": "S2D",
-"pin": true,
-"side": "B",
-"u": 105,
-"v": 21.0
+"v": 142
 },
 {
 "axis_n": "-",
 "d": 8,
 "depth": 10,
 "kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2D)",
-"partner": "S2D",
-"pin": true,
-"side": "B",
-"u": 480,
-"v": 21.0
-},
-{
-"axis_n": "-",
-"d": 8,
-"depth": 10,
-"kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2D)",
-"partner": "S2D",
-"pin": true,
-"side": "B",
-"u": 195,
-"v": 21.0
-},
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2C-1)",
-"partner": "S2C-1",
-"pin": true,
-"side": "B",
-"u": 8.0,
-"v": 112
-},
-{
-"axis_n": "-",
-"d": 8,
-"depth": 10,
-"kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2C-1)",
-"partner": "S2C-1",
-"pin": true,
-"side": "B",
-"u": 8.0,
-"v": 57
-},
-{
-"axis_n": "-",
-"d": 5,
-"depth": 11,
-"kind": "FACE",
-"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2C-2)",
-"partner": "S2C-2",
-"pin": true,
-"side": "B",
-"u": 682.0,
-"v": 112
-},
-{
-"axis_n": "-",
-"d": 8,
-"depth": 10,
-"kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2C-2)",
-"partner": "S2C-2",
-"pin": true,
-"side": "B",
-"u": 682.0,
-"v": 57
-}
-],
-"lo": {
-"x": 2036,
-"y": 919,
-"z": 50
-},
-"mod": "S2",
-"rh": false,
-"t": "x",
-"u": "z",
-"v": "y"
-},
-{
-"DL": 690,
-"SZ": 457,
-"code": "S2D",
-"g": 16,
-"hi": {
-"x": 2036,
-"y": 948,
-"z": 740
-},
-"holes": [
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S2B-1",
-"pin": true,
-"side": "B",
-"u": 60,
-"v": 24
-},
-{
-"along": 60,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S2B-1"
-},
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S2B-1",
-"pin": true,
-"side": "B",
-"u": 355,
-"v": 24
-},
-{
-"along": 355,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S2B-1"
-},
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S2B-1",
-"pin": true,
-"side": "B",
-"u": 585,
-"v": 24
-},
-{
-"along": 585,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S2B-1"
-},
-{
-"along": 210,
-"d": 8,
-"depth": 22,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S2B-1"
-},
-{
-"along": 495,
-"d": 8,
-"depth": 22,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S2B-1"
-},
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S2B-2",
-"pin": true,
-"side": "B",
-"u": 60,
-"v": 433
-},
-{
-"along": 60,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S2B-2"
-},
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S2B-2",
-"pin": true,
-"side": "B",
-"u": 355,
-"v": 433
-},
-{
-"along": 355,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S2B-2"
-},
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S2B-2",
-"pin": true,
-"side": "B",
-"u": 585,
-"v": 433
-},
-{
-"along": 585,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S2B-2"
-},
-{
-"along": 210,
-"d": 8,
-"depth": 22,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S2B-2"
-},
-{
-"along": 495,
-"d": 8,
-"depth": 22,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S2B-2"
-},
-{
-"axis_n": "-",
-"d": 8,
-"depth": 10,
-"kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2C-1)",
-"partner": "S2C-1",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2C)",
+"partner": "S2C",
 "pin": true,
 "side": "A",
 "u": 682.0,
@@ -6087,23 +6060,459 @@
 },
 {
 "axis_n": "-",
-"d": 8,
-"depth": 10,
+"d": 15,
+"depth": 13,
 "kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2C-1)",
-"partner": "S2C-1",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F8",
 "pin": true,
-"side": "A",
-"u": 682.0,
-"v": 357
+"side": "B",
+"u": 24,
+"v": 50
+},
+{
+"along": 50,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F8"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F8",
+"pin": true,
+"side": "B",
+"u": 24,
+"v": 142
+},
+{
+"along": 142,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F8"
+},
+{
+"along": 96,
+"d": 8,
+"depth": 22,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "F8"
+}
+],
+"lo": {
+"x": 1563,
+"y": 901,
+"z": 69
+},
+"mod": "S2",
+"rh": false,
+"t": "x",
+"u": "z",
+"v": "y"
+},
+{
+"DL": 690,
+"SZ": 172,
+"code": "S2B-2",
+"g": 16,
+"hi": {
+"x": 2077,
+"y": 1073,
+"z": 759
+},
+"holes": [
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2D)",
+"partner": "S2D",
+"pin": true,
+"side": "B",
+"u": 630,
+"v": 21.0
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2D)",
+"partner": "S2D",
+"pin": true,
+"side": "B",
+"u": 335,
+"v": 21.0
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2D)",
+"partner": "S2D",
+"pin": true,
+"side": "B",
+"u": 105,
+"v": 21.0
 },
 {
 "axis_n": "-",
 "d": 8,
 "depth": 10,
 "kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2C-2)",
-"partner": "S2C-2",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2D)",
+"partner": "S2D",
+"pin": true,
+"side": "B",
+"u": 480,
+"v": 21.0
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2D)",
+"partner": "S2D",
+"pin": true,
+"side": "B",
+"u": 195,
+"v": 21.0
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2C)",
+"partner": "S2C",
+"pin": true,
+"side": "B",
+"u": 682.0,
+"v": 59
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 11,
+"kind": "FACE",
+"opis": "Otwór Ø5 x 11 pod trzpień mimośrodu (do S2C)",
+"partner": "S2C",
+"pin": true,
+"side": "B",
+"u": 682.0,
+"v": 142
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2C)",
+"partner": "S2C",
+"pin": true,
+"side": "B",
+"u": 682.0,
+"v": 100
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F8",
+"pin": true,
+"side": "A",
+"u": 24,
+"v": 50
+},
+{
+"along": 50,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F8"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F8",
+"pin": true,
+"side": "A",
+"u": 24,
+"v": 142
+},
+{
+"along": 142,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F8"
+},
+{
+"along": 96,
+"d": 8,
+"depth": 22,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "F8"
+}
+],
+"lo": {
+"x": 2061,
+"y": 901,
+"z": 69
+},
+"mod": "S2",
+"rh": false,
+"t": "x",
+"u": "z",
+"v": "y"
+},
+{
+"DL": 690,
+"SZ": 482,
+"code": "S2D",
+"g": 16,
+"hi": {
+"x": 2061,
+"y": 930,
+"z": 759
+},
+"holes": [
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "S2B-1",
+"pin": true,
+"side": "B",
+"u": 60,
+"v": 24
+},
+{
+"along": 60,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "S2B-1"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "S2B-1",
+"pin": true,
+"side": "B",
+"u": 355,
+"v": 24
+},
+{
+"along": 355,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "S2B-1"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "S2B-1",
+"pin": true,
+"side": "B",
+"u": 585,
+"v": 24
+},
+{
+"along": 585,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "S2B-1"
+},
+{
+"along": 210,
+"d": 8,
+"depth": 22,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "S2B-1"
+},
+{
+"along": 495,
+"d": 8,
+"depth": 22,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "S2B-1"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "S2B-2",
+"pin": true,
+"side": "B",
+"u": 60,
+"v": 458
+},
+{
+"along": 60,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 482,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "S2B-2"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "S2B-2",
+"pin": true,
+"side": "B",
+"u": 355,
+"v": 458
+},
+{
+"along": 355,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 482,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "S2B-2"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "S2B-2",
+"pin": true,
+"side": "B",
+"u": 585,
+"v": 458
+},
+{
+"along": 585,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 482,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "S2B-2"
+},
+{
+"along": 210,
+"d": 8,
+"depth": 22,
+"edge_coord": 482,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "S2B-2"
+},
+{
+"along": 495,
+"d": 8,
+"depth": 22,
+"edge_coord": 482,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "S2B-2"
+},
+{
+"axis_n": "-",
+"d": 8,
+"depth": 10,
+"kind": "FACE",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2C)",
+"partner": "S2C",
 "pin": true,
 "side": "A",
 "u": 8.0,
@@ -6114,18 +6523,88 @@
 "d": 8,
 "depth": 10,
 "kind": "FACE",
-"opis": "Otwór Ø8 x 10 pod kołek (do S2C-2)",
-"partner": "S2C-2",
+"opis": "Otwór Ø8 x 10 pod kołek (do S2C)",
+"partner": "S2C",
 "pin": true,
 "side": "A",
 "u": 8.0,
-"v": 322
+"v": 347
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F8",
+"pin": true,
+"side": "B",
+"u": 666,
+"v": 110
+},
+{
+"along": 110,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 690,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F8"
+},
+{
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "F8",
+"pin": true,
+"side": "B",
+"u": 666,
+"v": 372
+},
+{
+"along": 372,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 690,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "F8"
+},
+{
+"along": 200,
+"d": 8,
+"depth": 22,
+"edge_coord": 690,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "F8"
+},
+{
+"along": 282,
+"d": 8,
+"depth": 22,
+"edge_coord": 690,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 22 pod kołek",
+"partner": "F8"
 }
 ],
 "lo": {
 "x": 1579,
-"y": 932,
-"z": 50
+"y": 914,
+"z": 69
 },
 "mod": "S2",
 "rh": true,
@@ -6134,129 +6613,14 @@
 "v": "x"
 },
 {
-"DL": 457,
-"SZ": 111,
-"code": "S2C-1",
+"DL": 482,
+"SZ": 143,
+"code": "S2C",
 "g": 16,
 "hi": {
-"x": 2036,
-"y": 1059,
-"z": 740
-},
-"holes": [
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S2B-1",
-"pin": true,
-"side": "A",
-"u": 24,
-"v": 83
-},
-{
-"along": 83,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S2B-1"
-},
-{
-"along": 28,
-"d": 8,
-"depth": 22,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S2B-1"
-},
-{
-"axis_n": "-",
-"d": 15,
-"depth": 13,
-"kind": "FACE",
-"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
-"partner": "S2B-2",
-"pin": true,
-"side": "A",
-"u": 433,
-"v": 83
-},
-{
-"along": 83,
-"d": 8,
-"depth": 33,
-"do_obudowy": true,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
-"partner": "S2B-2"
-},
-{
-"along": 28,
-"d": 8,
-"depth": 22,
-"edge_coord": 457,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S2B-2"
-},
-{
-"along": 100,
-"d": 8,
-"depth": 22,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S2D"
-},
-{
-"along": 357,
-"d": 8,
-"depth": 22,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"opis": "Otwór Ø8 x 22 pod kołek",
-"partner": "S2D"
-}
-],
-"lo": {
-"x": 1579,
-"y": 948,
-"z": 724
-},
-"mod": "S2",
-"rh": true,
-"t": "z",
-"u": "x",
-"v": "y"
-},
-{
-"DL": 457,
-"SZ": 111,
-"code": "S2C-2",
-"g": 16,
-"hi": {
-"x": 2036,
-"y": 1059,
-"z": 66
+"x": 2061,
+"y": 1073,
+"z": 85
 },
 "holes": [
 {
@@ -6269,10 +6633,10 @@
 "pin": true,
 "side": "B",
 "u": 24,
-"v": 83
+"v": 30
 },
 {
-"along": 83,
+"along": 30,
 "d": 8,
 "depth": 33,
 "do_obudowy": true,
@@ -6284,7 +6648,31 @@
 "partner": "S2B-1"
 },
 {
-"along": 28,
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "S2B-1",
+"pin": true,
+"side": "B",
+"u": 24,
+"v": 113
+},
+{
+"along": 113,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "S2B-1"
+},
+{
+"along": 71,
 "d": 8,
 "depth": 22,
 "edge_coord": 0,
@@ -6303,15 +6691,15 @@
 "partner": "S2B-2",
 "pin": true,
 "side": "B",
-"u": 433,
-"v": 83
+"u": 458,
+"v": 30
 },
 {
-"along": 83,
+"along": 30,
 "d": 8,
 "depth": 33,
 "do_obudowy": true,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
@@ -6319,10 +6707,34 @@
 "partner": "S2B-2"
 },
 {
-"along": 28,
+"axis_n": "-",
+"d": 15,
+"depth": 13,
+"kind": "FACE",
+"opis": "Otwór Ø15 x 13 pod obudowę mimośrodu",
+"partner": "S2B-2",
+"pin": true,
+"side": "B",
+"u": 458,
+"v": 113
+},
+{
+"along": 113,
+"d": 8,
+"depth": 33,
+"do_obudowy": true,
+"edge_coord": 482,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"opis": "Otwór Ø8 x 33 pod trzpień mimośrodu",
+"partner": "S2B-2"
+},
+{
+"along": 71,
 "d": 8,
 "depth": 22,
-"edge_coord": 457,
+"edge_coord": 482,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
@@ -6341,7 +6753,7 @@
 "partner": "S2D"
 },
 {
-"along": 322,
+"along": 347,
 "d": 8,
 "depth": 22,
 "edge_coord": 0,
@@ -6354,8 +6766,8 @@
 ],
 "lo": {
 "x": 1579,
-"y": 948,
-"z": 50
+"y": 930,
+"z": 69
 },
 "mod": "S2",
 "rh": true,
