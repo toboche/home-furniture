@@ -51,8 +51,9 @@ Założenia domyślne: `wspolne/zasady.md`; różnice zapisujemy tutaj. Pomiary:
 - Samodzielny korpus na dwóch bokach `SZBL` i `SZBP` stojących na ślizgaczach `2 mm` (`y = 2–412`, wys. formatek `410`).
   Lewy widoczny bok `SZBL` na mimośrodach `Minifix 15` + kołkach (gniazda `SZD` od góry pod szufladą `SS`, sufit wnęki na buty `0–177` gładki).
 - Boki `SZBP` i `SDBL` skręcone od wnętrza skrzyni szezlonga (za bokiem szuflady `SSB-2`) `4 wkrętami Ø4 × 30 mm` (nieprzelotowo w `36 mm`).
-- Szuflada na buty `SS` + front `F1` (`177–430`, `517 × 253`): **`Blum MOVENTO 766H7000S` (`NL = 700, 60 kg`, wariant uniwersalny
-  współpracujący z `TIP-ON BLUMOTION`, `PP-P1-01`)** + `T60L7340 (L1)` i wałek `T60.1125W` (docinany na `484 − 267 = 217 mm`).
+- Szuflada na buty `SS` + bezpośredni front laserowy `F1` (`177–430`, `517 × 253`, konstrukcja 3-ścienna bez podwójnego czoła `SSC-1`!):
+  **`Blum MOVENTO 766H7000S` (`NL = 700, 60 kg`, pełna regulacja frontu 4D w prowadnicy i sprzęgłach)** + `T60L7340 (L1)` i wałek `T60.1125W` (`217 mm`).
+  Wszystkie gniazda mimośrodów `Minifix 15` i otwory czołowe w `SSB-1`, `SSB-2` i `SSD` wierci CNC w `centrum.meble.pl`, a na tył laserowego frontu `F1` (`1,0 mm` bezspoinowe) osie przenosi się w 2 minuty znacznikami kołkowymi `Ø8 mm` (z ogranicznikiem `11 mm`).
 
 ### Szafka nad szezlongiem NS (zasłania rozdzielnicę)
 - **Głębokość `ZN = 100 mm` (`z = 0–100`, lico frontu `F2` na `z = 118`, `PP-P2-01`):** spełnia próg `≥ 100 mm` kalkulatora
@@ -116,9 +117,9 @@ Wszystkie 3 szuflady korzystają z uniwersalnych prowadnic **`Blum MOVENTO 766H7
 
 | SKRZYNKA | FRONT | PRZEDZIAŁ (WYS.) | WYS. BOKU | WNĘTRZE (SZER. × WYS. × GŁĘB.) | OKUCIA |
 |---|---|---|---|---|---|
-| SS (szezlong, `LW = 484`, 4-ścienna) | `F1` (`517 × 253`, laser 1,0) | 195–412 (217) | 190 | 442 × 161 × 658 (`46,8 l`) | `766H7000S` + `T60L7340` + wałek `217` |
-| S1 (szafa dół, `LW = 524`, 3-ścienna) | `F7` (`518 × 223`, bezpośr.) | 638–885 (247) | 211 | 482 × 182 × 674 (`59,1 l`) | `766H7000S` + `T60L7340` + wałek `257` (bez dystansów!) |
-| S2 (szafa góra, `LW = 524`, 3-ścienna) | `F8` (`518 × 186`, bezpośr.) | 885–1095 (210) | 172 | 482 × 143 × 674 (`46,5 l`) | `766H7000S` + `T60L7340` + wałek `257` (bez dystansów!) |
+| SS (szezlong, `LW = 484`, 3-ścienna) | `F1` (`517 × 253`, laser 1,0, bezpośr.) | 195–412 (217) | 190 | 442 × 161 × 674 (`48,0 l`) | `766H7000S` + `T60L7340` + wałek `217` |
+| S1 (szafa dół, `LW = 524`, 3-ścienna) | `F7` (`518 × 223`, ABS 0,8, bezpośr.) | 638–885 (247) | 211 | 482 × 182 × 674 (`59,1 l`) | `766H7000S` + `T60L7340` + wałek `257` (bez dystansów!) |
+| S2 (szafa góra, `LW = 524`, 3-ścienna) | `F8` (`518 × 186`, ABS 0,8, bezpośr.) | 885–1095 (210) | 172 | 482 × 143 × 674 (`46,5 l`) | `766H7000S` + `T60L7340` + wałek `257` (bez dystansów!) |
 
 ## Ręczne uzupełnienia w kalkulatorze `centrum.meble.pl` (poza `kalkulator_nawierty.csv`)
 1. **Dodatkowe krawędzie okleiny `ABS 0,8 mm` na płytach `18 mm`:**

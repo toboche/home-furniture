@@ -101,29 +101,20 @@ var BOK=0xcdbb95, TYL=0x9c8b6e, POL=0xe6d7b8, FR=0x2f9e8f, SKR=0xc9a227;
 
 /* Skrzynki szuflad Blum MOVENTO 766H7000S (klasa 60 kg, NL 700): płyta 16, SKW = LW − 42, DB = NL − 10 = 690,
    REC = 13, YPOD = 16 (29 mm do spodu dna ≥ 28,5 mm katalogu Blum), nad skrzynką min. 7 mm.
-   - Szuflada zewnętrzna szezlonga SS ma osobne czoło SSC-1 za frontem laserowym F1 (1,0 mm bezspoinowe).
-   - Szuflady wewnętrzne S1 i S2 w SD mają konstrukcję 3-ścienną (bez zbędnej podwójnej ścianki C-1!):
-     oklejone obrzeżem ABS 0,8 mm fronty F7 i F8 SĄ przednią ścianką szuflady (łączone na Minifix 15 + kołki + zaczepy
-     T51.7601), a dzięki zawiasom F4 o zerowym uskoku 155° (70T7590.TL + ogr. 110°) i przesunięciu 2. zawiasu nad SDP-2
-     (cy = 1167) nie wymagają żadnych listew dystansowych po prawej stronie (pełna szerokość WT = 524!). */
+   Wszystkie 3 szuflady (SS w szezlongu oraz S1 i S2 w szafie SD) mają jednolitą konstrukcję 3-ścienną (bez zbędnego
+   podwójnego czoła C-1!): fronty F1, F7 i F8 SĄ bezpośrednio przednią ścianką szuflady (łączone na Minifix 15 + kołki
+   + zaczepy T51.7601, z pełną regulacją 4D w prowadnicach MOVENTO), a dzięki zawiasom F4 o zerowym uskoku 155°
+   (70T7590.TL + ogr. 110°) i 2. zawiasowi nad SDP-2 (cy = 1167) nie ma żadnych listew dystansowych. */
 var G16=16, REC=13, YPOD=16, SKL=690;
-function skrzynka(kod,opis,xl,lw,y0,h,cof,bezCzola){
+function skrzynka(kod,opis,xl,lw,y0,h,cof){
   cof=cof||0;
   var yb=y0+YPOD, x0=xl+5, ow=lw-10, sk=ow-2*G16, z0=ZK-cof-SKL;
-  var out=[
+  return [
     {n:kod+'B-1: '+opis+': bok lewy',layer:'Skrzynki szuflad',x:x0,y:yb,z:z0,w:G16,h:h,d:SKL,c:SKR},
     {n:kod+'B-2: '+opis+': bok prawy',layer:'Skrzynki szuflad',x:x0+ow-G16,y:yb,z:z0,w:G16,h:h,d:SKL,c:SKR},
-    {n:kod+'D: '+opis+': dno',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC,z:z0,w:sk,h:G16,d:SKL,c:SKR}
+    {n:kod+'D: '+opis+': dno',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC,z:z0,w:sk,h:G16,d:SKL,c:SKR},
+    {n:kod+'C: '+opis+': tył skrzynki',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC+G16,z:z0,w:sk,h:h-REC-G16,d:G16,c:SKR}
   ];
-  if(bezCzola){
-    out.push({n:kod+'C: '+opis+': tył skrzynki',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC+G16,z:z0,w:sk,h:h-REC-G16,d:G16,c:SKR});
-  }else{
-    out.push(
-      {n:kod+'C-1: '+opis+': czoło skrzynki',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC+G16,z:z0+SKL-G16,w:sk,h:h-REC-G16,d:G16,c:SKR},
-      {n:kod+'C-2: '+opis+': tył skrzynki',layer:'Skrzynki szuflad',x:x0+G16,y:yb+REC+G16,z:z0,w:sk,h:h-REC-G16,d:G16,c:SKR}
-    );
-  }
-  return out;
 }
 
 /* Szuflady wewnętrzne S1 i S2 w SD (między SDP-1 góra 638 a SDP-2 spód 1095, łącznie 457 mm):
@@ -183,7 +174,7 @@ var ITEMS=[
   {n:'SZW: Szezlong: blat (pod poduszką)',layer:'Półki',x:XS0,y:YB,z:ODS,w:XS1-XS0,h:P,d:KD,c:POL},
   {n:'SZD: Szezlong: dno szuflady nad wnęką (177–195)',layer:'Półki',x:XS0+P,y:YN,z:ODS,w:WB,h:P,d:KD,c:POL},
   {n:'SZT: Szezlong: tył',layer:'Ścianki tylne',x:XS0+P,y:YN+P,z:ODS,w:WB,h:YB-YN-P,d:P,c:TYL,o:0.9},
-  {n:'F1: Szuflada szezlonga (517 × 253), TIP-ON BLUMOTION',layer:'Fronty',x:XS0+1.5,y:YN,z:ZK,w:XS1-XS0-3,h:YS-YN,d:P,c:FR,o:0.55},
+  {n:'F1: Front szuflady szezlonga (517 × 253; bezpośrednia ścianka przednia 3-ściennej SS), TIP-ON BLUMOTION',layer:'Fronty',x:XS0+1.5,y:YN,z:ZK,w:XS1-XS0-3,h:YS-YN,d:P,c:FR,o:0.55},
   {n:'Poduszka siedziska (30)',layer:'Tapicerka',x:XS0,y:YS,z:ZN+P,w:XS1-XS0,h:YC-YS,d:ZF-ZN-P,c:0x2b2b2b},
 
   /* ===== Szafka nad szezlongiem NS: korpus 100 mm (pełne CNC ≥ 100 mm), y = 434–2158 (luzy 4 mm nad SZW i 2 mm pod PWD) ===== */
@@ -245,11 +236,11 @@ ITEMS=ITEMS
   .concat(tacaIStacja(0,'Taca wysuwana','Robot i stacja',false))
   .concat(tacaIStacja(WYSUW,'Taca wysunięta (serwis)','Taca wysunięta (serwis)',true));
 
-/* Skrzynki szuflad: szezlong SS (4-ścienna za frontem laserowym F1); szafa: 3-ścienne S1 (638–885) i S2 (885–1095) z bezpośrednimi frontami F7/F8 */
+/* Skrzynki szuflad (wszystkie trzy 3-ścienne bez podwójnego czoła!): SS+F1 (szezlong), S1+F7 (638–885), S2+F8 (885–1095) */
 ITEMS=ITEMS
-  .concat(skrzynka('SS','Szuflada szezlonga',XS0+P,WB,YN+P,HSK_SS,0,false))
-  .concat(skrzynka('S1','Szafa: szuflada wewnętrzna 1 (dolna)',XT0+P,WT,YS1,HSK1,COF,true))
-  .concat(skrzynka('S2','Szafa: szuflada wewnętrzna 2 (górna)',XT0+P,WT,YS2,HSK2,COF,true));
+  .concat(skrzynka('SS','Szuflada szezlonga',XS0+P,WB,YN+P,HSK_SS,0))
+  .concat(skrzynka('S1','Szafa: szuflada wewnętrzna 1 (dolna)',XT0+P,WT,YS1,HSK1,COF))
+  .concat(skrzynka('S2','Szafa: szuflada wewnętrzna 2 (górna)',XT0+P,WT,YS2,HSK2,COF));
 
 /* Zawiasy: F2, F3, F5 -> Blum 70T3590.TL (110°); F4 -> Blum 70T7590.TL (155° zero-uskoku + ogr. 110°), 2. zawias na y = 1167 nad SDP-2! */
 ITEMS=ITEMS

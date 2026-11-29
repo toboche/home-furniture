@@ -12,7 +12,7 @@
   "konfirmaty": 73,
   "kolki": 0,
   "otwory_pod_kolki": 0,
-  "otwory_nieprzelotowe": 234,
+  "otwory_nieprzelotowe": 228,
   "puszki_zawiasow": 12
  },
  "zaslepki": {
@@ -22,16 +22,16 @@
   "widoczne_miejsca": []
  },
  "polaczenia": 27,
- "otwory_lacznie": 513,
+ "otwory_lacznie": 509,
  "kolizje_otworow": 0,
- "strony_arkusza": 38,
+ "strony_arkusza": 37,
  "formatki_16mm": {
   "pozycje": 9,
-  "sztuki": 13,
-  "m2": 2.06
+  "sztuki": 12,
+  "m2": 1.99
  },
  "kalkulator_16mm": {
-  "typy_formatek": 12,
-  "wiersze": 166
+  "typy_formatek": 11,
+  "wiersze": 162
  }
 }
