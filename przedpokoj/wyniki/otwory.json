@@ -1,39 +1,39 @@
 [
 {
 "DL": 775,
-"SZ": 412,
+"SZ": 410,
 "code": "SZBL",
 "hi": {
 "x": 1038,
 "y": 412,
-"z": 777
+"z": 783
 },
 "holes": [
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
-"edge_coord": 412,
+"edge_coord": 410,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
 "partner": "SZW"
 },
 {
-"along": 387.5,
+"along": 387,
 "d": 4,
 "depth": 35,
-"edge_coord": 412,
+"edge_coord": 410,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
 "partner": "SZW"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
-"edge_coord": 412,
+"edge_coord": 410,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
@@ -45,8 +45,8 @@
 "kind": "FACE",
 "partner": "SZD",
 "side": "B",
-"u": 725.0,
-"v": 186.0
+"u": 725,
+"v": 184.0
 },
 {
 "axis_n": "x",
@@ -54,8 +54,8 @@
 "kind": "FACE",
 "partner": "SZD",
 "side": "B",
-"u": 387.5,
-"v": 186.0
+"u": 387,
+"v": 184.0
 },
 {
 "axis_n": "x",
@@ -63,8 +63,8 @@
 "kind": "FACE",
 "partner": "SZD",
 "side": "B",
-"u": 50.0,
-"v": 186.0
+"u": 50,
+"v": 184.0
 },
 {
 "axis_n": "x",
@@ -73,7 +73,7 @@
 "partner": "SZT",
 "side": "B",
 "u": 766.0,
-"v": 245.0
+"v": 243
 },
 {
 "axis_n": "x",
@@ -82,13 +82,13 @@
 "partner": "SZT",
 "side": "B",
 "u": 766.0,
-"v": 362.0
+"v": 360
 }
 ],
 "lo": {
 "x": 1020,
-"y": 0,
-"z": 2
+"y": 2,
+"z": 8
 },
 "mod": "SZ",
 "rh": false,
@@ -98,73 +98,70 @@
 },
 {
 "DL": 775,
-"SZ": 217,
+"SZ": 410,
 "code": "SZBP",
 "hi": {
 "x": 1540,
 "y": 412,
-"z": 777
+"z": 783
 },
 "holes": [
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
-"edge_coord": 217,
+"edge_coord": 410,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
 "partner": "SZW"
 },
 {
-"along": 387.5,
+"along": 387,
 "d": 4,
 "depth": 35,
-"edge_coord": 217,
+"edge_coord": 410,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
 "partner": "SZW"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
-"edge_coord": 217,
+"edge_coord": 410,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
 "partner": "SZW"
 },
 {
-"along": 725.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SZD"
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SZD",
+"side": "A",
+"u": 725,
+"v": 184.0
 },
 {
-"along": 387.5,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SZD"
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SZD",
+"side": "A",
+"u": 387,
+"v": 184.0
 },
 {
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SZD"
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SZD",
+"side": "A",
+"u": 50,
+"v": 184.0
 },
 {
 "axis_n": "x",
@@ -173,7 +170,7 @@
 "partner": "SZT",
 "side": "A",
 "u": 766.0,
-"v": 50.0
+"v": 243
 },
 {
 "axis_n": "x",
@@ -182,13 +179,13 @@
 "partner": "SZT",
 "side": "A",
 "u": 766.0,
-"v": 167.0
+"v": 360
 }
 ],
 "lo": {
 "x": 1522,
-"y": 195,
-"z": 2
+"y": 2,
+"z": 8
 },
 "mod": "SZ",
 "rh": false,
@@ -203,7 +200,7 @@
 "hi": {
 "x": 1540,
 "y": 430,
-"z": 777
+"z": 783
 },
 "holes": [
 {
@@ -212,7 +209,7 @@
 "kind": "FACE",
 "partner": "SZBL",
 "side": "A",
-"u": 50.0,
+"u": 50,
 "v": 9.0
 },
 {
@@ -221,7 +218,7 @@
 "kind": "FACE",
 "partner": "SZBL",
 "side": "A",
-"u": 387.5,
+"u": 388,
 "v": 9.0
 },
 {
@@ -230,7 +227,7 @@
 "kind": "FACE",
 "partner": "SZBL",
 "side": "A",
-"u": 725.0,
+"u": 725,
 "v": 9.0
 },
 {
@@ -239,7 +236,7 @@
 "kind": "FACE",
 "partner": "SZBP",
 "side": "A",
-"u": 50.0,
+"u": 50,
 "v": 511.0
 },
 {
@@ -248,7 +245,7 @@
 "kind": "FACE",
 "partner": "SZBP",
 "side": "A",
-"u": 387.5,
+"u": 388,
 "v": 511.0
 },
 {
@@ -257,7 +254,7 @@
 "kind": "FACE",
 "partner": "SZBP",
 "side": "A",
-"u": 725.0,
+"u": 725,
 "v": 511.0
 },
 {
@@ -267,7 +264,7 @@
 "partner": "SZT",
 "side": "A",
 "u": 9.0,
-"v": 68.0
+"v": 68
 },
 {
 "axis_n": "y",
@@ -276,13 +273,13 @@
 "partner": "SZT",
 "side": "A",
 "u": 9.0,
-"v": 452.0
+"v": 452
 }
 ],
 "lo": {
 "x": 1020,
 "y": 412,
-"z": 2
+"z": 8
 },
 "mod": "SZ",
 "rh": true,
@@ -292,16 +289,16 @@
 },
 {
 "DL": 775,
-"SZ": 502,
+"SZ": 484,
 "code": "SZD",
 "hi": {
-"x": 1540,
+"x": 1522,
 "y": 195,
-"z": 777
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -311,7 +308,7 @@
 "partner": "SZBL"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -321,7 +318,7 @@
 "partner": "SZBL"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -331,31 +328,34 @@
 "partner": "SZBL"
 },
 {
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "SZBP",
-"side": "B",
-"u": 50.0,
-"v": 493.0
+"along": 50,
+"d": 4,
+"depth": 35,
+"edge_coord": 484,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"partner": "SZBP"
 },
 {
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "SZBP",
-"side": "B",
-"u": 387.5,
-"v": 493.0
+"along": 388,
+"d": 4,
+"depth": 35,
+"edge_coord": 484,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"partner": "SZBP"
 },
 {
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "SZBP",
-"side": "B",
-"u": 725.0,
-"v": 493.0
+"along": 725,
+"d": 4,
+"depth": 35,
+"edge_coord": 484,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"partner": "SZBP"
 },
 {
 "axis_n": "y",
@@ -364,7 +364,7 @@
 "partner": "SZT",
 "side": "B",
 "u": 9.0,
-"v": 50.0
+"v": 50
 },
 {
 "axis_n": "y",
@@ -373,33 +373,13 @@
 "partner": "SZT",
 "side": "B",
 "u": 9.0,
-"v": 434.0
-},
-{
-"along": 148,
-"d": 8,
-"depth": 20,
-"edge_coord": 502,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SDD"
-},
-{
-"along": 628,
-"d": 8,
-"depth": 20,
-"edge_coord": 502,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SDD"
+"v": 434
 }
 ],
 "lo": {
 "x": 1038,
 "y": 177,
-"z": 2
+"z": 8
 },
 "mod": "SZ",
 "rh": true,
@@ -414,11 +394,11 @@
 "hi": {
 "x": 1522,
 "y": 412,
-"z": 20
+"z": 26
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -428,7 +408,7 @@
 "partner": "SZBL"
 },
 {
-"along": 167.0,
+"along": 167,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -438,7 +418,7 @@
 "partner": "SZBL"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -448,7 +428,7 @@
 "partner": "SZBP"
 },
 {
-"along": 167.0,
+"along": 167,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -458,7 +438,7 @@
 "partner": "SZBP"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 217,
@@ -468,7 +448,7 @@
 "partner": "SZW"
 },
 {
-"along": 434.0,
+"along": 434,
 "d": 4,
 "depth": 35,
 "edge_coord": 217,
@@ -478,7 +458,7 @@
 "partner": "SZW"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -488,7 +468,7 @@
 "partner": "SZD"
 },
 {
-"along": 434.0,
+"along": 434,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -501,7 +481,7 @@
 "lo": {
 "x": 1038,
 "y": 195,
-"z": 2
+"z": 8
 },
 "mod": "SZ",
 "rh": true,
@@ -510,13 +490,13 @@
 "v": "y"
 },
 {
-"DL": 1731,
-"SZ": 80,
+"DL": 1724,
+"SZ": 100,
 "code": "NSB-1",
 "hi": {
 "x": 1038,
-"y": 2163,
-"z": 80
+"y": 2158,
+"z": 100
 },
 "holes": [
 {
@@ -526,7 +506,7 @@
 "partner": "NSD",
 "side": "B",
 "u": 9.0,
-"v": 40.0
+"v": 50
 },
 {
 "axis_n": "x",
@@ -534,8 +514,8 @@
 "kind": "FACE",
 "partner": "NSW",
 "side": "B",
-"u": 1722.0,
-"v": 40.0
+"u": 1715.0,
+"v": 50
 },
 {
 "axis_n": "-",
@@ -547,8 +527,8 @@
 "pin": false,
 "plate": true,
 "side": "A",
-"u": 113.5,
-"v": 43
+"u": 111.5,
+"v": 63
 },
 {
 "axis_n": "-",
@@ -560,8 +540,8 @@
 "pin": false,
 "plate": true,
 "side": "A",
-"u": 145.5,
-"v": 43
+"u": 143.5,
+"v": 63
 },
 {
 "axis_n": "-",
@@ -573,8 +553,8 @@
 "pin": false,
 "plate": true,
 "side": "A",
-"u": 613.5,
-"v": 43
+"u": 610.5,
+"v": 63
 },
 {
 "axis_n": "-",
@@ -586,8 +566,8 @@
 "pin": false,
 "plate": true,
 "side": "A",
-"u": 645.5,
-"v": 43
+"u": 642.5,
+"v": 63
 },
 {
 "axis_n": "-",
@@ -599,8 +579,8 @@
 "pin": false,
 "plate": true,
 "side": "A",
-"u": 1113.5,
-"v": 43
+"u": 1109.5,
+"v": 63
 },
 {
 "axis_n": "-",
@@ -612,8 +592,8 @@
 "pin": false,
 "plate": true,
 "side": "A",
-"u": 1145.5,
-"v": 43
+"u": 1141.5,
+"v": 63
 },
 {
 "axis_n": "-",
@@ -625,8 +605,8 @@
 "pin": false,
 "plate": true,
 "side": "A",
-"u": 1613.5,
-"v": 43
+"u": 1608.5,
+"v": 63
 },
 {
 "axis_n": "-",
@@ -638,13 +618,13 @@
 "pin": false,
 "plate": true,
 "side": "A",
-"u": 1645.5,
-"v": 43
+"u": 1640.5,
+"v": 63
 }
 ],
 "lo": {
 "x": 1020,
-"y": 432,
+"y": 434,
 "z": 0
 },
 "mod": "NS",
@@ -654,13 +634,13 @@
 "v": "z"
 },
 {
-"DL": 1731,
-"SZ": 80,
+"DL": 1724,
+"SZ": 100,
 "code": "NSB-2",
 "hi": {
 "x": 1540,
-"y": 2163,
-"z": 80
+"y": 2158,
+"z": 100
 },
 "holes": [
 {
@@ -670,7 +650,7 @@
 "partner": "NSD",
 "side": "A",
 "u": 9.0,
-"v": 40.0
+"v": 50
 },
 {
 "axis_n": "x",
@@ -678,13 +658,13 @@
 "kind": "FACE",
 "partner": "NSW",
 "side": "A",
-"u": 1722.0,
-"v": 40.0
+"u": 1715.0,
+"v": 50
 }
 ],
 "lo": {
 "x": 1522,
-"y": 432,
+"y": 434,
 "z": 0
 },
 "mod": "NS",
@@ -695,16 +675,16 @@
 },
 {
 "DL": 484,
-"SZ": 80,
+"SZ": 100,
 "code": "NSD",
 "hi": {
 "x": 1522,
-"y": 450,
-"z": 80
+"y": 452,
+"z": 100
 },
 "holes": [
 {
-"along": 40.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -714,7 +694,7 @@
 "partner": "NSB-1"
 },
 {
-"along": 40.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -726,7 +706,7 @@
 ],
 "lo": {
 "x": 1038,
-"y": 432,
+"y": 434,
 "z": 0
 },
 "mod": "NS",
@@ -737,16 +717,16 @@
 },
 {
 "DL": 484,
-"SZ": 80,
+"SZ": 100,
 "code": "NSW",
 "hi": {
 "x": 1522,
-"y": 2163,
-"z": 80
+"y": 2158,
+"z": 100
 },
 "holes": [
 {
-"along": 40.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -756,7 +736,7 @@
 "partner": "NSB-1"
 },
 {
-"along": 40.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -768,7 +748,7 @@
 ],
 "lo": {
 "x": 1038,
-"y": 2145,
+"y": 2140,
 "z": 0
 },
 "mod": "NS",
@@ -783,8 +763,8 @@
 "code": "PWB-1",
 "hi": {
 "x": 1038,
-"y": 2663,
-"z": 777
+"y": 2660,
+"z": 783
 },
 "holes": [
 {
@@ -793,7 +773,7 @@
 "kind": "FACE",
 "partner": "PWD",
 "side": "B",
-"u": 725.0,
+"u": 725,
 "v": 9.0
 },
 {
@@ -802,7 +782,7 @@
 "kind": "FACE",
 "partner": "PWD",
 "side": "B",
-"u": 387.5,
+"u": 387,
 "v": 9.0
 },
 {
@@ -811,7 +791,7 @@
 "kind": "FACE",
 "partner": "PWD",
 "side": "B",
-"u": 50.0,
+"u": 50,
 "v": 9.0
 },
 {
@@ -820,7 +800,7 @@
 "kind": "FACE",
 "partner": "PWW",
 "side": "B",
-"u": 725.0,
+"u": 725,
 "v": 491.0
 },
 {
@@ -829,7 +809,7 @@
 "kind": "FACE",
 "partner": "PWW",
 "side": "B",
-"u": 387.5,
+"u": 387,
 "v": 491.0
 },
 {
@@ -838,7 +818,7 @@
 "kind": "FACE",
 "partner": "PWW",
 "side": "B",
-"u": 50.0,
+"u": 50,
 "v": 491.0
 },
 {
@@ -848,7 +828,7 @@
 "partner": "PWT",
 "side": "B",
 "u": 766.0,
-"v": 68.0
+"v": 68
 },
 {
 "axis_n": "x",
@@ -857,7 +837,7 @@
 "partner": "PWT",
 "side": "B",
 "u": 766.0,
-"v": 432.0
+"v": 432
 },
 {
 "axis_n": "-",
@@ -896,7 +876,7 @@
 "plate": true,
 "side": "A",
 "u": 37,
-"v": 388.0
+"v": 385.0
 },
 {
 "axis_n": "-",
@@ -909,13 +889,13 @@
 "plate": true,
 "side": "A",
 "u": 37,
-"v": 420.0
+"v": 417.0
 }
 ],
 "lo": {
 "x": 1020,
-"y": 2163,
-"z": 2
+"y": 2160,
+"z": 8
 },
 "mod": "PW",
 "rh": false,
@@ -929,8 +909,8 @@
 "code": "PWB-2",
 "hi": {
 "x": 1540,
-"y": 2663,
-"z": 777
+"y": 2660,
+"z": 783
 },
 "holes": [
 {
@@ -939,7 +919,7 @@
 "kind": "FACE",
 "partner": "PWD",
 "side": "A",
-"u": 725.0,
+"u": 725,
 "v": 9.0
 },
 {
@@ -948,7 +928,7 @@
 "kind": "FACE",
 "partner": "PWD",
 "side": "A",
-"u": 387.5,
+"u": 387,
 "v": 9.0
 },
 {
@@ -957,7 +937,7 @@
 "kind": "FACE",
 "partner": "PWD",
 "side": "A",
-"u": 50.0,
+"u": 50,
 "v": 9.0
 },
 {
@@ -966,7 +946,7 @@
 "kind": "FACE",
 "partner": "PWW",
 "side": "A",
-"u": 725.0,
+"u": 725,
 "v": 491.0
 },
 {
@@ -975,7 +955,7 @@
 "kind": "FACE",
 "partner": "PWW",
 "side": "A",
-"u": 387.5,
+"u": 387,
 "v": 491.0
 },
 {
@@ -984,7 +964,7 @@
 "kind": "FACE",
 "partner": "PWW",
 "side": "A",
-"u": 50.0,
+"u": 50,
 "v": 491.0
 },
 {
@@ -994,7 +974,7 @@
 "partner": "PWT",
 "side": "A",
 "u": 766.0,
-"v": 68.0
+"v": 68
 },
 {
 "axis_n": "x",
@@ -1003,13 +983,13 @@
 "partner": "PWT",
 "side": "A",
 "u": 766.0,
-"v": 432.0
+"v": 432
 }
 ],
 "lo": {
 "x": 1522,
-"y": 2163,
-"z": 2
+"y": 2160,
+"z": 8
 },
 "mod": "PW",
 "rh": false,
@@ -1023,12 +1003,12 @@
 "code": "PWD",
 "hi": {
 "x": 1522,
-"y": 2181,
-"z": 777
+"y": 2178,
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1038,7 +1018,7 @@
 "partner": "PWB-1"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1048,7 +1028,7 @@
 "partner": "PWB-1"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1058,7 +1038,7 @@
 "partner": "PWB-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -1068,7 +1048,7 @@
 "partner": "PWB-2"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -1078,7 +1058,7 @@
 "partner": "PWB-2"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -1094,7 +1074,7 @@
 "partner": "PWT",
 "side": "B",
 "u": 9.0,
-"v": 50.0
+"v": 50
 },
 {
 "axis_n": "y",
@@ -1103,13 +1083,13 @@
 "partner": "PWT",
 "side": "B",
 "u": 9.0,
-"v": 434.0
+"v": 434
 }
 ],
 "lo": {
 "x": 1038,
-"y": 2163,
-"z": 2
+"y": 2160,
+"z": 8
 },
 "mod": "PW",
 "rh": true,
@@ -1123,12 +1103,12 @@
 "code": "PWW",
 "hi": {
 "x": 1522,
-"y": 2663,
-"z": 777
+"y": 2660,
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1138,7 +1118,7 @@
 "partner": "PWB-1"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1148,7 +1128,7 @@
 "partner": "PWB-1"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1158,7 +1138,7 @@
 "partner": "PWB-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -1168,7 +1148,7 @@
 "partner": "PWB-2"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -1178,7 +1158,7 @@
 "partner": "PWB-2"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -1194,7 +1174,7 @@
 "partner": "PWT",
 "side": "A",
 "u": 9.0,
-"v": 50.0
+"v": 50
 },
 {
 "axis_n": "y",
@@ -1203,13 +1183,13 @@
 "partner": "PWT",
 "side": "A",
 "u": 9.0,
-"v": 434.0
+"v": 434
 }
 ],
 "lo": {
 "x": 1038,
-"y": 2645,
-"z": 2
+"y": 2642,
+"z": 8
 },
 "mod": "PW",
 "rh": true,
@@ -1223,12 +1203,12 @@
 "code": "PWT",
 "hi": {
 "x": 1522,
-"y": 2645,
-"z": 20
+"y": 2642,
+"z": 26
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1238,7 +1218,7 @@
 "partner": "PWB-1"
 },
 {
-"along": 414.0,
+"along": 414,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1248,7 +1228,7 @@
 "partner": "PWB-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -1258,7 +1238,7 @@
 "partner": "PWB-2"
 },
 {
-"along": 414.0,
+"along": 414,
 "d": 4,
 "depth": 35,
 "edge_coord": 484,
@@ -1268,7 +1248,7 @@
 "partner": "PWB-2"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1278,7 +1258,7 @@
 "partner": "PWD"
 },
 {
-"along": 434.0,
+"along": 434,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1288,7 +1268,7 @@
 "partner": "PWD"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 464,
@@ -1298,7 +1278,7 @@
 "partner": "PWW"
 },
 {
-"along": 434.0,
+"along": 434,
 "d": 4,
 "depth": 35,
 "edge_coord": 464,
@@ -1310,8 +1290,8 @@
 ],
 "lo": {
 "x": 1038,
-"y": 2181,
-"z": 2
+"y": 2178,
+"z": 8
 },
 "mod": "PW",
 "rh": true,
@@ -1320,44 +1300,23 @@
 "v": "y"
 },
 {
-"DL": 1966,
+"DL": 2154,
 "SZ": 775,
 "code": "SDBL",
 "hi": {
 "x": 1558,
-"y": 2161,
-"z": 777
+"y": 2156,
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "SDD"
-},
-{
-"along": 387.5,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "SDD"
-},
-{
-"along": 725.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "SDD"
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SDW",
+"side": "B",
+"u": 2145.0,
+"v": 50
 },
 {
 "axis_n": "x",
@@ -1365,8 +1324,8 @@
 "kind": "FACE",
 "partner": "SDW",
 "side": "B",
-"u": 1957.0,
-"v": 50.0
+"u": 2145.0,
+"v": 388
 },
 {
 "axis_n": "x",
@@ -1374,17 +1333,8 @@
 "kind": "FACE",
 "partner": "SDW",
 "side": "B",
-"u": 1957.0,
-"v": 387.5
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "SDW",
-"side": "B",
-"u": 1957.0,
-"v": 725.0
+"u": 2145.0,
+"v": 725
 },
 {
 "axis_n": "x",
@@ -1392,7 +1342,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "B",
-"u": 50.0,
+"u": 128,
 "v": 9.0
 },
 {
@@ -1401,7 +1351,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "B",
-"u": 419.6,
+"u": 520,
 "v": 9.0
 },
 {
@@ -1410,7 +1360,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "B",
-"u": 789.2,
+"u": 911,
 "v": 9.0
 },
 {
@@ -1419,7 +1369,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "B",
-"u": 1158.8,
+"u": 1303,
 "v": 9.0
 },
 {
@@ -1428,7 +1378,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "B",
-"u": 1528.4,
+"u": 1694,
 "v": 9.0
 },
 {
@@ -1437,41 +1387,92 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "B",
-"u": 1898.0,
+"u": 2086,
 "v": 9.0
 },
 {
 "axis_n": "x",
 "d": 5,
 "kind": "FACE",
-"partner": "SDP",
+"partner": "SDP-1",
 "side": "B",
-"u": 909.0,
-"v": 68.0
+"u": 627.0,
+"v": 68
 },
 {
 "axis_n": "x",
 "d": 5,
 "kind": "FACE",
-"partner": "SDP",
+"partner": "SDP-1",
 "side": "B",
-"u": 909.0,
-"v": 396.5
+"u": 627.0,
+"v": 397
 },
 {
 "axis_n": "x",
 "d": 5,
 "kind": "FACE",
-"partner": "SDP",
+"partner": "SDP-1",
 "side": "B",
-"u": 909.0,
-"v": 725.0
+"u": 627.0,
+"v": 725
+},
+{
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SDP-2",
+"side": "B",
+"u": 1102.0,
+"v": 68
+},
+{
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SDP-2",
+"side": "B",
+"u": 1102.0,
+"v": 397
+},
+{
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SDP-2",
+"side": "B",
+"u": 1102.0,
+"v": 725
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 5,
+"kind": "FACE",
+"partner": "środek wycięcia pod kratkę wentylacyjną komory robota (wycina użytkownik)",
+"pilot": true,
+"pin": false,
+"side": "A",
+"u": 563.0,
+"v": 492.0
+},
+{
+"axis_n": "-",
+"d": 5,
+"depth": 5,
+"kind": "FACE",
+"partner": "środek otworu Ø12 pod przewód 230V z szafki NS (wierci użytkownik)",
+"pilot": true,
+"pin": false,
+"side": "A",
+"u": 543,
+"v": 47
 }
 ],
 "lo": {
 "x": 1540,
-"y": 195,
-"z": 2
+"y": 2,
+"z": 8
 },
 "mod": "SD",
 "rh": true,
@@ -1480,41 +1481,23 @@
 "v": "z"
 },
 {
-"DL": 2161,
+"DL": 2154,
 "SZ": 775,
 "code": "SDBP",
 "hi": {
 "x": 2100,
-"y": 2161,
-"z": 777
+"y": 2156,
+"z": 783
 },
 "holes": [
 {
 "axis_n": "x",
 "d": 5,
 "kind": "FACE",
-"partner": "SDD",
+"partner": "SDW",
 "side": "A",
-"u": 186.0,
-"v": 50.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "SDD",
-"side": "A",
-"u": 186.0,
-"v": 387.5
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "SDD",
-"side": "A",
-"u": 186.0,
-"v": 725.0
+"u": 2145.0,
+"v": 50
 },
 {
 "axis_n": "x",
@@ -1522,8 +1505,8 @@
 "kind": "FACE",
 "partner": "SDW",
 "side": "A",
-"u": 2152.0,
-"v": 50.0
+"u": 2145.0,
+"v": 388
 },
 {
 "axis_n": "x",
@@ -1531,17 +1514,8 @@
 "kind": "FACE",
 "partner": "SDW",
 "side": "A",
-"u": 2152.0,
-"v": 387.5
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "SDW",
-"side": "A",
-"u": 2152.0,
-"v": 725.0
+"u": 2145.0,
+"v": 725
 },
 {
 "axis_n": "x",
@@ -1549,7 +1523,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "A",
-"u": 245.0,
+"u": 128,
 "v": 9.0
 },
 {
@@ -1558,7 +1532,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "A",
-"u": 614.6,
+"u": 520,
 "v": 9.0
 },
 {
@@ -1567,7 +1541,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "A",
-"u": 984.2,
+"u": 911,
 "v": 9.0
 },
 {
@@ -1576,7 +1550,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "A",
-"u": 1353.8,
+"u": 1303,
 "v": 9.0
 },
 {
@@ -1585,7 +1559,7 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "A",
-"u": 1723.4,
+"u": 1694,
 "v": 9.0
 },
 {
@@ -1594,35 +1568,62 @@
 "kind": "FACE",
 "partner": "SDT",
 "side": "A",
-"u": 2093.0,
+"u": 2086,
 "v": 9.0
 },
 {
 "axis_n": "x",
 "d": 5,
 "kind": "FACE",
-"partner": "SDP",
+"partner": "SDP-1",
 "side": "A",
-"u": 1104.0,
-"v": 68.0
+"u": 627.0,
+"v": 68
 },
 {
 "axis_n": "x",
 "d": 5,
 "kind": "FACE",
-"partner": "SDP",
+"partner": "SDP-1",
 "side": "A",
-"u": 1104.0,
-"v": 396.5
+"u": 627.0,
+"v": 397
 },
 {
 "axis_n": "x",
 "d": 5,
 "kind": "FACE",
-"partner": "SDP",
+"partner": "SDP-1",
 "side": "A",
-"u": 1104.0,
-"v": 725.0
+"u": 627.0,
+"v": 725
+},
+{
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SDP-2",
+"side": "A",
+"u": 1102.0,
+"v": 68
+},
+{
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SDP-2",
+"side": "A",
+"u": 1102.0,
+"v": 397
+},
+{
+"axis_n": "x",
+"d": 5,
+"kind": "FACE",
+"partner": "SDP-2",
+"side": "A",
+"u": 1102.0,
+"v": 725
 },
 {
 "axis_n": "-",
@@ -1634,7 +1635,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 261.0,
+"u": 259.0,
 "v": 738
 },
 {
@@ -1647,7 +1648,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 293.0,
+"u": 291.0,
 "v": 738
 },
 {
@@ -1660,7 +1661,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 855.833333,
+"u": 852.833333,
 "v": 738
 },
 {
@@ -1673,7 +1674,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 887.833333,
+"u": 884.833333,
 "v": 738
 },
 {
@@ -1686,7 +1687,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 1450.666667,
+"u": 1446.666667,
 "v": 738
 },
 {
@@ -1699,7 +1700,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 1482.666667,
+"u": 1478.666667,
 "v": 738
 },
 {
@@ -1712,7 +1713,7 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 2045.5,
+"u": 2040.5,
 "v": 738
 },
 {
@@ -1725,146 +1726,20 @@
 "pin": false,
 "plate": true,
 "side": "B",
-"u": 2077.5,
+"u": 2072.5,
 "v": 738
 }
 ],
 "lo": {
 "x": 2082,
-"y": 0,
-"z": 2
+"y": 2,
+"z": 8
 },
 "mod": "SD",
 "rh": true,
 "t": "x",
 "u": "y",
 "v": "z"
-},
-{
-"DL": 775,
-"SZ": 542,
-"code": "SDD",
-"hi": {
-"x": 2082,
-"y": 195,
-"z": 777
-},
-"holes": [
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "SDBL",
-"side": "B",
-"u": 50.0,
-"v": 9.0
-},
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "SDBL",
-"side": "B",
-"u": 387.5,
-"v": 9.0
-},
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "SDBL",
-"side": "B",
-"u": 725.0,
-"v": 9.0
-},
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 542,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SDBP"
-},
-{
-"along": 387.5,
-"d": 4,
-"depth": 35,
-"edge_coord": 542,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SDBP"
-},
-{
-"along": 725.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 542,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SDBP"
-},
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "SDT",
-"side": "B",
-"u": 9.0,
-"v": 68.0
-},
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "SDT",
-"side": "B",
-"u": 9.0,
-"v": 280.0
-},
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "SDT",
-"side": "B",
-"u": 9.0,
-"v": 492.0
-},
-{
-"along": 148,
-"d": 8,
-"depth": 20,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SZD"
-},
-{
-"along": 628,
-"d": 8,
-"depth": 20,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "SZD"
-}
-],
-"lo": {
-"x": 1540,
-"y": 177,
-"z": 2
-},
-"mod": "SD",
-"rh": true,
-"t": "y",
-"u": "z",
-"v": "x"
 },
 {
 "DL": 775,
@@ -1872,12 +1747,12 @@
 "code": "SDW",
 "hi": {
 "x": 2082,
-"y": 2161,
-"z": 777
+"y": 2156,
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1887,7 +1762,7 @@
 "partner": "SDBL"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1897,7 +1772,7 @@
 "partner": "SDBL"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1907,7 +1782,7 @@
 "partner": "SDBL"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -1917,7 +1792,7 @@
 "partner": "SDBP"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -1927,7 +1802,7 @@
 "partner": "SDBP"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -1943,7 +1818,7 @@
 "partner": "SDT",
 "side": "A",
 "u": 9.0,
-"v": 50.0
+"v": 50
 },
 {
 "axis_n": "y",
@@ -1952,7 +1827,7 @@
 "partner": "SDT",
 "side": "A",
 "u": 9.0,
-"v": 262.0
+"v": 262
 },
 {
 "axis_n": "y",
@@ -1961,13 +1836,13 @@
 "partner": "SDT",
 "side": "A",
 "u": 9.0,
-"v": 474.0
+"v": 474
 }
 ],
 "lo": {
 "x": 1558,
-"y": 2143,
-"z": 2
+"y": 2138,
+"z": 8
 },
 "mod": "SD",
 "rh": true,
@@ -1976,17 +1851,17 @@
 "v": "x"
 },
 {
-"DL": 1948,
+"DL": 2058,
 "SZ": 524,
 "code": "SDT",
 "hi": {
 "x": 2082,
-"y": 2143,
-"z": 20
+"y": 2138,
+"z": 26
 },
 "holes": [
 {
-"along": 1898.0,
+"along": 2008,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -1996,7 +1871,7 @@
 "partner": "SDBL"
 },
 {
-"along": 1528.4,
+"along": 1616,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2006,7 +1881,7 @@
 "partner": "SDBL"
 },
 {
-"along": 1158.8,
+"along": 1225,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2016,7 +1891,7 @@
 "partner": "SDBL"
 },
 {
-"along": 789.2,
+"along": 833,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2026,7 +1901,7 @@
 "partner": "SDBL"
 },
 {
-"along": 419.6,
+"along": 442,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2036,7 +1911,7 @@
 "partner": "SDBL"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2046,7 +1921,7 @@
 "partner": "SDBL"
 },
 {
-"along": 1898.0,
+"along": 2008,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2056,7 +1931,7 @@
 "partner": "SDBP"
 },
 {
-"along": 1528.4,
+"along": 1616,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2066,7 +1941,7 @@
 "partner": "SDBP"
 },
 {
-"along": 1158.8,
+"along": 1225,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2076,7 +1951,7 @@
 "partner": "SDBP"
 },
 {
-"along": 789.2,
+"along": 833,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2086,7 +1961,7 @@
 "partner": "SDBP"
 },
 {
-"along": 419.6,
+"along": 442,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2096,7 +1971,7 @@
 "partner": "SDBP"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2106,37 +1981,7 @@
 "partner": "SDBP"
 },
 {
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 1948,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "SDD"
-},
-{
-"along": 262.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 1948,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "SDD"
-},
-{
-"along": 474.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 1948,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "SDD"
-},
-{
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2146,7 +1991,7 @@
 "partner": "SDW"
 },
 {
-"along": 262.0,
+"along": 262,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2156,7 +2001,7 @@
 "partner": "SDW"
 },
 {
-"along": 474.0,
+"along": 474,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2169,34 +2014,61 @@
 "axis_n": "z",
 "d": 5,
 "kind": "FACE",
-"partner": "SDP",
+"partner": "SDP-1",
 "side": "B",
-"u": 1039.0,
-"v": 50.0
+"u": 1509.0,
+"v": 50
 },
 {
 "axis_n": "z",
 "d": 5,
 "kind": "FACE",
-"partner": "SDP",
+"partner": "SDP-1",
 "side": "B",
-"u": 1039.0,
-"v": 262.0
+"u": 1509.0,
+"v": 262
 },
 {
 "axis_n": "z",
 "d": 5,
 "kind": "FACE",
-"partner": "SDP",
+"partner": "SDP-1",
 "side": "B",
-"u": 1039.0,
-"v": 474.0
+"u": 1509.0,
+"v": 474
+},
+{
+"axis_n": "z",
+"d": 5,
+"kind": "FACE",
+"partner": "SDP-2",
+"side": "B",
+"u": 1034.0,
+"v": 50
+},
+{
+"axis_n": "z",
+"d": 5,
+"kind": "FACE",
+"partner": "SDP-2",
+"side": "B",
+"u": 1034.0,
+"v": 262
+},
+{
+"axis_n": "z",
+"d": 5,
+"kind": "FACE",
+"partner": "SDP-2",
+"side": "B",
+"u": 1034.0,
+"v": 474
 }
 ],
 "lo": {
 "x": 1558,
-"y": 195,
-"z": 2
+"y": 80,
+"z": 8
 },
 "mod": "SD",
 "rh": false,
@@ -2207,15 +2079,15 @@
 {
 "DL": 757,
 "SZ": 524,
-"code": "SDP",
+"code": "SDP-1",
 "hi": {
 "x": 2082,
-"y": 1113,
-"z": 777
+"y": 638,
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2225,7 +2097,7 @@
 "partner": "SDBL"
 },
 {
-"along": 378.5,
+"along": 379,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2235,7 +2107,7 @@
 "partner": "SDBL"
 },
 {
-"along": 707.0,
+"along": 707,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2245,7 +2117,7 @@
 "partner": "SDBL"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2255,7 +2127,7 @@
 "partner": "SDBP"
 },
 {
-"along": 378.5,
+"along": 379,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2265,7 +2137,7 @@
 "partner": "SDBP"
 },
 {
-"along": 707.0,
+"along": 707,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2275,7 +2147,7 @@
 "partner": "SDBP"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2285,7 +2157,7 @@
 "partner": "SDT"
 },
 {
-"along": 262.0,
+"along": 262,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2295,7 +2167,119 @@
 "partner": "SDT"
 },
 {
-"along": 474.0,
+"along": 474,
+"d": 4,
+"depth": 35,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"partner": "SDT"
+}
+],
+"lo": {
+"x": 1558,
+"y": 620,
+"z": 26
+},
+"mod": "SD",
+"rh": true,
+"t": "y",
+"u": "z",
+"v": "x"
+},
+{
+"DL": 757,
+"SZ": 524,
+"code": "SDP-2",
+"hi": {
+"x": 2082,
+"y": 1113,
+"z": 783
+},
+"holes": [
+{
+"along": 50,
+"d": 4,
+"depth": 35,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"partner": "SDBL"
+},
+{
+"along": 379,
+"d": 4,
+"depth": 35,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"partner": "SDBL"
+},
+{
+"along": 707,
+"d": 4,
+"depth": 35,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"partner": "SDBL"
+},
+{
+"along": 50,
+"d": 4,
+"depth": 35,
+"edge_coord": 524,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"partner": "SDBP"
+},
+{
+"along": 379,
+"d": 4,
+"depth": 35,
+"edge_coord": 524,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"partner": "SDBP"
+},
+{
+"along": 707,
+"d": 4,
+"depth": 35,
+"edge_coord": 524,
+"into": -1,
+"kind": "EDGE",
+"n_axis_is_u": false,
+"partner": "SDBP"
+},
+{
+"along": 50,
+"d": 4,
+"depth": 35,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"partner": "SDT"
+},
+{
+"along": 262,
+"d": 4,
+"depth": 35,
+"edge_coord": 0,
+"into": 1,
+"kind": "EDGE",
+"n_axis_is_u": true,
+"partner": "SDT"
+},
+{
+"along": 474,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2308,7 +2292,7 @@
 "lo": {
 "x": 1558,
 "y": 1095,
-"z": 20
+"z": 26
 },
 "mod": "SD",
 "rh": true,
@@ -2322,8 +2306,8 @@
 "code": "SGB-1",
 "hi": {
 "x": 1558,
-"y": 2663,
-"z": 777
+"y": 2660,
+"z": 783
 },
 "holes": [
 {
@@ -2332,7 +2316,7 @@
 "kind": "FACE",
 "partner": "SGD",
 "side": "B",
-"u": 725.0,
+"u": 725,
 "v": 9.0
 },
 {
@@ -2341,7 +2325,7 @@
 "kind": "FACE",
 "partner": "SGD",
 "side": "B",
-"u": 387.5,
+"u": 387,
 "v": 9.0
 },
 {
@@ -2350,7 +2334,7 @@
 "kind": "FACE",
 "partner": "SGD",
 "side": "B",
-"u": 50.0,
+"u": 50,
 "v": 9.0
 },
 {
@@ -2359,7 +2343,7 @@
 "kind": "FACE",
 "partner": "SGW",
 "side": "B",
-"u": 725.0,
+"u": 725,
 "v": 491.0
 },
 {
@@ -2368,7 +2352,7 @@
 "kind": "FACE",
 "partner": "SGW",
 "side": "B",
-"u": 387.5,
+"u": 387,
 "v": 491.0
 },
 {
@@ -2377,7 +2361,7 @@
 "kind": "FACE",
 "partner": "SGW",
 "side": "B",
-"u": 50.0,
+"u": 50,
 "v": 491.0
 },
 {
@@ -2387,7 +2371,7 @@
 "partner": "SGT",
 "side": "B",
 "u": 766.0,
-"v": 68.0
+"v": 68
 },
 {
 "axis_n": "x",
@@ -2396,13 +2380,13 @@
 "partner": "SGT",
 "side": "B",
 "u": 766.0,
-"v": 432.0
+"v": 432
 }
 ],
 "lo": {
 "x": 1540,
-"y": 2163,
-"z": 2
+"y": 2160,
+"z": 8
 },
 "mod": "SG",
 "rh": false,
@@ -2416,8 +2400,8 @@
 "code": "SGB-2",
 "hi": {
 "x": 2100,
-"y": 2663,
-"z": 777
+"y": 2660,
+"z": 783
 },
 "holes": [
 {
@@ -2426,7 +2410,7 @@
 "kind": "FACE",
 "partner": "SGD",
 "side": "A",
-"u": 725.0,
+"u": 725,
 "v": 9.0
 },
 {
@@ -2435,7 +2419,7 @@
 "kind": "FACE",
 "partner": "SGD",
 "side": "A",
-"u": 387.5,
+"u": 387,
 "v": 9.0
 },
 {
@@ -2444,7 +2428,7 @@
 "kind": "FACE",
 "partner": "SGD",
 "side": "A",
-"u": 50.0,
+"u": 50,
 "v": 9.0
 },
 {
@@ -2453,7 +2437,7 @@
 "kind": "FACE",
 "partner": "SGW",
 "side": "A",
-"u": 725.0,
+"u": 725,
 "v": 491.0
 },
 {
@@ -2462,7 +2446,7 @@
 "kind": "FACE",
 "partner": "SGW",
 "side": "A",
-"u": 387.5,
+"u": 387,
 "v": 491.0
 },
 {
@@ -2471,7 +2455,7 @@
 "kind": "FACE",
 "partner": "SGW",
 "side": "A",
-"u": 50.0,
+"u": 50,
 "v": 491.0
 },
 {
@@ -2481,7 +2465,7 @@
 "partner": "SGT",
 "side": "A",
 "u": 766.0,
-"v": 68.0
+"v": 68
 },
 {
 "axis_n": "x",
@@ -2490,7 +2474,7 @@
 "partner": "SGT",
 "side": "A",
 "u": 766.0,
-"v": 432.0
+"v": 432
 },
 {
 "axis_n": "-",
@@ -2529,7 +2513,7 @@
 "plate": true,
 "side": "B",
 "u": 37,
-"v": 388.0
+"v": 385.0
 },
 {
 "axis_n": "-",
@@ -2542,13 +2526,13 @@
 "plate": true,
 "side": "B",
 "u": 37,
-"v": 420.0
+"v": 417.0
 }
 ],
 "lo": {
 "x": 2082,
-"y": 2163,
-"z": 2
+"y": 2160,
+"z": 8
 },
 "mod": "SG",
 "rh": false,
@@ -2562,12 +2546,12 @@
 "code": "SGD",
 "hi": {
 "x": 2082,
-"y": 2181,
-"z": 777
+"y": 2178,
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2577,7 +2561,7 @@
 "partner": "SGB-1"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2587,7 +2571,7 @@
 "partner": "SGB-1"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2597,7 +2581,7 @@
 "partner": "SGB-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2607,7 +2591,7 @@
 "partner": "SGB-2"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2617,7 +2601,7 @@
 "partner": "SGB-2"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2633,7 +2617,7 @@
 "partner": "SGT",
 "side": "B",
 "u": 9.0,
-"v": 50.0
+"v": 50
 },
 {
 "axis_n": "y",
@@ -2642,7 +2626,7 @@
 "partner": "SGT",
 "side": "B",
 "u": 9.0,
-"v": 262.0
+"v": 262
 },
 {
 "axis_n": "y",
@@ -2651,13 +2635,13 @@
 "partner": "SGT",
 "side": "B",
 "u": 9.0,
-"v": 474.0
+"v": 474
 }
 ],
 "lo": {
 "x": 1558,
-"y": 2163,
-"z": 2
+"y": 2160,
+"z": 8
 },
 "mod": "SG",
 "rh": true,
@@ -2671,12 +2655,12 @@
 "code": "SGW",
 "hi": {
 "x": 2082,
-"y": 2663,
-"z": 777
+"y": 2660,
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2686,7 +2670,7 @@
 "partner": "SGB-1"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2696,7 +2680,7 @@
 "partner": "SGB-1"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2706,7 +2690,7 @@
 "partner": "SGB-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2716,7 +2700,7 @@
 "partner": "SGB-2"
 },
 {
-"along": 387.5,
+"along": 388,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2726,7 +2710,7 @@
 "partner": "SGB-2"
 },
 {
-"along": 725.0,
+"along": 725,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2742,7 +2726,7 @@
 "partner": "SGT",
 "side": "A",
 "u": 9.0,
-"v": 50.0
+"v": 50
 },
 {
 "axis_n": "y",
@@ -2751,7 +2735,7 @@
 "partner": "SGT",
 "side": "A",
 "u": 9.0,
-"v": 262.0
+"v": 262
 },
 {
 "axis_n": "y",
@@ -2760,13 +2744,13 @@
 "partner": "SGT",
 "side": "A",
 "u": 9.0,
-"v": 474.0
+"v": 474
 }
 ],
 "lo": {
 "x": 1558,
-"y": 2645,
-"z": 2
+"y": 2642,
+"z": 8
 },
 "mod": "SG",
 "rh": true,
@@ -2780,12 +2764,12 @@
 "code": "SGT",
 "hi": {
 "x": 2082,
-"y": 2645,
-"z": 20
+"y": 2642,
+"z": 26
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2795,7 +2779,7 @@
 "partner": "SGB-1"
 },
 {
-"along": 414.0,
+"along": 414,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2805,7 +2789,7 @@
 "partner": "SGB-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2815,7 +2799,7 @@
 "partner": "SGB-2"
 },
 {
-"along": 414.0,
+"along": 414,
 "d": 4,
 "depth": 35,
 "edge_coord": 524,
@@ -2825,7 +2809,7 @@
 "partner": "SGB-2"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2835,7 +2819,7 @@
 "partner": "SGD"
 },
 {
-"along": 262.0,
+"along": 262,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2845,7 +2829,7 @@
 "partner": "SGD"
 },
 {
-"along": 474.0,
+"along": 474,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -2855,7 +2839,7 @@
 "partner": "SGD"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 464,
@@ -2865,7 +2849,7 @@
 "partner": "SGW"
 },
 {
-"along": 262.0,
+"along": 262,
 "d": 4,
 "depth": 35,
 "edge_coord": 464,
@@ -2875,7 +2859,7 @@
 "partner": "SGW"
 },
 {
-"along": 474.0,
+"along": 474,
 "d": 4,
 "depth": 35,
 "edge_coord": 464,
@@ -2887,8 +2871,8 @@
 ],
 "lo": {
 "x": 1558,
-"y": 2181,
-"z": 2
+"y": 2178,
+"z": 8
 },
 "mod": "SG",
 "rh": true,
@@ -2898,13 +2882,13 @@
 },
 {
 "DL": 690,
-"SZ": 200,
+"SZ": 190,
 "code": "SSB-1",
 "g": 16,
 "hi": {
 "x": 1059,
-"y": 398,
-"z": 777
+"y": 401,
+"z": 783
 },
 "holes": [
 {
@@ -2913,7 +2897,7 @@
 "kind": "FACE",
 "partner": "SSD",
 "side": "B",
-"u": 640.0,
+"u": 640,
 "v": 21.0
 },
 {
@@ -2922,7 +2906,7 @@
 "kind": "FACE",
 "partner": "SSD",
 "side": "B",
-"u": 345.0,
+"u": 370,
 "v": 21.0
 },
 {
@@ -2931,7 +2915,7 @@
 "kind": "FACE",
 "partner": "SSD",
 "side": "B",
-"u": 50.0,
+"u": 100,
 "v": 21.0
 },
 {
@@ -2941,7 +2925,7 @@
 "partner": "SSC-1",
 "side": "B",
 "u": 8.0,
-"v": 79.0
+"v": 79
 },
 {
 "axis_n": "x",
@@ -2950,7 +2934,7 @@
 "partner": "SSC-1",
 "side": "B",
 "u": 8.0,
-"v": 150.0
+"v": 140
 },
 {
 "axis_n": "x",
@@ -2959,7 +2943,7 @@
 "partner": "SSC-2",
 "side": "B",
 "u": 682.0,
-"v": 79.0
+"v": 79
 },
 {
 "axis_n": "x",
@@ -2968,13 +2952,13 @@
 "partner": "SSC-2",
 "side": "B",
 "u": 682.0,
-"v": 150.0
+"v": 140
 }
 ],
 "lo": {
 "x": 1043,
-"y": 198,
-"z": 87
+"y": 211,
+"z": 93
 },
 "mod": "SS",
 "rh": false,
@@ -2984,13 +2968,13 @@
 },
 {
 "DL": 690,
-"SZ": 200,
+"SZ": 190,
 "code": "SSB-2",
 "g": 16,
 "hi": {
 "x": 1517,
-"y": 398,
-"z": 777
+"y": 401,
+"z": 783
 },
 "holes": [
 {
@@ -2999,7 +2983,7 @@
 "kind": "FACE",
 "partner": "SSD",
 "side": "A",
-"u": 640.0,
+"u": 640,
 "v": 21.0
 },
 {
@@ -3008,7 +2992,7 @@
 "kind": "FACE",
 "partner": "SSD",
 "side": "A",
-"u": 345.0,
+"u": 370,
 "v": 21.0
 },
 {
@@ -3017,7 +3001,7 @@
 "kind": "FACE",
 "partner": "SSD",
 "side": "A",
-"u": 50.0,
+"u": 100,
 "v": 21.0
 },
 {
@@ -3027,7 +3011,7 @@
 "partner": "SSC-1",
 "side": "A",
 "u": 8.0,
-"v": 79.0
+"v": 79
 },
 {
 "axis_n": "x",
@@ -3036,7 +3020,7 @@
 "partner": "SSC-1",
 "side": "A",
 "u": 8.0,
-"v": 150.0
+"v": 140
 },
 {
 "axis_n": "x",
@@ -3045,7 +3029,7 @@
 "partner": "SSC-2",
 "side": "A",
 "u": 682.0,
-"v": 79.0
+"v": 79
 },
 {
 "axis_n": "x",
@@ -3054,13 +3038,13 @@
 "partner": "SSC-2",
 "side": "A",
 "u": 682.0,
-"v": 150.0
+"v": 140
 }
 ],
 "lo": {
 "x": 1501,
-"y": 198,
-"z": 87
+"y": 211,
+"z": 93
 },
 "mod": "SS",
 "rh": false,
@@ -3075,12 +3059,12 @@
 "g": 16,
 "hi": {
 "x": 1501,
-"y": 227,
-"z": 777
+"y": 240,
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3090,7 +3074,7 @@
 "partner": "SSB-1"
 },
 {
-"along": 345.0,
+"along": 320,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3100,7 +3084,7 @@
 "partner": "SSB-1"
 },
 {
-"along": 640.0,
+"along": 590,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3110,7 +3094,7 @@
 "partner": "SSB-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 442,
@@ -3120,7 +3104,7 @@
 "partner": "SSB-2"
 },
 {
-"along": 345.0,
+"along": 320,
 "d": 4,
 "depth": 35,
 "edge_coord": 442,
@@ -3130,7 +3114,7 @@
 "partner": "SSB-2"
 },
 {
-"along": 640.0,
+"along": 590,
 "d": 4,
 "depth": 35,
 "edge_coord": 442,
@@ -3146,7 +3130,7 @@
 "partner": "SSC-1",
 "side": "B",
 "u": 682.0,
-"v": 50.0
+"v": 100
 },
 {
 "axis_n": "y",
@@ -3155,7 +3139,7 @@
 "partner": "SSC-1",
 "side": "B",
 "u": 682.0,
-"v": 392.0
+"v": 342
 },
 {
 "axis_n": "y",
@@ -3164,7 +3148,7 @@
 "partner": "SSC-2",
 "side": "B",
 "u": 8.0,
-"v": 50.0
+"v": 135
 },
 {
 "axis_n": "y",
@@ -3173,13 +3157,13 @@
 "partner": "SSC-2",
 "side": "B",
 "u": 8.0,
-"v": 392.0
+"v": 307
 }
 ],
 "lo": {
 "x": 1059,
-"y": 211,
-"z": 87
+"y": 224,
+"z": 93
 },
 "mod": "SS",
 "rh": true,
@@ -3189,17 +3173,17 @@
 },
 {
 "DL": 442,
-"SZ": 171,
+"SZ": 161,
 "code": "SSC-1",
 "g": 16,
 "hi": {
 "x": 1501,
-"y": 398,
-"z": 777
+"y": 401,
+"z": 783
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3209,7 +3193,7 @@
 "partner": "SSB-1"
 },
 {
-"along": 121.0,
+"along": 111,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3219,7 +3203,7 @@
 "partner": "SSB-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 442,
@@ -3229,7 +3213,7 @@
 "partner": "SSB-2"
 },
 {
-"along": 121.0,
+"along": 111,
 "d": 4,
 "depth": 35,
 "edge_coord": 442,
@@ -3239,7 +3223,7 @@
 "partner": "SSB-2"
 },
 {
-"along": 50.0,
+"along": 100,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3249,7 +3233,7 @@
 "partner": "SSD"
 },
 {
-"along": 392.0,
+"along": 342,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3261,8 +3245,8 @@
 ],
 "lo": {
 "x": 1059,
-"y": 227,
-"z": 761
+"y": 240,
+"z": 767
 },
 "mod": "SS",
 "rh": true,
@@ -3272,17 +3256,17 @@
 },
 {
 "DL": 442,
-"SZ": 171,
+"SZ": 161,
 "code": "SSC-2",
 "g": 16,
 "hi": {
 "x": 1501,
-"y": 398,
-"z": 103
+"y": 401,
+"z": 109
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3292,7 +3276,7 @@
 "partner": "SSB-1"
 },
 {
-"along": 121.0,
+"along": 111,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3302,7 +3286,7 @@
 "partner": "SSB-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 442,
@@ -3312,7 +3296,7 @@
 "partner": "SSB-2"
 },
 {
-"along": 121.0,
+"along": 111,
 "d": 4,
 "depth": 35,
 "edge_coord": 442,
@@ -3322,7 +3306,7 @@
 "partner": "SSB-2"
 },
 {
-"along": 50.0,
+"along": 135,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3332,7 +3316,7 @@
 "partner": "SSD"
 },
 {
-"along": 392.0,
+"along": 307,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3344,8 +3328,8 @@
 ],
 "lo": {
 "x": 1059,
-"y": 227,
-"z": 87
+"y": 240,
+"z": 93
 },
 "mod": "SS",
 "rh": true,
@@ -3355,13 +3339,13 @@
 },
 {
 "DL": 690,
-"SZ": 250,
+"SZ": 210,
 "code": "S1B-1",
 "g": 16,
 "hi": {
 "x": 1579,
-"y": 448,
-"z": 752
+"y": 864,
+"z": 740
 },
 "holes": [
 {
@@ -3370,7 +3354,7 @@
 "kind": "FACE",
 "partner": "S1D",
 "side": "B",
-"u": 640.0,
+"u": 640,
 "v": 21.0
 },
 {
@@ -3379,7 +3363,7 @@
 "kind": "FACE",
 "partner": "S1D",
 "side": "B",
-"u": 345.0,
+"u": 370,
 "v": 21.0
 },
 {
@@ -3388,7 +3372,7 @@
 "kind": "FACE",
 "partner": "S1D",
 "side": "B",
-"u": 50.0,
+"u": 100,
 "v": 21.0
 },
 {
@@ -3398,7 +3382,7 @@
 "partner": "S1C-1",
 "side": "B",
 "u": 8.0,
-"v": 79.0
+"v": 79
 },
 {
 "axis_n": "x",
@@ -3407,7 +3391,7 @@
 "partner": "S1C-1",
 "side": "B",
 "u": 8.0,
-"v": 200.0
+"v": 160
 },
 {
 "axis_n": "x",
@@ -3416,7 +3400,7 @@
 "partner": "S1C-2",
 "side": "B",
 "u": 682.0,
-"v": 79.0
+"v": 79
 },
 {
 "axis_n": "x",
@@ -3425,13 +3409,13 @@
 "partner": "S1C-2",
 "side": "B",
 "u": 682.0,
-"v": 200.0
+"v": 160
 }
 ],
 "lo": {
 "x": 1563,
-"y": 198,
-"z": 62
+"y": 654,
+"z": 50
 },
 "mod": "S1",
 "rh": false,
@@ -3441,13 +3425,13 @@
 },
 {
 "DL": 690,
-"SZ": 250,
+"SZ": 210,
 "code": "S1B-2",
 "g": 16,
 "hi": {
-"x": 2057,
-"y": 448,
-"z": 752
+"x": 2052,
+"y": 864,
+"z": 740
 },
 "holes": [
 {
@@ -3456,7 +3440,7 @@
 "kind": "FACE",
 "partner": "S1D",
 "side": "A",
-"u": 640.0,
+"u": 640,
 "v": 21.0
 },
 {
@@ -3465,7 +3449,7 @@
 "kind": "FACE",
 "partner": "S1D",
 "side": "A",
-"u": 345.0,
+"u": 370,
 "v": 21.0
 },
 {
@@ -3474,7 +3458,7 @@
 "kind": "FACE",
 "partner": "S1D",
 "side": "A",
-"u": 50.0,
+"u": 100,
 "v": 21.0
 },
 {
@@ -3484,7 +3468,7 @@
 "partner": "S1C-1",
 "side": "A",
 "u": 8.0,
-"v": 79.0
+"v": 79
 },
 {
 "axis_n": "x",
@@ -3493,7 +3477,7 @@
 "partner": "S1C-1",
 "side": "A",
 "u": 8.0,
-"v": 200.0
+"v": 160
 },
 {
 "axis_n": "x",
@@ -3502,7 +3486,7 @@
 "partner": "S1C-2",
 "side": "A",
 "u": 682.0,
-"v": 79.0
+"v": 79
 },
 {
 "axis_n": "x",
@@ -3511,13 +3495,13 @@
 "partner": "S1C-2",
 "side": "A",
 "u": 682.0,
-"v": 200.0
+"v": 160
 }
 ],
 "lo": {
-"x": 2041,
-"y": 198,
-"z": 62
+"x": 2036,
+"y": 654,
+"z": 50
 },
 "mod": "S1",
 "rh": false,
@@ -3527,17 +3511,17 @@
 },
 {
 "DL": 690,
-"SZ": 462,
+"SZ": 457,
 "code": "S1D",
 "g": 16,
 "hi": {
-"x": 2041,
-"y": 227,
-"z": 752
+"x": 2036,
+"y": 683,
+"z": 740
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3547,7 +3531,7 @@
 "partner": "S1B-1"
 },
 {
-"along": 345.0,
+"along": 320,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3557,7 +3541,7 @@
 "partner": "S1B-1"
 },
 {
-"along": 640.0,
+"along": 590,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3567,30 +3551,30 @@
 "partner": "S1B-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
 "partner": "S1B-2"
 },
 {
-"along": 345.0,
+"along": 320,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
 "partner": "S1B-2"
 },
 {
-"along": 640.0,
+"along": 590,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
@@ -3603,7 +3587,7 @@
 "partner": "S1C-1",
 "side": "B",
 "u": 682.0,
-"v": 50.0
+"v": 100
 },
 {
 "axis_n": "y",
@@ -3612,7 +3596,7 @@
 "partner": "S1C-1",
 "side": "B",
 "u": 682.0,
-"v": 412.0
+"v": 357
 },
 {
 "axis_n": "y",
@@ -3621,7 +3605,7 @@
 "partner": "S1C-2",
 "side": "B",
 "u": 8.0,
-"v": 50.0
+"v": 135
 },
 {
 "axis_n": "y",
@@ -3630,13 +3614,13 @@
 "partner": "S1C-2",
 "side": "B",
 "u": 8.0,
-"v": 412.0
+"v": 322
 }
 ],
 "lo": {
 "x": 1579,
-"y": 211,
-"z": 62
+"y": 667,
+"z": 50
 },
 "mod": "S1",
 "rh": true,
@@ -3645,18 +3629,18 @@
 "v": "x"
 },
 {
-"DL": 462,
-"SZ": 221,
+"DL": 457,
+"SZ": 181,
 "code": "S1C-1",
 "g": 16,
 "hi": {
-"x": 2041,
-"y": 448,
-"z": 752
+"x": 2036,
+"y": 864,
+"z": 740
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3666,7 +3650,7 @@
 "partner": "S1B-1"
 },
 {
-"along": 171.0,
+"along": 131,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3676,27 +3660,27 @@
 "partner": "S1B-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
 "partner": "S1B-2"
 },
 {
-"along": 171.0,
+"along": 131,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
 "partner": "S1B-2"
 },
 {
-"along": 50.0,
+"along": 100,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3706,7 +3690,7 @@
 "partner": "S1D"
 },
 {
-"along": 412.0,
+"along": 357,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3718,8 +3702,8 @@
 ],
 "lo": {
 "x": 1579,
-"y": 227,
-"z": 736
+"y": 683,
+"z": 724
 },
 "mod": "S1",
 "rh": true,
@@ -3728,18 +3712,18 @@
 "v": "y"
 },
 {
-"DL": 462,
-"SZ": 221,
+"DL": 457,
+"SZ": 181,
 "code": "S1C-2",
 "g": 16,
 "hi": {
-"x": 2041,
-"y": 448,
-"z": 78
+"x": 2036,
+"y": 864,
+"z": 66
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3749,7 +3733,7 @@
 "partner": "S1B-1"
 },
 {
-"along": 171.0,
+"along": 131,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3759,27 +3743,27 @@
 "partner": "S1B-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
 "partner": "S1B-2"
 },
 {
-"along": 171.0,
+"along": 131,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
 "partner": "S1B-2"
 },
 {
-"along": 50.0,
+"along": 135,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3789,7 +3773,7 @@
 "partner": "S1D"
 },
 {
-"along": 412.0,
+"along": 322,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -3801,8 +3785,8 @@
 ],
 "lo": {
 "x": 1579,
-"y": 227,
-"z": 62
+"y": 683,
+"z": 50
 },
 "mod": "S1",
 "rh": true,
@@ -3812,13 +3796,13 @@
 },
 {
 "DL": 690,
-"SZ": 250,
+"SZ": 150,
 "code": "S2B-1",
 "g": 16,
 "hi": {
 "x": 1579,
-"y": 748,
-"z": 752
+"y": 1069,
+"z": 740
 },
 "holes": [
 {
@@ -3827,7 +3811,7 @@
 "kind": "FACE",
 "partner": "S2D",
 "side": "B",
-"u": 640.0,
+"u": 640,
 "v": 21.0
 },
 {
@@ -3836,7 +3820,7 @@
 "kind": "FACE",
 "partner": "S2D",
 "side": "B",
-"u": 345.0,
+"u": 370,
 "v": 21.0
 },
 {
@@ -3845,7 +3829,7 @@
 "kind": "FACE",
 "partner": "S2D",
 "side": "B",
-"u": 50.0,
+"u": 100,
 "v": 21.0
 },
 {
@@ -3855,16 +3839,7 @@
 "partner": "S2C-1",
 "side": "B",
 "u": 8.0,
-"v": 79.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S2C-1",
-"side": "B",
-"u": 8.0,
-"v": 200.0
+"v": 90
 },
 {
 "axis_n": "x",
@@ -3873,22 +3848,13 @@
 "partner": "S2C-2",
 "side": "B",
 "u": 682.0,
-"v": 79.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S2C-2",
-"side": "B",
-"u": 682.0,
-"v": 200.0
+"v": 90
 }
 ],
 "lo": {
 "x": 1563,
-"y": 498,
-"z": 62
+"y": 919,
+"z": 50
 },
 "mod": "S2",
 "rh": false,
@@ -3898,13 +3864,13 @@
 },
 {
 "DL": 690,
-"SZ": 250,
+"SZ": 150,
 "code": "S2B-2",
 "g": 16,
 "hi": {
-"x": 2057,
-"y": 748,
-"z": 752
+"x": 2052,
+"y": 1069,
+"z": 740
 },
 "holes": [
 {
@@ -3913,7 +3879,7 @@
 "kind": "FACE",
 "partner": "S2D",
 "side": "A",
-"u": 640.0,
+"u": 640,
 "v": 21.0
 },
 {
@@ -3922,7 +3888,7 @@
 "kind": "FACE",
 "partner": "S2D",
 "side": "A",
-"u": 345.0,
+"u": 370,
 "v": 21.0
 },
 {
@@ -3931,7 +3897,7 @@
 "kind": "FACE",
 "partner": "S2D",
 "side": "A",
-"u": 50.0,
+"u": 100,
 "v": 21.0
 },
 {
@@ -3941,16 +3907,7 @@
 "partner": "S2C-1",
 "side": "A",
 "u": 8.0,
-"v": 79.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S2C-1",
-"side": "A",
-"u": 8.0,
-"v": 200.0
+"v": 90
 },
 {
 "axis_n": "x",
@@ -3959,22 +3916,13 @@
 "partner": "S2C-2",
 "side": "A",
 "u": 682.0,
-"v": 79.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S2C-2",
-"side": "A",
-"u": 682.0,
-"v": 200.0
+"v": 90
 }
 ],
 "lo": {
-"x": 2041,
-"y": 498,
-"z": 62
+"x": 2036,
+"y": 919,
+"z": 50
 },
 "mod": "S2",
 "rh": false,
@@ -3984,17 +3932,17 @@
 },
 {
 "DL": 690,
-"SZ": 462,
+"SZ": 457,
 "code": "S2D",
 "g": 16,
 "hi": {
-"x": 2041,
-"y": 527,
-"z": 752
+"x": 2036,
+"y": 948,
+"z": 740
 },
 "holes": [
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -4004,7 +3952,7 @@
 "partner": "S2B-1"
 },
 {
-"along": 345.0,
+"along": 320,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -4014,7 +3962,7 @@
 "partner": "S2B-1"
 },
 {
-"along": 640.0,
+"along": 590,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -4024,30 +3972,30 @@
 "partner": "S2B-1"
 },
 {
-"along": 50.0,
+"along": 50,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
 "partner": "S2B-2"
 },
 {
-"along": 345.0,
+"along": 320,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
 "partner": "S2B-2"
 },
 {
-"along": 640.0,
+"along": 590,
 "d": 4,
 "depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": false,
@@ -4060,7 +4008,7 @@
 "partner": "S2C-1",
 "side": "B",
 "u": 682.0,
-"v": 50.0
+"v": 100
 },
 {
 "axis_n": "y",
@@ -4069,7 +4017,7 @@
 "partner": "S2C-1",
 "side": "B",
 "u": 682.0,
-"v": 412.0
+"v": 357
 },
 {
 "axis_n": "y",
@@ -4078,7 +4026,7 @@
 "partner": "S2C-2",
 "side": "B",
 "u": 8.0,
-"v": 50.0
+"v": 135
 },
 {
 "axis_n": "y",
@@ -4087,13 +4035,13 @@
 "partner": "S2C-2",
 "side": "B",
 "u": 8.0,
-"v": 412.0
+"v": 322
 }
 ],
 "lo": {
 "x": 1579,
-"y": 511,
-"z": 62
+"y": 932,
+"z": 50
 },
 "mod": "S2",
 "rh": true,
@@ -4102,18 +4050,18 @@
 "v": "x"
 },
 {
-"DL": 462,
-"SZ": 221,
+"DL": 457,
+"SZ": 121,
 "code": "S2C-1",
 "g": 16,
 "hi": {
-"x": 2041,
-"y": 748,
-"z": 752
+"x": 2036,
+"y": 1069,
+"z": 740
 },
 "holes": [
 {
-"along": 50.0,
+"along": 61,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -4123,37 +4071,17 @@
 "partner": "S2B-1"
 },
 {
-"along": 171.0,
+"along": 61,
 "d": 4,
 "depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S2B-1"
-},
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
 "partner": "S2B-2"
 },
 {
-"along": 171.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S2B-2"
-},
-{
-"along": 50.0,
+"along": 100,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -4163,7 +4091,7 @@
 "partner": "S2D"
 },
 {
-"along": 412.0,
+"along": 357,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -4175,8 +4103,8 @@
 ],
 "lo": {
 "x": 1579,
-"y": 527,
-"z": 736
+"y": 948,
+"z": 724
 },
 "mod": "S2",
 "rh": true,
@@ -4185,18 +4113,18 @@
 "v": "y"
 },
 {
-"DL": 462,
-"SZ": 221,
+"DL": 457,
+"SZ": 121,
 "code": "S2C-2",
 "g": 16,
 "hi": {
-"x": 2041,
-"y": 748,
-"z": 78
+"x": 2036,
+"y": 1069,
+"z": 66
 },
 "holes": [
 {
-"along": 50.0,
+"along": 61,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -4206,37 +4134,17 @@
 "partner": "S2B-1"
 },
 {
-"along": 171.0,
+"along": 61,
 "d": 4,
 "depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S2B-1"
-},
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
+"edge_coord": 457,
 "into": -1,
 "kind": "EDGE",
 "n_axis_is_u": true,
 "partner": "S2B-2"
 },
 {
-"along": 171.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S2B-2"
-},
-{
-"along": 50.0,
+"along": 135,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -4246,7 +4154,7 @@
 "partner": "S2D"
 },
 {
-"along": 412.0,
+"along": 322,
 "d": 4,
 "depth": 35,
 "edge_coord": 0,
@@ -4258,467 +4166,10 @@
 ],
 "lo": {
 "x": 1579,
-"y": 527,
-"z": 62
+"y": 948,
+"z": 50
 },
 "mod": "S2",
-"rh": true,
-"t": "z",
-"u": "x",
-"v": "y"
-},
-{
-"DL": 690,
-"SZ": 250,
-"code": "S3B-1",
-"g": 16,
-"hi": {
-"x": 1579,
-"y": 1048,
-"z": 752
-},
-"holes": [
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3D",
-"side": "B",
-"u": 640.0,
-"v": 21.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3D",
-"side": "B",
-"u": 345.0,
-"v": 21.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3D",
-"side": "B",
-"u": 50.0,
-"v": 21.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-1",
-"side": "B",
-"u": 8.0,
-"v": 79.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-1",
-"side": "B",
-"u": 8.0,
-"v": 200.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-2",
-"side": "B",
-"u": 682.0,
-"v": 79.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-2",
-"side": "B",
-"u": 682.0,
-"v": 200.0
-}
-],
-"lo": {
-"x": 1563,
-"y": 798,
-"z": 62
-},
-"mod": "S3",
-"rh": false,
-"t": "x",
-"u": "z",
-"v": "y"
-},
-{
-"DL": 690,
-"SZ": 250,
-"code": "S3B-2",
-"g": 16,
-"hi": {
-"x": 2057,
-"y": 1048,
-"z": 752
-},
-"holes": [
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3D",
-"side": "A",
-"u": 640.0,
-"v": 21.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3D",
-"side": "A",
-"u": 345.0,
-"v": 21.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3D",
-"side": "A",
-"u": 50.0,
-"v": 21.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-1",
-"side": "A",
-"u": 8.0,
-"v": 79.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-1",
-"side": "A",
-"u": 8.0,
-"v": 200.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-2",
-"side": "A",
-"u": 682.0,
-"v": 79.0
-},
-{
-"axis_n": "x",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-2",
-"side": "A",
-"u": 682.0,
-"v": 200.0
-}
-],
-"lo": {
-"x": 2041,
-"y": 798,
-"z": 62
-},
-"mod": "S3",
-"rh": false,
-"t": "x",
-"u": "z",
-"v": "y"
-},
-{
-"DL": 690,
-"SZ": 462,
-"code": "S3D",
-"g": 16,
-"hi": {
-"x": 2041,
-"y": 827,
-"z": 752
-},
-"holes": [
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3B-1"
-},
-{
-"along": 345.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3B-1"
-},
-{
-"along": 640.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3B-1"
-},
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3B-2"
-},
-{
-"along": 345.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3B-2"
-},
-{
-"along": 640.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3B-2"
-},
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-1",
-"side": "B",
-"u": 682.0,
-"v": 50.0
-},
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-1",
-"side": "B",
-"u": 682.0,
-"v": 412.0
-},
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-2",
-"side": "B",
-"u": 8.0,
-"v": 50.0
-},
-{
-"axis_n": "y",
-"d": 5,
-"kind": "FACE",
-"partner": "S3C-2",
-"side": "B",
-"u": 8.0,
-"v": 412.0
-}
-],
-"lo": {
-"x": 1579,
-"y": 811,
-"z": 62
-},
-"mod": "S3",
-"rh": true,
-"t": "y",
-"u": "z",
-"v": "x"
-},
-{
-"DL": 462,
-"SZ": 221,
-"code": "S3C-1",
-"g": 16,
-"hi": {
-"x": 2041,
-"y": 1048,
-"z": 752
-},
-"holes": [
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S3B-1"
-},
-{
-"along": 171.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S3B-1"
-},
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S3B-2"
-},
-{
-"along": 171.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S3B-2"
-},
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3D"
-},
-{
-"along": 412.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3D"
-}
-],
-"lo": {
-"x": 1579,
-"y": 827,
-"z": 736
-},
-"mod": "S3",
-"rh": true,
-"t": "z",
-"u": "x",
-"v": "y"
-},
-{
-"DL": 462,
-"SZ": 221,
-"code": "S3C-2",
-"g": 16,
-"hi": {
-"x": 2041,
-"y": 1048,
-"z": 78
-},
-"holes": [
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S3B-1"
-},
-{
-"along": 171.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S3B-1"
-},
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S3B-2"
-},
-{
-"along": 171.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 462,
-"into": -1,
-"kind": "EDGE",
-"n_axis_is_u": true,
-"partner": "S3B-2"
-},
-{
-"along": 50.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3D"
-},
-{
-"along": 412.0,
-"d": 4,
-"depth": 35,
-"edge_coord": 0,
-"into": 1,
-"kind": "EDGE",
-"n_axis_is_u": false,
-"partner": "S3D"
-}
-],
-"lo": {
-"x": 1579,
-"y": 827,
-"z": 62
-},
-"mod": "S3",
 "rh": true,
 "t": "z",
 "u": "x",
