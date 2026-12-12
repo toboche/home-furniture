@@ -347,3 +347,15 @@ Sekcja B audytu v3 (bramki w kalkulatorze meble.pl) jest w `zamowienie.md`; Sekc
 - Decyzja użytkownika: okleić dolne krawędzie formatek stojących na podłodze (ochrona przed wodą z pralki): L1B1, L1B2, KB1, PB1 (krawędź 4), L1T (4), PT1 (2) w numeracji kalkulatora. Wcześniej bez okleiny.
 - Użytkownik chciał 1,0 mm; w kalkulatorze centrum.meble.pl okleina 1,0 mm bezspoinowa wyłącza szablon „Wręgowanie i nawierty” (te formatki mają CNC), a przy „różnymi obrzeżami” są tylko 0,8 i 2,0 mm. Przyjęte: ABS 0,8 mm (jak dolne krawędzie w garderobie, sprawdzone w tym samym rozkroju). Wymiary i nawierty bez zmian.
 - Zamówienie `21825702` zaktualizowane i zastąpione przez **rozkrój `21850722`** (`https://centrum.meble.pl/rozkroj,r21850722`, ważny do `20.01.2027 r.`), a następnie **ZŁOŻONE I OPŁACONE (2026-11-22 21:50, zam. `86253/26`)** **wraz z odpadami** (`Odbiór reszt +5,00 PLN`): rozkrój `5 922,99 PLN` + odpady `5,00 PLN` + odbiór osobisty Kraków `150,00 PLN` = **`6 077,99 PLN` brutto** (`4 941,46 PLN` netto), termin odbioru: **`17.12.2026`**. Niezależny live audyt DOM + SVG + `Drukuj` potwierdził **100% zgodności (`85/85` formatek, `620/620` otworów, `6/6` dolnych krawędzi pralni, `0` rozbieżności)**. Szczegóły: `wspolne/zamowienia/2026-11-22_centrum-meble_pralnia-garderoba_21825702.md` (sekcja 8: `WPROWADZONA I OPŁACONA`).
+
+## 2026-12-12 – lista zakupów okuć, wentylacji, narzędzi i druku 3D (`OKUCIA-01`)
+- Przygotowano i wpisano do centralnego rejestru pełną listę brakujących okuć, wentylacji, zamocowań i narzędzi dla pralni (`status: do kupienia`): `../wspolne/zamowienia/2026-12-12_allegro-ikea-katowice_pr-gd-ku-pp_okucia-materialy-narzedzia.md`.
+- Najważniejsze ustalenia zakupowe i warsztatowe dla `PR`:
+  - bez zapasowych okuć (zapasowe fronty `PR-F8` i `PR-F10` wyłączone z zakupów);
+  - prowadniki Blum w pilotach CNC `Ø3 × 12 mm` przykręcane wkrętami `Ø4,0 × 16 mm` (nie `Ø3,5 × 15`);
+  - kątowniki `25 × 25` i `40 × 40` przy `PR-KT1A`/`PR-KT1B`/`PR-KT1C` oraz `PR-F6` obowiązkowo ze stali ocynkowanej magnetycznej (pod magnesy `Ø10 × 3 mm`);
+  - uchwyty `GUBBARP 116 mm biały` (`4 op. = 8 szt.`) kupowane stacjonarnie w `IKEA Katowice`;
+  - wiercenie w pustaku za `PR-PB2`/`PR-PB3` bez udaru wiertłem `Bosch CYL-9 Ø8` + kotwy `Fischer DuoPower 8 × 65` z wkrętami `6 × 80 mm`;
+  - druk 3D własny (`Devil Design PET-G Beżowy` na teksturowanej blasze `PEI`): klocek podporowy `70 × 205 × 23,0 mm` pod `PR-PP1`, `3` języczki do wyciągania `PR-KT1A`/`PR-KT1B`/`PR-KT1C`, szablon kołków `Ø8` na łożysku `608ZZ` (Wariant B `PR-KP1`/`PR-KP2`/`PR-KP3`), szablon `96 mm` pod uchwyty, podkładki ścienne `5,0 mm` (`PR-NWT`) i `3,0 mm` (`PR-L1T`/`PR-L2T`, `PR-PB2`/`PR-PB3`) oraz kliny poziomujące `1–3 mm`;
+  - potwierdzone jako `posiadane` (nie kupować): kratka wentylacyjna (`Ø123 → Ø125`), klej `Wikol`, `Mamut`, biały akryl, silikon bezbarwny, gniazda/puszki/pierścień `Ø60`/`Simet W40`/`Wago`, otwornica `Ø68` (`PR-L1B2`), brzeszczoty Bosch do drewna/płyty, pralka/suszarka/kuweta.
+

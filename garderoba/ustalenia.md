@@ -306,3 +306,15 @@ USTALENIA Z KALKULATORA:
 - Uwaga przy zakupie okuć: dobrać łączniki narożne i zaślepki w kolorze kaszmir / szarobeżowym (w `komponenty.md` nadal widnieją „białe”).
 - Pełny manifest i historia audytu: `wspolne/zamowienia/2026-11-22_centrum-meble_pralnia-garderoba_21825702.md` (rejestr wszystkich zamówień: `wspolne/zamowienia/README.md`, instrukcja kalkulatora: `wspolne/centrum_meble.md`).
 - **Aktualizacja 2026-11-22 (`21825702 → 21850722`, ZŁOŻONE I OPŁACONE — zam. `86253/26`):** po dodaniu okleiny `ABS 0,8 mm` na dolnych krawędziach 6 formatek pralni (sekcja 8 manifestu; **wszystkie `38/38` pozycji garderoby i ich otwory bez żadnych zmian**) rozkrój przeliczono na **`21850722`** (`https://centrum.meble.pl/rozkroj,r21850722`, ważny do `20.01.2027 r.`), zweryfikowano niezależnym live audytem `100%` (`85/85` formatek, `620/620` otworów, `0` rozbieżności) i **opłacono wraz z odpadami** (`Odbiór reszt +5,00 PLN`): łącznie **`6 077,99 PLN` brutto** (`4 941,46 PLN` netto; rozkrój `5 922,99` + odpady `5,00` + odbiór osobisty Kraków `150,00`), termin odbioru: **`17.12.2026`**.
+
+## 2026-12-12 – lista zakupów okuć, wentylacji, narzędzi i druku 3D (`OKUCIA-01`)
+- Przygotowano i wpisano do centralnego rejestru pełną listę brakujących okuć, akcesoriów i narzędzi dla garderoby (`status: do kupienia`): `../wspolne/zamowienia/2026-12-12_allegro-ikea-katowice_pr-gd-ku-pp_okucia-materialy-narzedzia.md`.
+- Najważniejsze ustalenia zakupowe i korekty względem `komponenty.md`:
+  - do drzwi wpuszczanych `GD-F1` i `GD-F2` zamiast krótkich `956.1004` zamówione są **długie `TIP-ON` z magnesem `956A1004 + 956A1201`** (`2 kpl.`, zgodnie z katalogiem Blum);
+  - prowadniki `173H7100` w pilotach CNC `Ø3 × 12 mm` przykręcane wkrętami `Ø4,0 × 16 mm` (nie `Ø3,5 × 15`);
+  - potwierdzone okucia szuflad `GD-SZ1`/`GD-SZ2`: `MOVENTO 760H5000S` + `760H6000S`, `2 kpl.` jednostek `T60L7340` (`L1`, `0–20 kg`), `1×` wałek `T60.1125W` (`267 + 609 = 876 mm`), sprzęgła `T51.7601`;
+  - kątowniki meblowe komandorek (`55 szt.`) oraz zaślepki `14 mm` (`6 szt.`) dobrane w kolorze `U702 Kaszmir`; akryl malarski `Soudal Beżowy`;
+  - drążki `Ø25 mm` (`876 + 534 + 534 mm`) z puli `2 × 1,5 m` (`Allegro Smart!` lub `Castorama/LM Katowice`);
+  - druk 3D własny (`Devil Design PET-G Beżowy`): wzornik `Blum T65.1000.02` do `MOVENTO`, szczelinomierze `2,0 / 2,5 mm`, podkładki ścienne `3,0 mm`, płaskie ślizgacze `2,0 mm`;
+  - potwierdzone jako `posiadane` (nie kupować): kratka wentylacyjna do `GD-GLB1`, gniazdo/puszka/pierścień `Ø60`/`Simet W40`/`Wago`, otwornica `Ø68` (`GD-LB2`), `Mamut`, silikon bezbarwny.
+
