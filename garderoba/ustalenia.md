@@ -312,9 +312,9 @@ USTALENIA Z KALKULATORA:
 - Najważniejsze ustalenia zakupowe i korekty względem `komponenty.md`:
   - do drzwi wpuszczanych `GD-F1` i `GD-F2` zamiast krótkich `956.1004` zamówione są **długie `TIP-ON` z magnesem `956A1004 + 956A1201`** (`2 kpl.`, zgodnie z katalogiem Blum);
   - prowadniki `173H7100` w pilotach CNC `Ø3 × 12 mm` przykręcane wkrętami `Ø4,0 × 16 mm` (nie `Ø3,5 × 15`);
-  - potwierdzone okucia szuflad `GD-SZ1`/`GD-SZ2`: `MOVENTO 760H5000S` + `760H6000S`, `2 kpl.` jednostek `T60L7340` (`L1`, `0–20 kg`), `1×` wałek `T60.1125W` (`267 + 609 = 876 mm`), sprzęgła `T51.7601`;
+  - potwierdzone okucia szuflad `GD-SZ1`/`GD-SZ2`: `MOVENTO 760H5000S` + `760H6000S`, `2 kpl.` jednostek `T60L7340` (`L1`, `0–20 kg`), `1×` wałek `T60.1125W` (`267 + 609 = 876 mm`), **`2 pary` sprzęgieł `T51.7601L` + `T51.7601R` (`L + P`)** oraz **podkładki poszerzane `M4 DIN 9021`** pod wkręty `4,0 × 30 mm` w otworach regulacyjnych `Ø6–8 mm` czół szuflad do frontów `GD-F3` i `GD-F4`;
   - kątowniki meblowe komandorek (`55 szt.`) oraz zaślepki `14 mm` (`6 szt.`) dobrane w kolorze `U702 Kaszmir`; akryl malarski `Soudal Beżowy`;
-  - drążki `Ø25 mm` (`876 + 534 + 534 mm`) z puli `2 × 1,5 m` (`Allegro Smart!` lub `Castorama/LM Katowice`);
-  - druk 3D własny (`Devil Design PET-G Beżowy`): wzornik `Blum T65.1000.02` do `MOVENTO`, szczelinomierze `2,0 / 2,5 mm`, podkładki ścienne `3,0 mm`, płaskie ślizgacze `2,0 mm`;
-  - potwierdzone jako `posiadane` (nie kupować): kratka wentylacyjna do `GD-GLB1`, gniazdo/puszka/pierścień `Ø60`/`Simet W40`/`Wago`, otwornica `Ø68` (`GD-LB2`), `Mamut`, silikon bezbarwny.
+  - drążki `Ø25 mm` (`876 + 534 + 534 mm`) z puli `2 × 1,5 m` (`Allegro Smart!`);
+  - druk 3D własny (`Devil Design PET-G Beżowy`): wzornik `Blum T65.1000.02` do `MOVENTO`, szczelinomierze `2,0 / 2,5 mm`, **podkładki ścienne `5,0 mm` (`ODS = 5 mm`, plus kilka `4 / 6 mm` na krzywiznę tynku)**, płaskie ślizgacze `2,0 mm`;
+  - potwierdzone jako `posiadane` (nie kupować): kratka wentylacyjna do `GD-GLB1`, gniazdo/puszka/pierścień `Ø60`/`Simet W40`/`Wago`, otwornica `Ø68` (`GD-LB2`), `Mamut`, silikon bezbarwny, zestaw bitów (`HEX 4 mm`, `TX20`, `PZ2`, `PZ3`), tarcze do cięcia metalu do szlifierki kątowej.
 

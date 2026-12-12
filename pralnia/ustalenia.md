@@ -351,11 +351,10 @@ Sekcja B audytu v3 (bramki w kalkulatorze meble.pl) jest w `zamowienie.md`; Sekc
 ## 2026-12-12 – lista zakupów okuć, wentylacji, narzędzi i druku 3D (`OKUCIA-01`)
 - Przygotowano i wpisano do centralnego rejestru pełną listę brakujących okuć, wentylacji, zamocowań i narzędzi dla pralni (`status: do kupienia`): `../wspolne/zamowienia/2026-12-12_allegro-ikea-katowice_pr-gd-ku-pp_okucia-materialy-narzedzia.md`.
 - Najważniejsze ustalenia zakupowe i warsztatowe dla `PR`:
-  - bez zapasowych okuć (zapasowe fronty `PR-F8` i `PR-F10` wyłączone z zakupów);
-  - prowadniki Blum w pilotach CNC `Ø3 × 12 mm` przykręcane wkrętami `Ø4,0 × 16 mm` (nie `Ø3,5 × 15`);
+  - zawiasy `13× Blum 71B3590` (`INSERTA`) łączone z **prowadnikami mimośrodowymi `13× Blum 173H7100`** (zamiast fasolkowych `173L6100`), a prowadniki w pilotach CNC `Ø3 × 12 mm` przykręcane wkrętami `Ø4,0 × 16 mm` (nie `Ø3,5 × 15`);
   - kątowniki `25 × 25` i `40 × 40` przy `PR-KT1A`/`PR-KT1B`/`PR-KT1C` oraz `PR-F6` obowiązkowo ze stali ocynkowanej magnetycznej (pod magnesy `Ø10 × 3 mm`);
   - uchwyty `GUBBARP 116 mm biały` (`4 op. = 8 szt.`) kupowane stacjonarnie w `IKEA Katowice`;
   - wiercenie w pustaku za `PR-PB2`/`PR-PB3` bez udaru wiertłem `Bosch CYL-9 Ø8` + kotwy `Fischer DuoPower 8 × 65` z wkrętami `6 × 80 mm`;
   - druk 3D własny (`Devil Design PET-G Beżowy` na teksturowanej blasze `PEI`): klocek podporowy `70 × 205 × 23,0 mm` pod `PR-PP1`, `3` języczki do wyciągania `PR-KT1A`/`PR-KT1B`/`PR-KT1C`, szablon kołków `Ø8` na łożysku `608ZZ` (Wariant B `PR-KP1`/`PR-KP2`/`PR-KP3`), szablon `96 mm` pod uchwyty, podkładki ścienne `5,0 mm` (`PR-NWT`) i `3,0 mm` (`PR-L1T`/`PR-L2T`, `PR-PB2`/`PR-PB3`) oraz kliny poziomujące `1–3 mm`;
-  - potwierdzone jako `posiadane` (nie kupować): kratka wentylacyjna (`Ø123 → Ø125`), klej `Wikol`, `Mamut`, biały akryl, silikon bezbarwny, gniazda/puszki/pierścień `Ø60`/`Simet W40`/`Wago`, otwornica `Ø68` (`PR-L1B2`), brzeszczoty Bosch do drewna/płyty, pralka/suszarka/kuweta.
+  - potwierdzone jako `posiadane` (nie kupować): kratka wentylacyjna (`Ø123 → Ø125`), klej `Wikol`, `Mamut`, biały akryl, silikon bezbarwny, gniazda/puszki/pierścień `Ø60`/`Simet W40`/`Wago`, otwornica `Ø68` (`PR-L1B2`), brzeszczoty Bosch do drewna/płyty, zestaw bitów (`HEX 4 mm`, `TX20`, `PZ2`, `PZ3`), tarcze do cięcia metalu do szlifierki kątowej, pralka/suszarka/kuweta.
 
