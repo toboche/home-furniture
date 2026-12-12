@@ -18,7 +18,7 @@ Powiązane dokumenty:
 | **Podstawa w repozytorium** | Gałąź `main`, commit `073b9c8` (po opłaceniu płyt `PR + GD` w `21850722`, opłaceniu płyt `KU` w `21928081` oraz po audytach `kuchnia/audyt/v9.md` i `przedpokoj/audyt/v2.md`) |
 | **Zakres pomieszczeń** | **`PR` (`100%` montażowe)**, **`GD` (`100%` montażowe)**, **`KU` (`100%` montażowe)**, **`PP` (wspólne większe paczki + część okuć Blum/Häfele z wyprzedzeniem)** |
 | **Kanały zakupu** | `Allegro Smart!` (7 koszyków pogrupowanych po sprzedawcach `≥ 45 PLN`), `IKEA Katowice` (`al. Roździeńskiego 95`), `Castorama / Leroy Merlin Katowice` (`al. Roździeńskiego 198 / 188B`), opcjonalnie `Lidl` (`Parkside`) |
-| **Orientacyjna wartość puli `do kupienia`** | **`~2 450–2 600 PLN`** *(zależnie od wariantu otwornic oraz podziału drobnicy między Allegro a Castoramę)* |
+| **Orientacyjna wartość puli `do kupienia`** | **`~2 330–2 480 PLN`** *(zależnie od wariantu otwornic oraz podziału drobnicy między Allegro a Castoramę)* |
 | **Tryb składania** | Użytkownik składa zamówienia samodzielnie krok po kroku wg poniższych koszyków *(automatyczne dodawanie przez przeglądarkę zablokowane przez antybota `DataDome`)* |
 
 ### Zasady przyjęte z użytkownikiem
@@ -66,7 +66,7 @@ Powiązane dokumenty:
 
 ### `KU` — Kuchnia (`kuchnia/` — `100%` pokrycia montażowego, płyty `21928081` w realizacji)
 - **`do kupienia` (`Allegro Smart!` / `IKEA` / `Castorama`):**
-  - Front `KU-F1` i korpusy (Koszyk 1B, 1D, 1E, 1F): `3× Blum 70T3550.TL` + `3× 173H7100`, `1 kpl.` krótki `TIP-ON 956.1004 + 956.1201`, `4×` trzpień `Minifix B24` + `4×` puszka `Minifix 15/18` + `4×` kołek `Ø8×30` + `28×` konfirmat `7×50`, `16×` podpórka płaska `K-LINE Ø5` z otworem na wkręt (`KU-SOD` bez wkrętów, pozostałe `12` wkręcane), `2×` krótki `PUSH TO OPEN` (`≤ 47 mm`) + `1×` linka `20 cm` (`KU-WSZ`).
+  - Front `KU-F1` i korpusy (Koszyk 1A, 1B, 1D, 1E, 1F): `3× Blum 70T3550.TL` (Koszyk 1A), `3× 173H7100` (Koszyk 1B), `1 kpl.` krótki `TIP-ON 956.1004 + 956.1201`, `4×` trzpień `Minifix B24` + `4×` puszka `Minifix 15/18` + `4×` kołek `Ø8×30` + `28×` konfirmat `7×50`, `16×` podpórka płaska `K-LINE Ø5` z otworem na wkręt (`KU-SOD` bez wkrętów, pozostałe `12` wkręcane), `2×` krótki `PUSH TO OPEN` (`≤ 47 mm`) + `1×` linka `20 cm` (`KU-WSZ`).
   - LED (Koszyk 2): `5×` profil `MasterLED` czarny wpuszczany `1 m` `12 mm` (z kloszem i `2` zaślepkami w komplecie) + `2×` złączka kątowa `90° COB CCT 3-PIN 10 mm`.
   - Wygłuszenie okapu i izolacja (Koszyk 3): `10–12 szt.` `Bitmat AB-2 2 mm`, `2 szt.` `Bitmat K6s 6 mm`, `1 rolka` taśma mikroguma `EPDM 4×30 mm`, **`1 arkusz` lita płyta gumowa `EPDM KKM SEALS 3,0 mm, 65 ShA`** (dystanse boczne okapu `KU9-05`), `1 szt.` taśma samowulkanizująca `PIB Scapa 2501`, `1 szt.` `IPA 99,9%`.
   - Kanał okapu `spiro Ø150` (Koszyk 4 / `Castorama`): `2×` kolano `15° Ø150 WALTER` + `1×` mufa `Ø150 WALTER` (`FirmaWalter`), `1 m` rury `spiro Ø150`, `1×` kolano `90° Ø150` z uszczelką, `1×` redukcja mimośrodowa `150/125`, **taśma perforowana stalowa `17×0,6 mm`** (mocowanie pionu do `KU-SOT` przy `16,5 mm` luzu wg `KU9-04`), taśma alu zbrojona.
@@ -76,16 +76,15 @@ Powiązane dokumenty:
 - **`posiadane`:** okap `Ciarko DUO 55`, taśma LED `PAUTIX COB CCT 24V 10 mm` + zasilacz/sterownik, szuflady `IKEA MAXIMERA` *(sprawdzić w domu obecność mocowań frontu `MAXIMERA`)*, kotwa chemiczna z dyszami, `Wikol`, `Mamut`, silikon, wałek dociskowy, frezarka + frez prosty, szlifierka kątowa, nożyce do blachy, `Wago`.
 
 ### `PP` — Przedpokój (`przedpokoj/` — projekt przed `audyt/v2`, płyty jeszcze niezamówione)
-- **`do kupienia` teraz z wyprzedzeniem (wspólne koszyki `1A–1F`, `5`):**
-  - `8× Blum 70T3590.TL` (`PP-F2`: `4`, `PP-F3`: `2`, `PP-F5`: `2` — Koszyk 1A u `Oficjalny sklep Blum`).
-  - `12×` prowadnik `Blum 173H7100` (`0 mm`) + `1×` wałek `T60.1125W` (`217 + 257 + 257 = 731 mm ≤ 1125 mm` — wystarcza `1 szt.` zamiast `3` wpisanych w `przedpokoj/komponenty.md`!) — Koszyk 1B.
+- **`do kupienia` teraz z wyprzedzeniem (wspólne koszyki `1B`, `1D`, `1E`, `1F`, `5`):**
+  - `1×` wałek `T60.1125W` (`217 + 257 + 257 = 731 mm ≤ 1125 mm` — wystarcza `1 szt.` zamiast `3` wpisanych w `przedpokoj/komponenty.md`!) — Koszyk 1B.
   - Z puli hurtowej (Koszyk 1D): `77×` trzpień `Minifix B24`, `29×` puszka `Minifix 15/18`, `73×` konfirmat `7×50`, `52×` kołek `Ø8×30`, `4×` komandorek `Kaszmir` (`PP-NS`).
   - `TIP-ON` drzwi (Koszyk 1E): `2 kpl.` długi `956A1004 + 956A1201` (`PP-F2`, `PP-F4`), `2 kpl.` krótki `956.1004 + 956.1201` (`PP-F3`, `PP-F5`).
   - Szuflady `PP-SS`, `PP-S1`, `PP-S2` (Koszyk 1F): `3 kpl.` `Blum T60L7340` (`L1`, `0–20 kg`, `NL 350–750 mm`; patrz uwaga katalogowa w sekcji 5!) + sprzęgła `T51.7601` (sprawdzić komplet z `766H7000S`) + drążek `Ø25 mm` `524 mm` z drugiej rury `1,5 m` i `2` rozetki.
   - Wkręty i kołki (Koszyk 5): `Ø4,0×16`, `Ø3,5×16`, `Ø4,0×30`, `~12×` `Fischer DuoPower 8×65` *(przed wierceniem w ściance łazienki zmierzyć grubość w `PP-D2`!)*, akryl beżowy.
 - **`druk 3D własny` (`PETG Beżowy`):** wzornik `Blum T65.1000.02`, podkładki ścienne `2–8 mm`, płaskie ślizgacze `2,0 mm`.
 - **`posiadane`:** robot `MOVA Mobius 60`, kratka wentylacyjna `60×250 mm` (`PP-SDBL`), pierścień dystansowy + `Simet W40` + otwornica `Ø68` (`PP-F6`), gniazdko IP44 / elektryka / `Wago`, `Mamut`, `Wikol`, silikon.
-- **`odroczone (etap płyt PP)` (tabela 6C):** `4× Blum 70T7590.TL` + `4×` ogranicznik (`70T7553` `110°` lub `70T7553.09` `92°` wg `PP2-02`), `3 kpl. MOVENTO 766H7000S` (`NL=700`, `60 kg`), `~50–100 szt.` puszki `Minifix 15/16 mm` (`262.26.031`) + zaślepki `Ø17 mm`, komplet materiałów tacy `MOVA` (`Amix DB/53 BLOK 600`, profile `40×30×3` i `30×3`, blacha `1,5 mm`, śruby `M4×10` niskie, nity stożkowe `Ø4`, odbojniki), uszczelka szczotkowa `4–5 mm` (`530 mm`), dławik `Ø12` + klips, poduszka siedziska `520×683×30`.
+- **`odroczone (etap płyt PP)` (tabela 6C):** `8× Blum 70T3590.TL` (`PP-F2`, `PP-F3`, `PP-F5`), `4× Blum 70T7590.TL` + `4×` ogranicznik (`70T7553` `110°` lub `70T7553.09` `92°` wg `PP2-02`), `12×` prowadnik `Blum 173H7100` (`0 mm`), `3 kpl. MOVENTO 766H7000S` (`NL=700`, `60 kg`), `~50–100 szt.` puszki `Minifix 15/16 mm` (`262.26.031`) + zaślepki `Ø17 mm`, komplet materiałów tacy `MOVA` (`Amix DB/53 BLOK 600`, profile `40×30×3` i `30×3`, blacha `1,5 mm`, śruby `M4×10` niskie, nity stożkowe `Ø4`, odbojniki), uszczelka szczotkowa `4–5 mm` (`530 mm`), dławik `Ø12` + klips, poduszka siedziska `520×683×30`.
 
 ---
 
@@ -145,23 +144,22 @@ Powiązane dokumenty:
 
 ### 6A. Zakupy na `Allegro Smart!` (7 pogrupowanych koszyków)
 
-#### Koszyk 1A — `Oficjalny sklep Blum` (`Smart!`, suma bazowa `120,48 PLN ≥ 45 PLN`)
+#### Koszyk 1A — `Oficjalny sklep Blum` (`Smart!`, suma `~62,08 PLN ≥ 45 PLN`)
 | Lp. | Produkt i zastosowanie | Pokoje | Ilość | Cena orient. | Status | Link |
 |---|---|---|---:|---:|---|---|
 | 1A.1 | **Blum `79B9590`** zawias równoległy `95°` CLIP top BLUMOTION `INSERTA` (`PR-F5 ↔ PR-F6`) | `PR` | `2 szt.` | `41,92 PLN` | `do kupienia` | [Blum 79B9590 INSERTA](https://allegro.pl/produkt/zawias-meblowy-wpuszczany-blum-1-x-1-mm-c45a2748-854e-4d2e-8851-faca09f0a6a2) |
-| 1A.2 | **Blum `70T3590.TL`** zawias `110°` nakładany **bez sprężyny** `INSERTA` (`PP-F2`: `4`, `PP-F3`: `2`, `PP-F5`: `2`) | `PP` | `8 szt.` | `78,56 PLN` | `do kupienia` | [Blum 70T3590.TL INSERTA](https://allegro.pl/produkt/blum-70t3590-tl-clip-top-zawias-110-nakladany-ins-8e3ce88c-7341-46c8-aef6-62a6d613ab31) |
+| 1A.2 | **Blum `70T3550.TL`** zawias `110°` nakładany **bez sprężyny** na wkręty (`KU-F1`; kliknąć przez „Wszystkie przedmioty sprzedającego” u `Oficjalnego sklepu Blum` po `~6,72 PLN/szt.`, by przekroczyć `45 PLN Smart!` bez zawiasów `PP`; link zapasowy u `MEBLOART_EU` `6,38 PLN/szt.` obok) | `KU` | `3 szt.` | `~20,16 PLN` | `do kupienia` | [Blum 70T3550.TL (zapas. MEBLOART_EU)](https://allegro.pl/produkt/zawias-blum-clip-top-70t3550-tl-110-nakladany-986f6c86-a5d4-4321-b1c7-73235656eb14) |
 
-*(Wskazówka: przed zamknięciem Koszyka 1A wpisz w „Wszystkie przedmioty sprzedającego” `70T7590` i `70T7553` — jeśli są na stanie, możesz od razu dorzucić `4×` dla `PP-F4`).*
+*(Alternatywa: jeśli wolisz zostawić `70T3550.TL` w Koszyku 1B u `MEBLOART_EU`, dobierz w `1A` u `Oficjalnego sklepu Blum` np. `2×` prowadnik `173H7130` po `~3,32 PLN` = `48,56 PLN`.)*
 
-#### Koszyk 1B — `MEBLOART_EU` (`Smart!`, suma `~192 PLN ≥ 45 PLN`)
+#### Koszyk 1B — `MEBLOART_EU` (`Smart!`, suma `~134,49 PLN ≥ 45 PLN`)
 | Lp. | Produkt i zastosowanie | Pokoje | Ilość | Cena orient. | Status | Link |
 |---|---|---|---:|---:|---|---|
 | 1B.1 | **Blum `70T3790.TL`** zawias `110°` wpuszczany **bez sprężyny** `INSERTA` (`GD-F1`, `GD-F2`) | `GD` | `4 szt.` | `44,24 PLN` | `do kupienia` | [Blum 70T3790.TL](https://allegro.pl/oferta/blum-70t3790-clip-top-zawias-110-wpuszczany-12379174557) |
-| 1B.2 | **Blum `70T3550.TL`** zawias `110°` nakładany **bez sprężyny** na wkręty (`KU-F1`) | `KU` | `3 szt.` | `19,14 PLN` | `do kupienia` | [Blum 70T3550.TL](https://allegro.pl/produkt/zawias-blum-clip-top-70t3550-tl-110-nakladany-986f6c86-a5d4-4321-b1c7-73235656eb14) |
-| 1B.3 | **Blum `70T3553`** ogranicznik kąta otwarcia `86°` (`9 PR + 4 GD`) | `PR`, `GD` | `13 szt.` | `27,17 PLN` | `do kupienia` | [Blum 70T3553 86°](https://allegro.pl/produkt/blum-ogranicznik-kata-otwarcia-86-70t3553-761a9840-be1a-452b-a64a-93ff8aaae0e6) |
-| 1B.4 | **Blum `T60.1125W`** wałek synchronizacji `1125 mm` (`1× GD` + `1× PP`) | `GD`, `PP` | `2 szt.` | `35,30 PLN` | `do kupienia` | [Blum T60.1125W](https://allegro.pl/oferta/blum-t60-1125w-tip-on-reling-synchronizacji-szary-17737355009) |
-| 1B.5 | **Blum `173H7130`** prowadnik `3 mm` z mimośrodem na wkręty (`PR-F6`; kliknąć u `MEBLOART_EU` lub link bezpośredni `do_mebli`) | `PR` | `2 szt.` | `~6,64 PLN` | `do kupienia` | [Blum 173H7130 3 mm](https://allegro.pl/produkt/prowadnik-krzyzakowy-z-regulacja-mimosrodowa-blum-173h7130-3mm-869c0b27-882f-4547-bfac-c243c7ef00f6) |
-| 1B.6 | **Blum `173H7100`** prowadnik `0 mm` z mimośrodem na wkręty (`4 GD + 3 KU + 12 PP = 19 szt.`; kliknąć `20 szt.` u `MEBLOART_EU` po `~3,02 PLN` lub `2 op. × 10 szt.` w linku obok) | `GD`, `KU`, `PP` | `20 szt.` | `~49–60 PLN` | `do kupienia` | [Blum 173H7100 10 szt.](https://allegro.pl/oferta/clip-prowadnik-0-mm-stalowy-wkrety-spax-12782774862) |
+| 1B.2 | **Blum `70T3553`** ogranicznik kąta otwarcia `86°` (`9 PR + 4 GD`) | `PR`, `GD` | `13 szt.` | `27,17 PLN` | `do kupienia` | [Blum 70T3553 86°](https://allegro.pl/produkt/blum-ogranicznik-kata-otwarcia-86-70t3553-761a9840-be1a-452b-a64a-93ff8aaae0e6) |
+| 1B.3 | **Blum `T60.1125W`** wałek synchronizacji `1125 mm` (`1× GD` + `1× PP`) | `GD`, `PP` | `2 szt.` | `35,30 PLN` | `do kupienia` | [Blum T60.1125W](https://allegro.pl/oferta/blum-t60-1125w-tip-on-reling-synchronizacji-szary-17737355009) |
+| 1B.4 | **Blum `173H7130`** prowadnik `3 mm` z mimośrodem na wkręty (`PR-F6`; kliknąć u `MEBLOART_EU` po `~3,32 PLN` lub link bezpośredni `do_mebli`) | `PR` | `2 szt.` | `~6,64 PLN` | `do kupienia` | [Blum 173H7130 3 mm](https://allegro.pl/produkt/prowadnik-krzyzakowy-z-regulacja-mimosrodowa-blum-173h7130-3mm-869c0b27-882f-4547-bfac-c243c7ef00f6) |
+| 1B.5 | **Blum `173H7100`** prowadnik `0 mm` z mimośrodem na wkręty (`4 GD + 3 KU = 7 szt.`, kliknąć `7 szt.` na sztuki u `MEBLOART_EU` po `~3,02 PLN`; alternatywnie `1 op. 10 szt.` za `24,50 PLN` z linku obok; `12 szt.` do `PP` odroczone do tabeli `6C`) | `GD`, `KU` | `7 szt.` *(lub `10`)* | `~21,14–24,50 PLN` | `do kupienia` | [Blum 173H7100 10 szt.](https://allegro.pl/oferta/clip-prowadnik-0-mm-stalowy-wkrety-spax-12782774862) |
 
 #### Koszyk 1C — `fajneceny` (`Smart!`, suma `~279 PLN ≥ 45 PLN`)
 | Lp. | Produkt i zastosowanie | Pokoje | Ilość | Cena orient. | Status | Link |
@@ -280,15 +278,17 @@ Powiązane dokumenty:
 ---
 
 ### 6C. Pozycje wyłącznie dla `PP` (`status: odroczone (etap płyt PP)`)
-*(Odkładane do wdrożenia `przedpokoj/audyt/v2.md` i zamówienia płyt `PP`; wyjątek: jeśli `70T7590.TL` / `70T7553` lub `MOVENTO 766H7000S` są od ręki u `Oficjalnego sklepu Blum` / `DrewmaxPulawy`, można je dorzucić przy zamawianiu Koszyków 1A/1D).*
+*(Odkładane do wdrożenia `przedpokoj/audyt/v2.md` i zamówienia płyt `PP`; dotyczy to wszystkich zawiasów `PP`, ich prowadników `173H7100`, prowadnic `766H7000S`, puszek `16 mm`, elementów tacy i wykończenia `PP`.)*
 
 | Lp. | Produkt i zastosowanie (`przedpokoj/komponenty.md` + `audyt/v2.md`) | Ilość | Status | Link referencyjny Allegro |
 |---|---|---:|---|---|
-| PP.1 | **Blum `70T7590.TL`** zawias `155°` o zerowym uskoku **bez sprężyny** `INSERTA` (`PP-F4`) + ogranicznik kąta (`70T7553` `110°` lub `70T7553.09` `92°` wg decyzji `PP2-02`) | `4 kpl.` | `odroczone (etap płyt PP)` | [Ogranicznik Blum 70T7553 110°](https://allegro.pl/produkt/ogranicznik-1-x-1-cm-3e136017-7325-4a62-83b1-2a92a076ad4d) |
-| PP.2 | **Blum `MOVENTO 766H7000S`** (`NL=700 mm`, `60 kg`, w poniższej ofercie już ze sprzęgłami `T51.7601` w cenie!) | `3 kpl.` | `odroczone (etap płyt PP)` | [Blum MOVENTO 766H7000S 700 mm](https://allegro.pl/produkt/prowadnica-blum-movento-dolnego-montazu-700-mm-5e3f2834-a337-4101-ab2f-39757b9104c4) |
-| PP.3 | **Puszki Häfele `Minifix 15` do płyty `16 mm`** (`262.26.031`, skrzynki `PP-SS`, `PP-S1`, `PP-S2`) + **zaślepki mimośrodów `Ø17 mm`** (`6× kaszmir + 12× W960`) | `48 szt.` (`50–100`) + `18 szt.` | `odroczone (etap płyt PP)` | — |
-| PP.4 | **Wysuwana taca pod stację `MOVA Mobius 60`:** prowadnice `Amix DB/53 BLOK 600` (`1 para`), kątownik `40×30×3` dł. `600` (`2 szt.`), płaskownik `30×3` dł. `468` (`4 szt.`), blacha ocynk `1,5 mm` `470×645` (`1 szt.`), śruby niskie `M4×10` + nakrętki (`12 kpl.`), nity stożkowe `Ø4×8–10` (`24 szt.`), odbojniki (`4 szt.`) | `1 zestaw` | `odroczone (etap płyt PP)` | — |
-| PP.5 | **Wykończenie `PP`:** miękka uszczelka szczotkowa `4–5 mm` (`530 mm` na `PP-SDP-1`), dławik gumowy `Ø12 mm` + klips kabla (`PP-SDBL`), poduszka siedziska na wymiar `520×683×30 mm` (`PP-SZW`) | `1 zestaw` | `odroczone (etap płyt PP)` | — |
+| PP.1 | **Blum `70T3590.TL`** zawias `110°` nakładany **bez sprężyny** `INSERTA` (`PP-F2`: `4`, `PP-F3`: `2`, `PP-F5`: `2`) | `8 szt.` | `odroczone (etap płyt PP)` | [Blum 70T3590.TL INSERTA](https://allegro.pl/produkt/blum-70t3590-tl-clip-top-zawias-110-nakladany-ins-8e3ce88c-7341-46c8-aef6-62a6d613ab31) |
+| PP.2 | **Blum `70T7590.TL`** zawias `155°` o zerowym uskoku **bez sprężyny** `INSERTA` (`PP-F4`) + ogranicznik kąta (`70T7553` `110°` lub `70T7553.09` `92°` wg decyzji `PP2-02`) | `4 kpl.` | `odroczone (etap płyt PP)` | [Ogranicznik Blum 70T7553 110°](https://allegro.pl/produkt/ogranicznik-1-x-1-cm-3e136017-7325-4a62-83b1-2a92a076ad4d) |
+| PP.3 | **Prowadnik `Blum 173H7100`** (`0 mm` z mimośrodem na wkręty `Ø4,0 × 16`, do wszystkich `12` zawiasów `PP`) | `12 szt.` | `odroczone (etap płyt PP)` | [Blum 173H7100 10 szt.](https://allegro.pl/oferta/clip-prowadnik-0-mm-stalowy-wkrety-spax-12782774862) |
+| PP.4 | **Blum `MOVENTO 766H7000S`** (`NL=700 mm`, `60 kg`, w poniższej ofercie już ze sprzęgłami `T51.7601` w cenie!) | `3 kpl.` | `odroczone (etap płyt PP)` | [Blum MOVENTO 766H7000S 700 mm](https://allegro.pl/produkt/prowadnica-blum-movento-dolnego-montazu-700-mm-5e3f2834-a337-4101-ab2f-39757b9104c4) |
+| PP.5 | **Puszki Häfele `Minifix 15` do płyty `16 mm`** (`262.26.031`, skrzynki `PP-SS`, `PP-S1`, `PP-S2`) + **zaślepki mimośrodów `Ø17 mm`** (`6× kaszmir + 12× W960`) | `48 szt.` (`50–100`) + `18 szt.` | `odroczone (etap płyt PP)` | — |
+| PP.6 | **Wysuwana taca pod stację `MOVA Mobius 60`:** prowadnice `Amix DB/53 BLOK 600` (`1 para`), kątownik `40×30×3` dł. `600` (`2 szt.`), płaskownik `30×3` dł. `468` (`4 szt.`), blacha ocynk `1,5 mm` `470×645` (`1 szt.`), śruby niskie `M4×10` + nakrętki (`12 kpl.`), nity stożkowe `Ø4×8–10` (`24 szt.`), odbojniki (`4 szt.`) | `1 zestaw` | `odroczone (etap płyt PP)` | — |
+| PP.7 | **Wykończenie `PP`:** miękka uszczelka szczotkowa `4–5 mm` (`530 mm` na `PP-SDP-1`), dławik gumowy `Ø12 mm` + klips kabla (`PP-SDBL`), poduszka siedziska na wymiar `520×683×30 mm` (`PP-SZW`) | `1 zestaw` | `odroczone (etap płyt PP)` | — |
 
 ---
 
@@ -303,6 +303,6 @@ Powiązane dokumenty:
 | **Kołki bukowe `Ø8 × 30 mm`** | `0` | `0` | `4` | `52–58` | **`56–62 szt.`** | **`100 szt.`** | `+38–44 szt.` |
 | **Trzpień Häfele `Minifix B24`** | `0` | `0` | `4` | `77` | **`81 szt.`** | **`100 szt.`** | `+19 szt.` |
 | **Puszka Häfele `Minifix 15/18`** | `0` | `0` | `4` | `29` | **`33 szt.`** | **`100 szt.`** *(lub `50`)* | `+67 szt.` *(lub `17`)* |
-| **Prowadnik Blum `0 mm` (`173L6100` / `173H7100`)** | `13` (`w 1C`) | `4` | `3` | `12` | **`13 + 19 = 32 szt.`** | **`13 + 20 = 33 szt.`** | `+1 szt.` |
+| **Prowadnik Blum `0 mm` (`173L6100` / `173H7100`)** | `13` (`w 1C`) | `4` | `3` | `0` *(`12 odroczone`)* | **`13 + 7 = 20 szt.`** *(teraz)* | **`13 + 7 = 20 szt.`** *(lub `23` z paczką `10 szt.`)* | `0 szt.` *(lub `+3 szt.`)* |
 | **Wałek synchronizacji `Blum T60.1125W`** | `0` | `876 mm` | `0` | `731 mm` | **`1 607 mm`** (`1 + 1` odcinek) | **`2 × 1 125 mm`** | odpad cięcia |
 | **Drążek `Ø25 mm` chrom + rozety** | `0` | `876 + 534 + 534` | `0` | `524` | **`2 468 mm` + `8 rozet`** | **`2 × 1 500 mm` + `8 rozet`** | odpad cięcia |
