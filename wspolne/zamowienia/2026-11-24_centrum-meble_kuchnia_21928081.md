@@ -13,7 +13,7 @@ Praktyczna instrukcja obsługi kalkulatora `centrum.meble.pl`: `wspolne/centrum_
 | **Numer rozkroju (bazowy)** | **`21928081`** *(sklep nie podał nowego numeru rozkroju po dodaniu usługi ciągłości usłojenia — obowiązuje numer `21928081` z adnotacją, że dział technologiczny sklepu mógł dokonać wewnętrznej modyfikacji rozkroju dla frontów `NrF 16–21`, łącząc je w dwa pasy surowe `NrF16` i `NrF17`, co udokumentował zatwierdzonym rysunkiem [2026-11-26_centrum-meble_kuchnia_21928081_uslojenie_sklep.png](2026-11-26_centrum-meble_kuchnia_21928081_uslojenie_sklep.png))* |
 | **Link do podglądu bazowego rozkroju** | `https://centrum.meble.pl/rozkroj,r21928081` |
 | **Ważność podglądu rozkroju** | do **`22.01.2027 r.`** |
-| **Status** | **`złożone` — OPŁACONE I POTWIERDZONE (`2026-11-29`)** *(w realizacji u dostawcy)* |
+| **Status** | **`dostarczone` (`2026-12-29`)** *(opłacone i potwierdzone `2026-11-29`)* |
 | **Status audytu** | **ZWERYFIKOWANE 100% (`21/21` formatek / `23/23` szt., `173/173` operacji CNC w bazowym `21928081` z odchyłką `0,000000 mm` + audyt wektorowy CAD zatwierdzonego rysunku sklepu `NrF16` / `NrF17` dla `6/6` frontów i `56/56` otworów `MAXIMERA`)** |
 | **Wariant cięcia** | **`PREMIUM`** (dokładność 0,3 mm; zakładka `Standard` niedostępna z uwagi na 19 z 23 szt. z obróbką CNC, a wszystkie 23 szt. mieszczą się na tych samych `1,5` arkusza `PREMIUM`) |
 | **Kwota bazowego rozkroju** | **`1 598,33 PLN` brutto** *(w nocy `2026-11-24` z tymczasowym rabatem `1 502,24 PLN` brutto / `1 221,26 PLN` netto; przed doliczeniem przez sklep usługi ciągłości usłojenia)* |

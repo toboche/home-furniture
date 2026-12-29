@@ -5,7 +5,7 @@ Zawiera stan na dzień **`2026-12-29`**: co zostało już kupione/posiadane, co 
 
 Powiązane dokumenty:
 - Rejestr główny wszystkich zamówień: [wspolne/zamowienia/README.md](README.md)
-- Zamówienia płyt CNC: [21850722 (`PR + GD`, zam. `86253/26` — **`dostarczone` `2026-12-29`**)](2026-11-22_centrum-meble_pralnia-garderoba_21825702.md) oraz [21928081 (`KU` — `złożone`)](2026-11-24_centrum-meble_kuchnia_21928081.md)
+- Zamówienia płyt CNC: [21850722 (`PR + GD`, zam. `86253/26` — **`dostarczone` `2026-12-29`**)](2026-11-22_centrum-meble_pralnia-garderoba_21825702.md) oraz [21928081 (`KU` — **`dostarczone` `2026-12-29`**)](2026-11-24_centrum-meble_kuchnia_21928081.md)
 
 ---
 
@@ -68,7 +68,7 @@ Powiązane dokumenty:
 - **`druk 3D własny` (`PETG Beżowy`):** wzornik `Blum T65.1000.02` do `MOVENTO`, szczelinomierze `2,0` i `2,5 mm`, **podkładki ścienne `5,0 mm` (`ODS = 5 mm`, plus kilka `4 / 6 mm` na krzywiznę tynku)**, płaskie ślizgacze `2,0 mm`.
 - **`posiadane`:** kratka wentylacyjna do `GD-GLB1`, gniazdo/puszka/pierścień `Ø60`/`Simet W40`/`Wago`, otwornica `Ø68` (`GD-LB2`), `Mamut`, silikon bezbarwny, biały akryl, ostre krótkie wiertła z ogranicznikami (w tym `Ø2,5` i `Ø6 mm` pod haki `MOVENTO`), pełny zestaw bitów (`PH2`, `TX20`, `TX30`, `PZ2`, `PZ3`, `HEX 4 mm`), tarcze do metalu.
 
-### `KU` — Kuchnia (`kuchnia/` — `4.6` z własnego druku 3D `PETG` [`0 PLN`], zostają gałki `S.2` po montażu, płyty `21928081` w realizacji)
+### `KU` — Kuchnia (`kuchnia/` — płyty `21928081` dostarczone `2026-12-29`, `4.6` z własnego druku 3D `PETG` [`0 PLN`], zostają gałki `S.2` po montażu)
 - **`dostarczone` (`2026-12-29`, zam. `2026-12-12`–`2026-12-15`, `Allegro Smart!` / Paczkomat i kurier):**
   - Zawiasy i prowadniki `KU-F1` (`1A–1B`, `MEBLOART_EU`): `3× Blum 70T3550.TL` (`1A.2`) + `3× 173H7100` (`1B.5`) *(montaż: `70T3550.TL` wkrętami `Ø3,5 × 15 mm` z `5.5b`, a `173H7100` wkrętami `Ø4,0 × 16 mm` z `5.4`)*.
   - Łączniki korpusów, podpórki półek i odbojniki (`Koszyk 1D`, `2026-12-13`): `4×` trzpień `Minifix B24` (`1D.2`) + `4×` puszka `Minifix 15/18` (`1D.3` — **dołączone trzpienie `B34` odrzucić!**) + `4×` kołek `Ø8×30` (`1D.8` — nie mylić z zapasem `8×40` z `1D.16`!) + `28×` konfirmat `7×50` (`1D.4`), **`4×` metalowa podpórka kołkowa `Ø5 mm` pod wyjmowaną półkę serwisową `KU-SOD` nad okapem** (`1D.10`, bez wkrętów, `0 mm` dolnego ramienia, `7,5 mm` luzu nad okapem) + **`12×` metalowa podpórka kątowa/łopatkowa `Ø5 mm` z otworem na wkręt w poziomej łopatce pod półką** (`1D.11`, przykręcana od spodu `Ø3,0×12` do `KU-SOP`, `KU-WSP-1`, `KU-WSP-2`, gdzie pod półką jest `~300 mm` wolnej przestrzeni), `2×` krótki `PUSH TO OPEN` (`ATM PG-040-T1`, korpus `49 mm` — `~51,5 mm` prześwitu w górnej strefie `14 mm` nad rurą `Ø150`; przymiarka na sucho wg `KU6-08`, `1D.14`) + `2×` linka `20 cm` (`1× KU-WSZ` + `1` zapas, `1D.15`).
@@ -118,9 +118,9 @@ Powiązane dokumenty:
 
 | Typ | Element / przyrząd 3D | Pokoje i kody | Zalecane parametry / rola | Status |
 |---|---|---|---|---|
-| Przyrząd | **Prowadnica kątowa `90°` pod długie wiertło `Ø8`** | `KU` (`KU-P1`, `KU-P3`) | Nakładka `U` na krawędź `18 mm` wys. `55–60 mm` z gniazdami na `2×` łożysko `608ZZ` (`Ø8,00 mm`) w osi `9,0 mm` — pogłębianie `8` otworów z `35` na `85 mm` bez przebicia ścianki `5 mm` | **`druk 3D własny`** |
+| Przyrząd | **Prowadnica kątowa `90°` pod długie wiertło `Ø8`** | `KU` (`KU-P1`, `KU-P3`) | [`prowadnica_wiertla_8mm.stl`](../../kuchnia/druk3d/prowadnica_wiertla_8mm.stl) (nakładka `U` `18,2 mm`, `2× 608ZZ` + tuleja `34,1 mm`, stopki `55 mm` -> znacznik `140,0 mm` na wiertle `8×250`; bez podpór) | **`druk 3D własny`** |
 | Przyrząd | **Samocentrujący szablon do kołków `Ø8`** | `PR` (`PR-KP1`, `PR-KP2`, `PR-KP3`) | Z łożyskiem `608ZZ` pod `12` ręcznych otworów `Ø8×20` (Wariant B pod kołki `Ø8×35`) | **`druk 3D własny`** |
-| Przyrząd | **Cyrkiel do frezarki górnowrzecionowej** | `KU-SOB-2` (`Ø160`) | Adapter do stopy frezarki pod jedyny duży otwór `Ø160 mm` (`PR`/`GD` `Ø127` tnie koronka `BiM Ø127`) | **`druk 3D własny`** |
+| Przyrząd | **Cyrkiel do frezarki górnowrzecionowej** | `KU-SOB-2` (`Ø160`) | [`cyrkiel_frezarka_fi160.stl`](../../kuchnia/druk3d/cyrkiel_frezarka_fi160.stl) + [`tulejka_centrujaca_frez10.stl`](../../kuchnia/druk3d/tulejka_centrujaca_frez10.stl) (`Ø172 × 8,2 mm`, frez `Ø10 mm`, kołek `1D.10` w `R = 75 mm`; **wyjąć tulejkę przed włączeniem!**) | **`druk 3D własny`** |
 | Przyrząd | **Dedykowana skrzynka uciosowa `45°` pod profil `MasterLED`** | `KU` (`KU-P1`, `KU-P3`) | Dopasowane gniazdo na przekrój `16,9 × 5,5 mm` z kołnierzem `23,6 mm` i szczelinami prowadzącymi brzeszczot pod kątem `45°` i `90°` | **`druk 3D własny`** |
 | Przyrząd | **Wzornik `Blum T65.1000.02` + szczelinomierze `2,0 / 2,5 mm`** | `GD` (`GD-SZ1`, `GD-SZ2`), `PP` (`PP-SS`, `PP-S1`, `PP-S2`) | Gotowe modele STL do `MOVENTO` (`Ø6×10` w tyle dna i sprzęgła `T51.7601`) + dystanse szczelin frontów | **`druk 3D własny`** |
 | Przyrząd | **Szablon narożny do uchwytów / gałek** | `PR` (`96 mm`), `KU-FM1..KU-FM6` | Powtarzalne trasowanie otworów pod `GUBBARP 116` i gałki `METOD` | **`druk 3D własny`** |
