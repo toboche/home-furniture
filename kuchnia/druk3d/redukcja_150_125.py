@@ -9,7 +9,8 @@ Przykład zmiany średnicy po pomiarze rury w ścianie suwmiarką (np. 121,8 mm)
 
 Domyślne wymiary wg kuchnia/pomiary.md (RU1 = 125 mm wewn., RU4 = 115 mm) i kuchnia/model.js
 (ZPI = 109,5 mm, ZRU = 97,0 mm, YRU = 2564,0 mm -> mimośród dokładnie 12,5 mm w jednej płaszczyźnie;
-tylna ścianka od strony KU-WST jest płaska).
+tylna ścianka od strony KU-WST jest płaska). Domyślne średnice 151,0 / 126,0 mm uwzględniają korektę
++1,0 mm po przymiarce pierścieni testowych PET-G do rzeczywistych rur.
 """
 import argparse
 import math
@@ -36,8 +37,8 @@ def _ease_lin_quad(u, p=0.15):
 
 
 def profil_redukcji(
-    d150_rura=150.0,
-    d125_rura=125.0,
+    d150_rura=151.0,
+    d125_rura=126.0,
     luz_150=0.9,
     luz_125=0.8,
     zbieznosc=0.75,
@@ -61,9 +62,9 @@ def profil_redukcji(
 
     faza_d = 1.8
     faza_g = 1.8
-    kolnierz_150_r = r150_base + 1.15  # OD 151.4 mm dla d150_rura = 150.0
-    kolnierz_125_r = r125_base + 1.90  # OD 128.0 mm dla d125_rura = 125.0
-    r_cone_start = r150_base + 0.05    # OD 149.2 mm dla d150_rura = 150.0
+    kolnierz_150_r = r150_base + 1.15  # OD 152.4 mm dla d150_rura = 151.0
+    kolnierz_125_r = r125_base + 1.90  # OD 129.0 mm dla d125_rura = 126.0
+    r_cone_start = r150_base + 0.05    # OD 150.2 mm dla d150_rura = 151.0
 
     # Króciec Ø150 (z = 0 .. l150) z dolną fazą eliminującą efekt stopy słonia.
     stacje = [
@@ -112,8 +113,8 @@ def profil_redukcji(
 
 
 def profile_pierscieni_testowych(
-    d150_rura=150.0,
-    d125_rura=125.0,
+    d150_rura=151.0,
+    d125_rura=126.0,
     luz_150=0.9,
     luz_125=0.8,
     zbieznosc=0.75,
@@ -224,8 +225,8 @@ def zapisz_binary_stl(sciezka, trojkaty, naglowek):
 def main():
     tu = os.path.dirname(os.path.abspath(__file__))
     parser = argparse.ArgumentParser(description="Generator STL redukcji mimośrodowej 150/125 nypel–nypel")
-    parser.add_argument("--d150", type=float, default=150.0, help="Średnica wewnętrzna rury spiro Ø150 (mm)")
-    parser.add_argument("--d125", type=float, default=125.0, help="Średnica wewnętrzna rury w ścianie Ø125 (mm)")
+    parser.add_argument("--d150", type=float, default=151.0, help="Średnica wewnętrzna rury spiro Ø150 (mm)")
+    parser.add_argument("--d125", type=float, default=126.0, help="Średnica wewnętrzna rury w ścianie Ø125 (mm)")
     parser.add_argument("--mimosrod", type=float, default=12.5, help="Przesunięcie osi mimośrodu (mm)")
     parser.add_argument("--grubosc", type=float, default=2.4, help="Pozioma grubość ścianki (mm)")
     parser.add_argument("--n-seg", type=int, default=180, help="Liczba segmentów obwodu")

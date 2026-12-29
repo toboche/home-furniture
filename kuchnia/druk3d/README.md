@@ -3,8 +3,8 @@
 Katalog zawiera gotowe pliki do druku z dostarczonego filamentu **`Devil Design PET-G Beżowy`** (`OKUCIA-01`, poz. `7.1`) na teksturowanej blasze `PEI` oraz skrypt generatora pozwalający przeliczyć średnicę po pomiarze suwmiarką.
 
 ## 1. Zawartość katalogu
-- `redukcja_150_125.stl` — pełna redukcja mimośrodowa (asymetryczna) `150/125 mm` typu `nypel–nypel` (mimośród `12,5 mm`, płaska tylna ścianka od strony `KU-WST`, wysokość `140,8 mm`, obrys na stole `151,4 × 152,2 mm`, ścianka `2,4 mm`, masa **`~180 g`** `PET-G`, `1,23 MB`).
-- `pierscienie_testowe_150_125.stl` — `2` współśrodkowe pierścienie kontrolne o wysokości `10 mm` (odpowiadają pierwszym `10 mm` obu króćców; `~15–20 min` druku, **`~24 g`** `PET-G`, promieniowy odstęp między pierścieniami `10 mm`).
+- `redukcja_150_125.stl` — pełna redukcja mimośrodowa (asymetryczna) `150/125 mm` typu `nypel–nypel` (mimośród `12,5 mm`, płaska tylna ścianka od strony `KU-WST`, wysokość `140,8 mm`, obrys na stole `152,4 × 153,2 mm`, ścianka `2,4 mm`, masa **`~181,4 g`** `PET-G` przy `1,23 g/cm³` / `187,3 g` przy `1,27 g/cm³`, `1,23 MB`).
+- `pierscienie_testowe_150_125.stl` — `2` współśrodkowe pierścienie kontrolne o wysokości `10 mm` (odpowiadają pierwszym `10 mm` obu króćców; `~15–20 min` druku, **`~24,2 g`** `PET-G` przy `1,23 g/cm³` / `25,0 g` przy `1,27 g/cm³`, promieniowy odstęp między pierścieniami `10 mm`).
 - `redukcja_150_125.py` — parametryczny generator redukcji w czystym Pythonie (bez zewnętrznych bibliotek).
 - `prowadnica_wiertla_8mm.stl` — nakładka kątowa `90°` `U` na krawędź płyty `18 mm` (szczelina `18,20 mm`, `76,0 × 34,2 × 105,0 mm`) pod `2×` łożysko **`SKF 608-2Z`** (`6.7`) + tuleja dystansowa `34,1 mm` obok na stole (`Ø21,75 / Ø17,00`, bryła pełna `~203 g`, przy `4–5` obrysach i `35–40%` wypełnienia realnie `~110–130 g`, `211 KB`).
 - `cyrkiel_frezarka_fi160.stl` — uniwersalna płytka cyrkla pod stopę frezarki górnowrzecionowej (`Ø172,0 × 8,2 mm`, `6` fasolek `M4` z zagłębieniami pod łby od strony płyty, gniazdo kołka `Ø5,12 / Ø7,40 mm` w `R = 75,00 mm`, bryła pełna `~211 g`, przy `4–5` obrysach i `35–40%` wypełnienia realnie `~115–135 g`, `274 KB`).
@@ -12,11 +12,11 @@ Katalog zawiera gotowe pliki do druku z dostarczonego filamentu **`Devil Design 
 - `przyrzady_kuchnia.py` — parametryczny generator powyższych `3` przyrządów w czystym Pythonie.
 
 ## 2. Kontrola wymiarów przed długim drukiem
-1. **Zmierz suwmiarką średnicę wewnętrzną** obu rur:
-   - rury `WALTER spiro Ø150` (domyślnie `150,0 mm`),
-   - rury wychodzącej ze ścianki w `KU-WS` (`RU1 = 125 mm` wg `kuchnia/pomiary.md`).
+1. **Domyślne średnice bazowe po kalibracji przymiarką `PET-G` (`+1,0 mm`):** `--d150 151,0 mm` i `--d125 126,0 mm` (wymiary nominalne rur: `WALTER spiro Ø150` oraz rura w `KU-WS`, `RU1 = 125 mm` wg `kuchnia/pomiary.md`).
+   - pierścienie testowe (`H = 10,0 mm`): `OD 149,35 → 149,52 mm` i `124,45 → 124,62 mm`,
+   - króćce pełnej redukcji: `OD 149,35 → 150,10 mm` (kołnierz `Ø152,40 mm`) i `124,45 → 125,20 mm` (kołnierz `Ø129,00 mm`).
 2. **Najpierw wydrukuj `pierscienie_testowe_150_125.stl`** — to idealny pierwszy test przyczepności `PET-G` na teksturowanej blasze `PEI` i szybka przymiarka pasowania do obu rur przed `3–6`-godzinnym wydrukiem docelowym.
-3. Jeśli zmierzona średnica wewnętrzna różni się od `125,0 mm` (np. `121,8 mm` dla grubościennego PCV), wygeneruj nowe pliki jednym poleceniem:
+3. Jeśli zmierzona średnica wewnętrzna wymaga dalszej korekty (np. `121,8 mm` dla grubościennego PCV), wygeneruj nowe pliki jednym poleceniem:
    ```bash
    python3 kuchnia/druk3d/redukcja_150_125.py --d125 121.8
    ```
