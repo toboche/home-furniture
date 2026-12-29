@@ -1,106 +1,156 @@
-"""Montaż kuchni krok po kroku: buduje jednoplikową stronę 3D montaz_3d.html z model.js i listy kroków poniżej.
+"""Montaż kuchni krok po kroku: buduje jednoplikową stronę 3D montaz_3d.html z model.js i zatwierdzonej kolejności.
 Uruchom z katalogu głównego: python3 kuchnia/montaz/montaz.py (po każdej zmianie model.js albo kolejności montażu).
-Kolejność i warunki montażu: kuchnia/ustalenia.md (2026-11-24) i kuchnia/komponenty.md."""
+Zatwierdzona kolejność (2026-12-29): WS → SO → Kanał → Okap → Półki/WSZ/F1 → Pręty M8 → Półka LED P1+P3.
+Źródła: kuchnia/ustalenia.md, kuchnia/audyt/v9.md, kuchnia/komponenty.md, OKUCIA-01."""
 import json
 import os
+import subprocess
 
 TU = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.path.join(TU, '..', 'model.js')
 WYJ = os.path.join(TU, 'montaz_3d.html')
 
-# Każdy krok: tytuł, opis (lista punktów), nowe = prefiksy nazw elementów modelu pokazywanych w tym kroku,
-# ukryj = prefiksy elementów chwilowo ukrytych (np. kratka), wysun = przesunięcie nowych elementów w z (mm), kamera.
-SO_KAM = {'cel': [2780, 2080, 150], 'oko': [3900, 2500, 2300]}
-POLKA_KAM = {'cel': [1100, 1550, 200], 'oko': [2200, 2500, 2200]}
+# Kamery dopasowane do każdego etapu (widok od przodu-lewa omija ściankę na X=3206).
+WS_KAM = {'cel': [3020, 2150, 180], 'oko': [1750, 2400, 1950]}
+SO_KAM = {'cel': [2760, 2080, 160], 'oko': [1800, 2380, 2200]}
+KANAL_KAM = {'cel': [2780, 2240, 140], 'oko': [1820, 2460, 1750]}
+OKAP_KAM = {'cel': [2660, 1780, 160], 'oko': [1880, 1740, 1680]}
+POLKA_KAM = {'cel': [1150, 1550, 240], 'oko': [2250, 2420, 2200]}
+
 KROKI = [
-    dict(tytul='Przygotowanie formatek', kamera=SO_KAM, nowe=[], opis=[
-        'Przed montażem, na stole, płyta podparta: otwór Ø160 w SOB-2 (frezarką z cyrklem 3D PETG z obu stron, środek nawiercony przez sklep), '
-        'wycięcie U w WSB-2 (R70) i w SOP, wycięcie 100 × 140 w WST od prawej krawędzi, wycięcie i podcięcie 25 × 25 w SOD, '
-        'podcięcie 25 × 25 w SOP, otwór Ø25 w SOT.',
-        'Otwory konfirmatów Ø5 przelotowe poszerzyć do Ø7 (wiertło Maro 7 × 50 z 6.5a), łby pogłębić fazownikiem 10,4 mm (6.5b) ok. 0,5 poniżej lica.',
-        'P1 i P3: otwory Ø8 × 35 pod pręty pogłębić do 85 długim wiertłem Ø8 × 250 (6.2) w prowadnicy kątowej 3D z 2 łożyskami SKF 608-2Z (6.7), wyfrezować rowki LED 17,2 × 6.',
-        'Krawędzie wycięć przy okapie zabezpieczyć silikonem lub lakierem.']),
-    dict(tytul='Pręty M8 pod półkę', kamera=POLKA_KAM, nowe=['Pręt M8'], opis=[
-        'Pręty gwintowane M8 kl. 8.8 (8 × 160 mm z 5.3); otwory Ø10 × 80 w ścianie lewej (3) i głównej (5) wg karty kotwy; 4 mm nad płytkami: zaczynać bez udaru.',
-        'Ogrzać kotwę chemiczną 300 ml do 20–25°C i wyciskać stalowym wyciskaczem Yato YT-6753 (6.12). Pręty w otworach półki, półka jako szablon: wsunąć w żywicę, końce od półki owinięte taśmą.',
-        'P3 dopasować na równo z P1 przed związaniem żywicy; po związaniu półki zdjąć.']),
-    dict(tytul='Półki P1 i P3 z LED', kamera=POLKA_KAM, nowe=['P1:', 'P3:', 'Profil LED', 'Kołnierz profilu'], opis=[
-        'Na stole: profile MasterLED z taśmą wcisnąć w rowki od spodu (narożniki 90° cięte pod 45° w skrzynce uciosowej 3D piłą kabłąkową i lutowane cienkim przewodem 3-żyłowym).',
-        'P1 nasunąć na pręty ze ściany lewej i przykręcić od wnętrza słupka z piekarnikiem 3 wkrętami Ø4,0 × 40 (5.10) wyłącznie dla x ≤ 335 mm od lewej ściany (poza rowkiem MasterLED 352,3–369,5 mm!).',
-        'P3 nasunąć na pręty w kierunku ściany głównej, styk z P1 spiąć od spodu 2 łącznikami płaskimi 120 × 20 (5.13d, wkręty Ø3,5 × 12 z 5.8).']),
-    dict(tytul='Złożenie szafki okapowej SO', kamera=SO_KAM, nowe=['SOB-1', 'SOB-2', 'SOT:', 'SOW:'], opis=[
-        'Na podłodze: SOB-1 (widoczny bok) z SOT i SOW na mimośrodach Minifix i kołkach z klejem, SOB-2 na konfirmatach.',
-        'UWAGA na paczki: w woreczku Minifix 15/18 (1D.3) odrzucić dołączone długie trzpienie B34 i wkręcić wyłącznie krótkie Minifix B24 (1D.2); kołki wyłącznie Ø8 × 30 mm (1D.8) — NIE używać 8 × 40 (1D.16) ani 8 × 35 (1D.7)!',
-        'SOD, SOP i front jeszcze nie: półki są na podpórkach, front na końcu.']),
-    dict(tytul='SO na ścianie', kamera=SO_KAM, nowe=[], podswietl=['SOT:'], opis=[
-        'SO dosunąć do ściany głównej i P3, przykręcić przez SOT 4 kołkami Fischer DuoPower 8 × 65 (5.1) + wkrętami z pełnym gwintem Domax CPW Ø6,0 × 100 TX30 (5.2a) + podkładkami M6 DIN 9021 (5.2b), wiercenie h_1 = 80–90 mm (kafelki bez udaru wiertłem Bosch CYL-9 8 × 250 z 6.3): 2 ok. 40 pod wieńcem, 2 nisko nad miejscem SOD (Y ok. 1830), z dala od pionu rury.',
-        'Wkręty wkręcać przed okapem i rurami (górny prawy jest za poziomą rurą).']),
-    dict(tytul='Złożenie skrzyni WS', kamera=SO_KAM, nowe=['WSB-2', 'WST:', 'WSD:', 'WSS:', 'WSW:'], wysun=450,
-         ukryj=['Otwór wentylacji'], opis=[
-        'Na podłodze, bez lewego boku: WST, WSB-2, WSD, WSS, WSW na konfirmatach (w WSB-2 trzeba je wkręcić teraz, '
-        'na miejscu do ścianki są tylko 2 mm). Przy cięciu WST podeprzeć płytę.',
-        'Zdjąć ramkę kratki wentylacyjnej w ściance: wystaje ok. 8 i zahaczyłaby o WSB-2.']),
-    dict(tytul='Wsunięcie WS i przykręcenie', kamera=SO_KAM, nowe=[], podswietl=['WSB-2', 'WST:', 'WSD:', 'WSS:', 'WSW:'],
-         ukryj=['Otwór wentylacji'], opis=[
-        'WS wsunąć od przodu wzdłuż SOB-2: WSB-2 mija rurę ze ścianki wycięciem U, WST wycięciem 100 × 140.',
-        'Przymiarka: zaznaczyć 4 punkty przez WST, wysunąć WS, wywiercić h_1 = 80–90 mm (kafelki bez udaru Bosch CYL-9) i osadzić Fischer DuoPower 8 × 65 (5.1), wsunąć ponownie.',
-        'WST przykręcić 4 wkrętami z pełnym gwintem Domax CPW Ø6,0 × 100 TX30 (5.2a) + podkładkami M6 DIN 9021 (5.2b) (górne na lewo od wycięcia, długim uchwytem do bitów), od wnętrza SO konfirmaty SOB-2 → WSD i WSS.',
-        'Założyć z powrotem ramkę kratki (luz 6).']),
-    dict(tytul='Okap DUO 55', kamera=SO_KAM, nowe=['Okap DUO 55'], opis=[
-        'Na korpus okapu pasy Alubutylu 2 mm (z dala od otworów wentylacyjnych, tabliczki i punktów przykręcenia).',
-        'Okap wsunąć od dołu między boki, przykręcić 4 wkrętami podkładkowymi Ø4,0 × 20 (5.7a) z dystansami i 4 podkładkami wyciętymi z litej gumy EPDM 3,0 mm 65 ShA (3.4) pod łbami.',
-        'Przewód zasilający przez otwór Ø25 w SOT do puszki nad SOP, złączki Wago (L, N, PE).']),
-    dict(tytul='Kanał okapu', kamera=SO_KAM, nowe=['Króciec', 'Przejście do pionu', 'Rura spiro', 'Kolano 90', 'Redukcja'], opis=[
-        'Rura Ø150 na króciec: taśma samowulkanizująca Scapa 2501 (6.15) + taśma aluminiowa FIXO (4.8) — BEZ stalowej opaski zaciskowej (4.9) i BEZ blachowkrętów! Dalej 2 kolana 15° na mufie, pion, kolano 90°, poziom przez Ø160 w SOB-2, redukcja mimośrodowa (asymetryczna) 150/125 mm nypel–nypel z druku 3D PET-G (druk3d/redukcja_150_125.stl, płaską stroną do ściany głównej, oklejona z zewnątrz Alubutylem 2 mm i uszczelniona taśmą FIXO 4.8) wąskim końcem w rurę ze ścianki.',
-        'Alubutyl 2 mm na blachę; na górnym łuku poziomej rury Ø150 pod wieńcem SOW zostawić sam Alubutyl 2 mm (bez pianki K6s 6 mm!). Pion na taśmie perforowanej FIXO TMP (4.7) z paskiem EPDM 3 mm, mocowanej do SOT wkrętami podkładkowymi Ø4,0 × 16 (5.7b).']),
-    dict(tytul='Półki na podpórkach', kamera=SO_KAM, nowe=['SOD:', 'SOP:', 'WSP-'], opis=[
-        'UWAGA: pod wyjmowaną półkę serwisową SOD nad okapem włożyć 4× proste kołki metalowe Ø5 mm (1D.10, bez dolnego ramienia i BEZ wkrętów, 7,5 mm luzu nad okapem); 12× podpórek łopatkowych z otworem (1D.11) włożyć wyłącznie pod SOP, WSP-1 i WSP-2.',
-        'SOD wsunąć nad okapem bez wkrętów (wycięciem od przodu wokół rury), SOP wokół pionu, obie z luzem do rury.',
-        'SOP, WSP-1 i WSP-2 przykręcić od spodu do podpórek wkrętami Ø3,0 × 12 (5.11).']),
-    dict(tytul='Zaślepka skrzynki WSZ', kamera=SO_KAM, nowe=['Listwa oporowa', 'Zatrzask', 'WSZ:'], opis=[
-        'Po rurze i redukcji: najpierw przymiarka na sucho 2 krótkich zatrzasków ATM PG-040-T1 (49 mm, 1D.14) nad rurą Ø150 przed wklejeniem listwy 10 × 10 PETG na WSS (Mamutem).',
-        'Zatrzaski przykręcić pod WSW wkrętami Ø3,5 × 15 (5.5b), linka zabezpieczająca WSZ (1D.15) do spodu WSW. WSZ wstawić na listwę i docisnąć do zatrzasków.']),
-    dict(tytul='Front F1', kamera=SO_KAM, nowe=['F1:', 'Zawias'], opis=[
-        'UWAGA: NIE używać prowadników fasolkowych 173L6100 z pudełek zawiasów pralni (1C.1)! W SOB-2 wkręcić wyłącznie mimośrodowe prowadniki Blum 173H7100 (1B.5) wkrętami Ø4,0 × 16 mm (5.4), a zawiasy 70T3550.TL (1A.2) we front F1 krótkimi wkrętami Ø3,5 × 15 mm (5.5b).',
-        'Krótki TIP-ON 956.1004 + adapter 956.1201 (1E.2) na SOB-1 ok. Y 1850. Front zapiąć na prowadniki, wyregulować: szczelina do korpusu 2,0 mm.']),
+    dict(tytul='Przygotowanie formatek na stole', kamera=SO_KAM, nowe=[], opis=[
+        'Sprawdzenie wycięć ręcznych (już wykonanych przez użytkownika): WSB-2 wycięcie U od tyłu (140 / R70 wokół Z=97), '
+        'WST wycięcie 100 × 140 od prawej krawędzi (31 mm od góry), SOD wycięcie U otwarte OD TYŁU (170 / R85, środek 120 mm od tyłu — KU9-02!) '
+        '+ podcięcie 25 × 25, SOP wycięcie U 170 od tyłu + podcięcie 25 × 25, SOT otwór Ø25 (X=2850, Y=2180).',
+        'Do wykonania na stole (płyta podparta): otwór Ø160 w SOB-2 frezarką górnowrzecionową (frez Ø10) z cyrklem 3D '
+        '(druk3d/cyrkiel_frezarka_fi160.stl + tulejka_centrujaca_frez10.stl, kołek Ø5 z 1D.10 w R=75 mm, z obu stron po ~3 mm — WYJĄĆ tulejkę przed włączeniem!).',
+        'Poszerzenie przelotowych Ø5 → Ø7 wiertłem Maro 7 × 50 (6.5a) + pogłębienie łbów fazownikiem 10,4 mm (6.5b) o ~0,5 mm '
+        '(zewnętrzne lica WSB-2 i SOB-2 oraz od wnętrza SOB-2 pod WSD/WSS).',
+        'Pogłębienie 8 otworów Ø8 × 35 → 85 mm w P1 i P3 długim wiertłem Drel Ø8 × 250 (6.2) w prowadnicy 3D '
+        '(prowadnica_wiertla_8mm.stl z 2× SKF 608-2Z z 6.7; flaga z taśmy na 140,0 mm). Frezowanie rowków MasterLED 17,2 × 6 mm. '
+        'Zabezpieczenie krawędzi wycięć przy okapie (SOD, SOP) silikonem lub lakierem.']),
+    dict(tytul='Złożenie skrzyni otwartej WS (bez lewego boku)', kamera=WS_KAM,
+         nowe=['WSB-2', 'WST:', 'WSD:', 'WSS:', 'WSW:'], wysun=420, ukryj=['Otwór wentylacji'], opis=[
+        'Na podłodze, bez lewego boku (lewą ścianką będzie SOB-2): skręcić WST, WSB-2, WSD, WSS, WSW na konfirmatach 7 × 50 mm (1D.4).',
+        'UWAGA: łby konfirmatów na zewnętrznym licu WSB-2 wpuścić ~0,5 mm poniżej lica (do ścianki po prawej zostaje tylko 2 mm luzu!).',
+        'Zdjąć ramkę kratki wentylacyjnej KR w ściance po prawej — wystaje ok. 8 mm i zahaczyłaby o WSB-2 podczas wsuwania.']),
+    dict(tytul='Ustawienie i wstępne zamocowanie WS (PRZED SO!)', kamera=WS_KAM, nowe=[],
+         podswietl=['WSB-2', 'WST:', 'WSD:', 'WSS:', 'WSW:'], ukryj=['Otwór wentylacji'], opis=[
+        'Kontrola przed montażem (KU9-07): sprawdzić poziomicą krawędź płytek, sufit (M=1156, luz 2 mm) i pion ścianki; '
+        'ustawić tymczasową podporę na osłoniętym blacie na wysokości Y=1511.',
+        'Wsunąć WS od przodu (-Z) po podporze: wycięcie U w WSB-2 (140 / R70) i wycięcie 100 × 140 w WST omijają wystającą rurę Ø130 (RU, Z=32..162, 115 mm ze ścianki), '
+        'a WSS i WSW przechodzą pod i nad rurą.',
+        'Mając swobodny dostęp z lewej (SO jeszcze nie ma!): zaznaczyć 4 otwory przez WST (górne na lewo od wycięcia 100 × 140), '
+        'wysunąć WS, wywiercić H1=80–90 mm (płytki bez udaru wiertłem Bosch CYL-9 Ø8 × 250 z 6.3), osadzić 4× Fischer DuoPower 8 × 65 (5.1).',
+        'Wsunąć WS ponownie i złapać wstępnie 4× wkrętem z pełnym gwintem Domax CPW 6,0 × 100 TX30 (5.2a) + podkładkami M6 DIN 9021 (5.2b) '
+        'z ~1 obrotem luzu do regulacji przed spięciem z SO.']),
+    dict(tytul='Złożenie szafki okapowej SO (na podłodze)', kamera=SO_KAM,
+         nowe=['SOB-1', 'SOB-2', 'SOT:', 'SOW:'], wysun=420, ukryj=['Otwór wentylacji'], opis=[
+        'Na podłodze: połączyć widoczny bok SOB-1 z SOT i SOW na mimośrodach Minifix 15 i kołkach bukowych z klejem Wikol, '
+        'a prawy bok SOB-2 na konfirmatach 7 × 50 mm (1D.4, łby na zewnątrz wpuszczone ~0,5 mm).',
+        'OBOWIĄZKOWE OSTRZEŻENIE TAK / NIE: w woreczku eMFAH (1D.3) ODRZUCIĆ dołączone długie trzpienie B34 i wkręcić WYŁĄCZNIE krótkie trzpienie Minifix B24 (1D.2)! '
+        'Kołki wyłącznie Ø8 × 30 mm (1D.8) — NIE używać Ø8 × 40 (1D.16) ani Ø8 × 35 (1D.7)!',
+        'Półki SOD, SOP i front F1 montujemy później — teraz składamy sam szkielet SO.']),
+    dict(tytul='Powieszenie SO, spięcie z WS i kontrola pod P1+P3', kamera=SO_KAM, nowe=[],
+         podswietl=['SOB-1', 'SOB-2', 'SOT:', 'SOW:'], opis=[
+        'KU9-06 (KRYTYCZNE): PRZEŁOŻYĆ przewód zasilający okap wraz z przelotką Ø25 przez otwór Ø25 w SOT ZANIM dosuniesz SO do ściany!',
+        'Dosunąć SO do WS na tymczasowej podporze (Y=1511) i spiąć 4 konfirmatami 7 × 50 (1D.4) SOB-2 → WSD i WSS od środka SO (łby wpuszczone 0,5 mm).',
+        'KONTROLA KRYTYCZNA: zmierzyć od lewej ściany wnęki do zewnętrznego lica SOB-1 — musi być ≥ 2378,5 mm (lub przyłożyć na sucho P1 + P3 na płytkach)!',
+        'Zaznaczyć/wywiercić 4× Fischer DuoPower 8 × 65 (5.1) przez SOT (2 ok. 40 mm pod SOW, 2 nad SOD ok. Y=1830 — ominąć pion rury X=2571–2741 '
+        'i linię przewodu X=2850!), przykręcić 4× Domax CPW 6,0 × 100 (5.2a) + M6 DIN 9021 (5.2b), dociągnąć 4 wkręty WST, założyć z powrotem ramkę kratki KR.']),
+    dict(tytul='Kanał okapu spiro Ø150 + redukcja 150/125 (PRZED okapem!)', kamera=KANAL_KAM,
+         nowe=['Króciec', 'Przejście do pionu', 'Rura spiro', 'Kolano 90', 'Redukcja'], opis=[
+        'KU9-01: kanał składamy PRZED okapem od prawej do lewej! Odtłuścić IPA (6.16) i owinąć Alubutylem 2 mm (3.1) rury oraz wydrukowaną redukcję 3D '
+        'druk3d/redukcja_150_125.stl (płaska strona -Y do ściany głównej WST!).',
+        '(1) Redukcja 150/125 wąskim końcem w rurę ze ścianki (+X, uszczelnienie FIXO 4.8 / ew. 1 zwój Scapa 2501 6.15); '
+        '(2) poziom Ø150 (4.3) przez Ø160 w SOB-2 na szeroki króciec redukcji (w otworze Ø160 izolacja przerwana + płaski pasek EPDM 3.3; '
+        'na górnym łuku pod SOW SAM Alubutyl 2 mm BEZ pianki 6 mm!).',
+        '(3) Kolano 90° (4.4) w lewy koniec poziomu; (4) pion z parą kolan 15° (4.1) na mufie (4.2, obróconą w poziomie o ~20–30°) + krótki odcinek pod króciec '
+        'wsunąć od dołu na kolano 90° (+Y).',
+        'KU9-04: pion podtrzymać luźną taśmą perforowaną FIXO TMP (4.7) z paskiem EPDM (3.3), przykręconą do SOT wkrętami podkładkowymi Ø4,0 × 16 (5.7b) '
+        'w strefie 16,5 mm za rurą (bez pianki K6s!).']),
+    dict(tytul='Okap Ciarko DUO 55 od dołu (KU9-01, KU9-05)', kamera=OKAP_KAM,
+         nowe=['Okap DUO 55'], opis=[
+        'Odtłuścić korpus okapu IPA (6.16), nakleić pasy Alubutylu 2 mm (3.1) na płaskie ścianki (z dala od otworów wentylacyjnych, tabliczki i wkrętów).',
+        'KU9-05: przykleić sfazowane dystanse boczne z litej gumy EPDM 3,0 mm 65 ShA (3.4, maks. 3–3,5 mm, aby okap wszedł w 516 mm światła SO).',
+        'Wsunąć okap od dołu (+Y), trafiając króćcem Ø148,5 w wiszący odcinek rury Ø150. Przykręcić 4× wkrętem podkładkowym Ø4,0 × 20 (5.7a) '
+        'z 4 wyciętymi podkładkami EPDM 3,0 mm (3.4) pod łbami w pilotach CNC Ø3 × 5.',
+        'Dociągnąć taśmę pionu FIXO TMP. Styk króćca uszczelnić taśmą Scapa 2501 (6.15) + taśmą FIXO (4.8) — BEZ stalowej opaski FIXO (4.9) i BEZ blachowkrętów! '
+        'Podłączyć zasilanie na Wago (L, N, PE) w puszce nad SOP.']),
+    dict(tytul='Półki na podpórkach (SOD, SOP, WSP-1, WSP-2)', kamera=SO_KAM,
+         nowe=['SOD:', 'SOP:', 'WSP-'], opis=[
+        'OBOWIĄZKOWE OSTRZEŻENIE TAK / NIE: pod wyjmowaną półkę SOD nad okapem włożyć 4× PROSTE KOŁKI METALOWE Ø5 (1D.10 — BEZ łopatki i BEZ wkrętów, 7,5 mm luzu nad okapem)!',
+        'KU9-02: wsunąć SOD od przodu na kołki 1D.10 wycięciem U otwartym OD TYŁU (170 / R85) wokół rury.',
+        'Pod SOP, WSP-1 i WSP-2 włożyć 12× PODPÓREK ŁOPATKOWYCH Z OTWOREM (1D.11) i przykręcić je od spodu wkrętami Ø3,0 × 12 (5.11). '
+        'W SOP ewentualnie poszerzyć wycięcie U o 15–20 mm w prawo po obróceniu pary kolan 15°.']),
+    dict(tytul='Zaślepka skrzynki WSZ', kamera=WS_KAM,
+         nowe=['Listwa oporowa', 'Zatrzask', 'WSZ:'], opis=[
+        'Przymiarka na sucho: 2× krótkie zatrzaski ATM PG-040-T1 (1D.14, korpus 49 mm) pod WSW nad poziomą rurą Ø150 (~51,5 mm prześwitu).',
+        'Przykleić listwę oporową 10 × 10 × 254 mm PET-G na WSS klejem Mamut (cofnięcie dopasowane do skoku zatrzasków).',
+        'Przykręcić oba zatrzaski wkrętami Ø3,5 × 15 (5.5b) oraz linkę zabezpieczającą (1D.15) do spodu WSW (ochrona nad płytą grzewczą). Osadzić WSZ.']),
+    dict(tytul='Front F1 (push-to-open)', kamera=SO_KAM,
+         nowe=['F1:', 'Zawias'], opis=[
+        'OBOWIĄZKOWE OSTRZEŻENIE TAK / NIE: ODRZUCIĆ prowadniki fasolkowe 173L6100 z pudełek pralni (1C.1)! '
+        'W SOB-2 przykręcić WYŁĄCZNIE mimośrodowe prowadniki Blum 173H7100 (1B.5) wkrętami Ø4,0 × 16 mm (5.4) w pilotach CNC Ø3 × 12.',
+        'Zawiasy Blum 70T3550.TL bez sprężyny (1A.2) przykręcić we front F1 wyłącznie krótkimi wkrętami Ø3,5 × 15 mm (5.5b).',
+        'Krótki TIP-ON 956.1004 + adapter 956.1201 (1E.2) zamocować na wewnętrznym licu SOB-1 ok. Y=1850 (Ø3,5 × 15). '
+        'Zapiąć F1 i wyregulować szczelinę na 2,0–2,5 mm (2,5–3 dla pewnego odbicia).']),
+    dict(tytul='Pręty M8 pod półkę LED (P1, P3)', kamera=POLKA_KAM,
+         nowe=['Pręt M8'], opis=[
+        'Dociąć 8× 160 mm z prętów gwintowanych M8 OBOWIĄZKOWO KLASY 8.8 (5.3, NIE miękka 4.8!).',
+        'Wywiercić Ø10 × 80 mm (3 w ścianie lewej Z=150, 400, 650; 5 w ścianie głównej X=550, 970, 1390, 1810, 2230 — skrajny prawy 148 mm na lewo od SOB-1). '
+        'Startować bez udaru 4 mm nad płytkami, osłonić krawędź płytek!',
+        'Ogrzać kotwę chemiczną 300 ml do 20–25°C i wyciskać stalowym wyciskaczem Yato YT-6753 (6.12). '
+        'Osadzać pręty z P1/P3 jako szablonem (końce od strony półek owinięte taśmą), wyrównać górne lica P1 i P3 przed związaniem; po związaniu zdjąć półki.']),
+    dict(tytul='Półki P1 i P3 + profile MasterLED (KU9-03)', kamera=POLKA_KAM,
+         nowe=['P1:', 'P3:', 'Profil LED', 'Kołnierz profilu'], opis=[
+        'KU9-03 (KRYTYCZNE): NIE wciskać profili MasterLED przed nasunięciem półek! Profil P3 wchodzi 48 mm w narożnik P1 i zablokowałby nasuwanie.',
+        'Ułożyć kabel 24V w rowku P1 przy ścianie lewej, nasunąć P1 (-X na 3 pręty) i przykręcić od wnętrza słupka z piekarnikiem 3× wkrętem Ø4,0 × 40 (5.10) '
+        'WYŁĄCZNIE dla X ≤ 335 mm od lewej ściany (poza rowkiem MasterLED X=352,3–369,5 mm!).',
+        'Nasunąć P3 (-Z na 5 prętów), spiąć styk P1/P3 od spodu 2× łącznikiem płaskim 120 × 20 (5.13d + wkręty Ø3,5 × 12 z 5.8), zasilikonować styk P3/SOB-1.',
+        'DOPIERO TERAZ od spodu wcisnąć docięte pod 45° (skrzynka uciosowa 3D + piła kabłąkowa) i polutowane cienkim przewodem 3-żyłowym profile MasterLED (2.1) '
+        'z taśmą PAUTIX COB CCT 24V + mleczny klosz. Na końcu montażu kuchni: 6 frontów szuflad IKEA METOD (usłojenie 21a–21c, 22a–22c) + 6× gałki (S.2).']),
 ]
 
 ZAWSZE = ['Ścianka', 'Kuchnia istniejąca', 'Instalacje']
 
 HTML = r'''<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kuchnia: montaż krok po kroku</title>
+<title>Kuchnia: montaż 3D krok po kroku</title>
 <style>
 html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--foreground,#1f1d1a);background:var(--background,#f4f1ea)}
 #app{display:flex;height:100%}
-#panel{width:360px;max-width:42vw;overflow:auto;padding:16px 18px;box-sizing:border-box;background:var(--card,#fbfaf6);border-right:1px solid var(--border,#ddd6c8)}
+#panel{width:380px;max-width:44vw;overflow:auto;padding:16px 18px;box-sizing:border-box;background:var(--card,#fbfaf6);border-right:1px solid var(--border,#ddd6c8)}
 #view{flex:1;position:relative;min-width:0;min-height:240px;overflow:hidden;background:var(--background,#f4f1ea)}
 #scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #scene.grabbing{cursor:grabbing}
-h1{font-size:18px;font-weight:600;margin:0 0 4px}
-.sub{font-size:13px;color:var(--muted-foreground,#6b665c);margin-bottom:12px}
+h1{font-size:18px;font-weight:700;margin:0 0 4px}
+.sub{font-size:13px;color:var(--muted-foreground,#6b665c);margin-bottom:10px;line-height:1.4}
+.top-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.top-links a{font-size:12px;font-weight:600;color:var(--foreground,#1f1d1a);text-decoration:none;padding:4px 9px;border:1px solid var(--border,#c9c1b1);border-radius:6px;background:var(--content,#fff)}
 ol{padding-left:22px;margin:8px 0 14px}
-ol li{font-size:14px;padding:3px 0;cursor:pointer;color:var(--muted-foreground,#6b665c)}
-ol li.on{color:var(--foreground,#1f1d1a);font-weight:600}
+ol li{font-size:13.5px;padding:3px 0;cursor:pointer;color:var(--muted-foreground,#6b665c)}
+ol li.on{color:var(--foreground,#1f1d1a);font-weight:700}
 ol li.done{color:var(--foreground,#3d3a34);opacity:.82}
 #nav{display:flex;gap:8px;margin:6px 0 12px}
 button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--border,#c9c1b1);border-radius:8px;background:var(--content,#fff);color:var(--foreground,#1f1d1a);cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
-#opis h2{font-size:16px;margin:0 0 6px}
+#opis h2{font-size:15.5px;margin:0 0 6px}
 #opis ul{padding-left:18px;margin:0}
-#opis li{font-size:14px;line-height:1.5;margin-bottom:6px}
+#opis li{font-size:13.5px;line-height:1.5;margin-bottom:6px}
 .leg{font-size:12px;color:var(--muted-foreground,#6b665c);margin-top:14px;line-height:1.6}
 .sw{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:4px}
-@media (max-width:720px){#app{flex-direction:column}#panel{width:auto;max-width:none;height:46%;border-right:0;border-bottom:1px solid var(--border,#ddd6c8)}}
+@media (max-width:720px){#app{flex-direction:column}#panel{width:auto;max-width:none;height:48%;border-right:0;border-bottom:1px solid var(--border,#ddd6c8)}}
 </style></head><body>
 <div id="app"><aside id="panel">
-<h1>Kuchnia: montaż krok po kroku</h1>
-<div class="sub">SO, WS, półka LED. Przeciągnij widok, by obrócić; prawy przycisk lub Shift: przesuń; kółko lub dwa palce: przybliżenie.</div>
+<h1>Kuchnia: montaż 3D krok po kroku</h1>
+<div class="sub">Zatwierdzona kolejność (2026-12-29): WS → SO → Kanał → Okap → Półki/WSZ/F1 → Pręty M8 → Półka LED. Przeciągnij widok, by obrócić; prawy przycisk/Shift: przesuń; kółko/dwa palce: przybliżenie.</div>
+<div class="top-links"><a href="instrukcja_ikea.html">Książeczka 2D (styl IKEA)</a></div>
 <div id="nav"><button id="prev" type="button">Wstecz</button><button id="next" type="button">Dalej</button></div>
 <div id="opis"></div>
 <ol id="lista"></ol>
 <div class="leg"><span class="sw" style="background:#f2a623"></span>nowe w tym kroku &nbsp; <span class="sw" style="background:#8b6a4f"></span>zamontowane &nbsp; <span class="sw" style="background:#c9c3b8"></span>istniejące<br>
-Źródło: model.js i ustalenia.md w repozytorium (stan __STAN__). Elementy WS w kroku 6 pokazane przed wsunięciem. Silnik 3D offline (Canvas, bez CDN).</div>
+Źródło: model.js i ustalenia.md w repozytorium (stan __STAN__). Elementy WS (krok 2) i SO (krok 4) pokazane przed dosunięciem. Silnik 3D offline (Canvas, bez CDN).</div>
 </aside><div id="view"><canvas id="scene"></canvas></div></div>
 <script>
 __MODEL__
@@ -153,7 +203,7 @@ document.addEventListener('keydown',function(e){
 });
 
 /* Kamera sferyczna wokół punktu target */
-var cam={target:[2.78,2.08,0.15],az:0.48,el:0.18,dist:2.4};
+var cam={target:[2.76,2.08,0.16],az:-0.42,el:0.15,dist:2.3};
 function setCameraFromStep(k){
   var c=k.kamera;
   var t=[c.cel[0]*MM,c.cel[1]*MM,c.cel[2]*MM];
@@ -249,14 +299,13 @@ function buildBox(it){
   var ny=Math.max(1,Math.ceil(h/STEP));
   var nz=Math.max(1,Math.ceil(d/STEP));
   var faces=[];
-  /* 6 ścian z normalnymi na zewnątrz */
   var defs=[
-    {id:0,o:[x0,y0,z0+d],u:[w,0,0],v:[0,h,0],nu:nx,nv:ny,n:[0,0,1]},   /* przód +Z */
-    {id:1,o:[x0+w,y0,z0],u:[-w,0,0],v:[0,h,0],nu:nx,nv:ny,n:[0,0,-1]}, /* tył -Z */
-    {id:2,o:[x0+w,y0,z0+d],u:[0,0,-d],v:[0,h,0],nu:nz,nv:ny,n:[1,0,0]},/* prawa +X */
-    {id:3,o:[x0,y0,z0],u:[0,0,d],v:[0,h,0],nu:nz,nv:ny,n:[-1,0,0]},    /* lewa -X */
-    {id:4,o:[x0,y0+h,z0+d],u:[w,0,0],v:[0,0,-d],nu:nx,nv:nz,n:[0,1,0]},/* góra +Y */
-    {id:5,o:[x0,y0,z0],u:[w,0,0],v:[0,0,d],nu:nx,nv:nz,n:[0,-1,0]}     /* dół -Y */
+    {id:0,o:[x0,y0,z0+d],u:[w,0,0],v:[0,h,0],nu:nx,nv:ny,n:[0,0,1]},
+    {id:1,o:[x0+w,y0,z0],u:[-w,0,0],v:[0,h,0],nu:nx,nv:ny,n:[0,0,-1]},
+    {id:2,o:[x0+w,y0,z0+d],u:[0,0,-d],v:[0,h,0],nu:nz,nv:ny,n:[1,0,0]},
+    {id:3,o:[x0,y0,z0],u:[0,0,d],v:[0,h,0],nu:nz,nv:ny,n:[-1,0,0]},
+    {id:4,o:[x0,y0+h,z0+d],u:[w,0,0],v:[0,0,-d],nu:nx,nv:nz,n:[0,1,0]},
+    {id:5,o:[x0,y0,z0],u:[w,0,0],v:[0,0,d],nu:nx,nv:nz,n:[0,-1,0]}
   ];
   defs.forEach(function(f){
     var qs=makeGridQuads(f.o,f.u,f.v,f.nu,f.nv,f.n);
@@ -266,7 +315,6 @@ function buildBox(it){
     [x0,y0,z0],[x0+w,y0,z0],[x0+w,y0+h,z0],[x0,y0+h,z0],
     [x0,y0,z0+d],[x0+w,y0,z0+d],[x0+w,y0+h,z0+d],[x0,y0+h,z0+d]
   ];
-  /* każda krawędź ma indeksy dwóch sąsiednich ścian */
   var rawEdges=[
     [0,1,1,5],[1,2,1,2],[2,3,1,4],[3,0,1,3],
     [4,5,0,5],[5,6,0,2],[6,7,0,4],[7,4,0,3],
@@ -331,7 +379,6 @@ function buildCyl(it){
       ]});
     }
   }
-  /* denka walca + krawędzie denek */
   var nBot=xnorm([0,-1,0]),nTop=xnorm([0,1,0]);
   var botPts=rings[0].slice().reverse();
   var topPts=rings[nLen].slice();
@@ -394,7 +441,6 @@ function draw(){
   var cx=cssW*0.5,cy=cssH*0.5;
   function proj(pc){return [cx+(pc[0]/pc[2])*focal,cy-(pc[1]/pc[2])*focal];}
 
-  /* 1. Tło pokoju: ściana główna, ściana lewa, podłoga */
   var bgPolys=[];
   for(var ri=0;ri<roomQuads.length;ri++){
     var rq=roomQuads[ri];
@@ -431,7 +477,6 @@ function draw(){
     ctx.beginPath();ctx.moveTo(s0[0],s0[1]);ctx.lineTo(s1[0],s1[1]);ctx.stroke();
   }
 
-  /* 2. Elementy sceny */
   var K=KROKI[cur];
   var drawList=[];
   for(var idx=0;idx<items.length;idx++){
@@ -453,7 +498,6 @@ function draw(){
     var frontFlags=[true,true,true,true,true,true];
     var opaque=alpha>=0.99;
     if(obj.isBox&&opaque){
-      /* Wyznacz które ze 6 ścian pudełka są zwrócone do kamery */
       frontFlags=[false,false,false,false,false,false];
       var x0=it.x*MM,y0=it.y*MM,z0=it.z*MM+dz;
       var w=it.w*MM,h=it.h*MM,d=it.d*MM;
@@ -515,7 +559,6 @@ function draw(){
     }
   }
 
-  /* Sortowanie od najdalszych do najbliższych; krawędzie lekko przed ścianą */
   drawList.sort(function(a,c){return c.z-a.z;});
   ctx.lineJoin='round';
   for(var i=0;i<drawList.length;i++){
@@ -544,7 +587,6 @@ function draw(){
   }
 }
 
-/* Sterowanie kamerą (mysz + dotyk: obrót, przesunięcie, pinch-zoom) */
 var ptrs=new Map();
 var lastPinchDist=0,lastPinchMid=null;
 function panCamera(dx,dy){
@@ -623,7 +665,6 @@ resize();
 
 def main():
     model = open(MODEL, encoding='utf-8').read()
-    import subprocess
     stan = subprocess.run(['git', 'log', '-1', '--format=%cs %h', '--', MODEL], capture_output=True, text=True,
                           cwd=TU).stdout.strip() or 'bieżący'
     html = (HTML.replace('__MODEL__', model).replace('__KROKI__', json.dumps(KROKI, ensure_ascii=False))

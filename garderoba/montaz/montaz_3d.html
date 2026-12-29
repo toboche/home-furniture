@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garderoba: montaż 3D krok po kroku</title>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--foreground,#1f1d1a);background:var(--background,#f4f1ea)}
+#app{display:flex;height:100%}
+#panel{width:380px;max-width:44vw;overflow:auto;padding:16px 18px;box-sizing:border-box;background:var(--card,#fbfaf6);border-right:1px solid var(--border,#ddd6c8)}
+#view{flex:1;position:relative;min-width:0;min-height:240px;overflow:hidden;background:var(--background,#f4f1ea)}
+#scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#scene.grabbing{cursor:grabbing}
+h1{font-size:18px;font-weight:700;margin:0 0 4px}
+.sub{font-size:13px;color:var(--muted-foreground,#6b665c);margin-bottom:10px;line-height:1.4}
+.top-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.top-links a{font-size:12px;font-weight:600;color:var(--foreground,#1f1d1a);text-decoration:none;padding:4px 9px;border:1px solid var(--border,#c9c1b1);border-radius:6px;background:var(--content,#fff)}
+ol{padding-left:22px;margin:8px 0 14px}
+ol li{font-size:13.5px;padding:3px 0;cursor:pointer;color:var(--muted-foreground,#6b665c)}
+ol li.on{color:var(--foreground,#1f1d1a);font-weight:700}
+ol li.done{color:var(--foreground,#3d3a34);opacity:.82}
+#nav{display:flex;gap:8px;margin:6px 0 12px}
+button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--border,#c9c1b1);border-radius:8px;background:var(--content,#fff);color:var(--foreground,#1f1d1a);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#opis h2{font-size:15.5px;margin:0 0 6px}
+#opis ul{padding-left:18px;margin:0}
+#opis li{font-size:13.5px;line-height:1.5;margin-bottom:6px}
+.leg{font-size:12px;color:var(--muted-foreground,#6b665c);margin-top:14px;line-height:1.6}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+@media (max-width:720px){#app{flex-direction:column}#panel{width:auto;max-width:none;height:48%;border-right:0;border-bottom:1px solid var(--border,#ddd6c8)}}
+</style></head><body>
+<div id="app"><aside id="panel">
+<h1>Garderoba: montaż 3D krok po kroku</h1>
+<div class="sub">N, GN, L (bez konfirmatów), GL (bez konfirmatów), MOVENTO SZ1/SZ2, F1–F4. Przeciągnij widok, by obrócić; prawy przycisk/Shift: przesuń; kółko/dwa palce: przybliżenie.</div>
+<div class="top-links"><a href="instrukcja_ikea.html">Książeczka 2D (styl IKEA)</a></div>
+<div id="nav"><button id="prev" type="button">Wstecz</button><button id="next" type="button">Dalej</button></div>
+<div id="opis"></div>
+<ol id="lista"></ol>
+<div class="leg"><span class="sw" style="background:#f2a623"></span>nowe w tym kroku &nbsp; <span class="sw" style="background:#c5beb2"></span>płyta U702 18 mm &nbsp; <span class="sw" style="background:#eceae4"></span>skrzynki W960 16 mm<br>
+Źródło: model.js i ustalenia.md w repozytorium (stan 2026-11-19 11140ff). Obrys przerywany z przodu oznacza otwór drzwiowy (694 × 2014). Silnik 3D offline (Canvas, bez CDN).</div>
+</aside><div id="view"><canvas id="scene"></canvas></div></div>
+<script>
+/* ========================================================================
+   GARDEROBA (A/P02 07): DANE MODELU 3D (wszystko w milimetrach)
+   Patrząc od drzwi: ściana tylna = na wprost (przewody wodne), lewa = z gzymsem, przednia = z drzwiami.
+   Układ: X od lewej ściany ku prawej, Y od podłogi w górę, Z od tylnej ściany ku drzwiom.
+   Wymiary z pomiary.md (najmniejsze odczyty), decyzje z ustalenia.md.
+   Formatki (płyta 18 i skrzynki 16) mają nazwy 'KOD: opis'; format: wspolne/STRUKTURA.md, punkt 4.
+   Moduły: N / L = dolne korpusy szafki na wprost i po lewej (0–2120), GN / GL = górne korpusy (2120–2582),
+   S1/S2 = skrzynki szuflad. Wszystkie wymiary formatek i otworów w pełnych mm.
+   ======================================================================== */
+var HF_MODEL=(function(){
+'use strict';
+/* ---------- pomiary (pomiary.md) ---------- */
+var A=1825;            /* szerokość: lewa–prawa ściana przy ścianie przedniej */
+var AT=1829;           /* szerokość przy ścianie tylnej (PX + pion–prawa ściana, najmniejsza): tu stoi szafka na wprost */
+var G=1490;            /* głębokość: tylna–przednia ściana */
+var J=2586;            /* wysokość, najmniejsza (przy drzwiach) */
+var PX=692, PXM=700;   /* wysięg pionu od lewej ściany: przy podłodze / największy (lico pionu nie jest pionowe) */
+var PZ=563, PZM=573;   /* wysięg pionu od tylnej ściany: najmniejszy / największy */
+var T=925;             /* od lica pionu do ściany przedniej (najmniejszy) */
+var TP=1491;           /* ściana przednia przy lewej ścianie, od tylnej: najmniejsze PZ + T na tej samej wysokości (563 + 928 na 400) */
+var DX=164, DW=694, DH=2014;   /* drzwi: od prawej ściany, szerokość i wysokość w świetle ościeżnicy */
+var W1=2415, W2=317, W3=130, W4=120;   /* wylot wentylacyjny: wysokość środka, od lewej ściany, średnica, wysięg od lica pionu */
+var GZ1=333, GZ2=129, GZ3=927;         /* gzyms: wysokość, wysięg od lewej ściany, długość od pionu */
+var GR3=135, GR4=55;                   /* rura w gzymsie: góra od podłogi, wysięg poza lico gzymsu */
+var R1=513, R2=613, R3=180, R4=50;     /* przewody wodne: od prawej ściany, wysokość po zagięciu, wysięg (ok.) */
+var E1=210, E2=195;                    /* przyszłe gniazdko na ścianie przedniej: środek od lewej ściany, od podłogi */
+var L1=1131, L2=1000;                  /* lampa (oczko): środek od tylnej ściany, od lewej ściany */
+
+/* ---------- założenia (ustalenia.md) ---------- */
+var P=18, PS=16;       /* płyta korpusów i frontów / skrzynek szuflad */
+var LUZ=3;             /* luz: od pionu, przy prawej ścianie i ścianie przedniej */
+var LUZS=4;            /* luz pod sufitem (2026-11-18: 4 zamiast 3, łatwiejsze wsuwanie korpusów górnych) */
+var ODS=5;             /* odsunięcie korpusu od ściany za nim (regulacja przy montażu) */
+var SZCZ=2;            /* szczelina wokół frontów chowanych (2026-11-18: 2 zamiast 3, więcej regulacji zawiasów) */
+var HW=2120;           /* górna powierzchnia wieńca części otwartej = góra korpusów dolnych, dół korpusów górnych */
+var HG=J-LUZS;         /* góra szafek: 2582 */
+var ZF=PZM+LUZ;        /* płaszczyzna przodu szafki na wprost = tył boku LB1: 576 (3 przed najdalszym punktem pionu; do 2026-11-18: PZ + 3 + 18 = 583) */
+var XL=PXM+LUZ;        /* płaszczyzna przodu szafki po lewej = lewy bok szafki na wprost: 703 */
+var XP=AT-LUZ-1;       /* prawy bok szafki na wprost: 1825 (luz 4 przy prawej ścianie; szerokość 1122, połowy po 534) */
+var XM=(XL+XP)/2;      /* oś przegrody: 1264 (połowy po 534) */
+var ZP=TP-LUZ;         /* koniec szafki po lewej przy ścianie przedniej: 1488 (do 2026-11-19: PZ + T − 3 = 1485) */
+var HD=HW-P-65;        /* oś drążka: 65 pod spodem wieńca = 2037 */
+var HK1=1000;          /* przedział na krótsze kurtki (połowa lewa szafki na wprost, szafka po lewej) */
+var YP=[GZ1+2];        /* spody półek na buty: 335 (2 mm nad gzymsem), dalej dwa przedziały po równo */
+var SZD=208;           /* przedział szuflady */
+var ZO=R4+5;           /* tylne lico osłony przewodów: 55 od ściany */
+var WYC1=GZ2+GR4+5, WYC2=GZ2+5, WYCH=YP[0];   /* wycięcia boków L wokół gzymsu (od ściany lewej): przy pionie (z rurą) do 189, przy ścianie przedniej do 134; wysokość 335 */
+var NL1=500, NL2=600;  /* prowadnice MOVENTO 760H (40 kg, NL do 600): SZ1, SZ2 (audyt v1: NL 650 jest tylko w 766H) */
+var HSK=180;           /* wysokość boków skrzynek (≤ przedział − 23 = 185, katalog Blum) */
+(function(){var b2=(HW-P-HK1-P-SZD-(YP[0]+P)-2*P)/2;YP.push(YP[0]+P+Math.floor(b2));YP.push(YP[0]+2*P+2*b2);})();   /* 335, 596, 858 (przedziały 243 i 244) */
+var YK=HW-P-HK1-P;     /* spód płyty pod kurtkami: 1084 */
+
+var C={bok:0xcdbb95,tyl:0xb9a37a,pol:0xd8c7a3,front:0x2f9e8f,skr:0xb08a5b};
+var ITEMS=[
+  /* ===== Pomieszczenie ===== */
+  {n:'Pion (wysięg '+PXM+' od lewej ściany, '+PZ+' od tylnej; przy podłodze '+PX+')',layer:'Pion i gzyms',x:0,y:0,z:0,w:PXM,h:J,d:PZM,c:0xd9d4ca},
+  {n:'Gzyms ('+GZ2+' × '+GZ1+', długość '+GZ3+')',layer:'Pion i gzyms',x:0,y:0,z:G-GZ3,w:GZ2,h:GZ1,d:GZ3,c:0xc7c1b5},
+  {n:'Rura wystająca z gzymsu (wysięg '+GR4+', do '+GR3+' od podłogi; szerokość 80 założona)',layer:'Osprzęt',x:GZ2,y:0,z:G-GZ3,w:GR4,h:GR3,d:80,c:0xb08d57},
+  /* przewód docięty 3 przed bokiem GLB1 (wysięg 10 zamiast 120), żeby korpus górny GL dało się wsunąć wzdłuż X;
+     połączenie z kratką krótką tuleją przez otwór w GLB1 po ustawieniu korpusu (audyt v2, GD-08) */
+  {t:'cyl',n:'Przewód wentylacyjny Ø'+W3+' docięty do '+(ZF-LUZ)+' od ściany tylnej, 3 przed bokiem GLB1 (było '+W4+' od pionu)',layer:'Osprzęt',cx:W2,cy:W1,z:PZ,r:W3/2,len:ZF-LUZ-PZ,c:0x6b7b8c},
+  {t:'cyl',n:'Tuleja Ø125 przez otwór w GLB1 do kratki (wkładana po ustawieniu korpusu GL)',layer:'Osprzęt',cx:W2,cy:W1,z:ZF-LUZ,r:62,len:LUZ+P,c:0x8a96a3},
+  {n:'Przewód wodny R1 ('+R1+' od prawej ściany, do ok. '+R3+', wysięg ok. '+R4+')',layer:'Osprzęt',x:AT-R1-20,y:0,z:0,w:40,h:R3,d:R4,c:0xc0392b},
+  {n:'Przewód wodny R2 ('+R2+' od prawej ściany, do ok. '+R3+', wysięg ok. '+R4+')',layer:'Osprzęt',x:AT-R2-20,y:0,z:0,w:40,h:R3,d:R4,c:0x2e5fb3},
+  {n:'Gniazdko (E1 '+E1+' od lewej ściany, E2 '+E2+' od podłogi)',layer:'Osprzęt',x:E1-40,y:E2-40,z:TP-2,w:80,h:80,d:2,c:0xe58a2b},   /* lico ściany przy lewej: TP; wysięg osprzętu do sprawdzenia */
+  {t:'cyl3',n:'Lampa (oczko) '+L2+' od lewej ściany, '+L1+' od tylnej',layer:'Osprzęt',ax:'y',px:L2,py:J-3,pz:L1,r:40,len:6,c:0xe0a526},
+
+  /* ===== Szafka na wprost, korpus dolny N (0–2120): przegroda NP na pół, plecy 18 na całą szerokość, bez dna ===== */
+  {n:'NB-1: bok lewy dolny (przy pionie)',layer:'Ścianki boczne',x:XL,y:0,z:ODS,w:P,h:HW,d:ZF-ODS,c:C.bok},
+  {n:'NB-2: bok prawy dolny (przy prawej ścianie)',layer:'Ścianki boczne',x:XP-P,y:0,z:ODS,w:P,h:HW,d:ZF-ODS,c:C.bok},
+  {n:'NP: przegroda środkowa dolna (od podłogi do wieńca NW)',layer:'Ścianki boczne',x:XM-P/2,y:0,z:ODS+P,w:P,h:HW-P,d:ZF-ODS-P,c:C.bok},
+  {n:'NT: plecy dolne (nad osłoną przewodów, do wieńca NW)',layer:'Ścianki tylne',x:XL+P,y:YP[0],z:ODS,w:XP-XL-2*P,h:HW-P-YP[0],d:P,c:C.tyl},
+  {n:'NW: wieniec dolnego korpusu na '+HW+' (sufit części otwartej)',layer:'Półki',x:XL+P,y:HW-P,z:ODS,w:XP-XL-2*P,h:P,d:ZF-ODS,c:C.pol},
+
+  /* ===== Szafka na wprost, korpus górny GN (2120–2582): dno, przegroda, plecy, wieniec, fronty F1 F2 ===== */
+  {n:'GNB-1: bok lewy górny (przy pionie; zawiasy F1)',layer:'Ścianki boczne',x:XL,y:HW,z:ODS,w:P,h:HG-HW,d:ZF-ODS,c:C.bok},
+  {n:'GNB-2: bok prawy górny (przy prawej ścianie; zawiasy F2)',layer:'Ścianki boczne',x:XP-P,y:HW,z:ODS,w:P,h:HG-HW,d:ZF-ODS,c:C.bok},
+  {n:'GND: dno korpusu górnego',layer:'Półki',x:XL+P,y:HW,z:ODS,w:XP-XL-2*P,h:P,d:ZF-ODS,c:C.pol},
+  {n:'GNG: wieniec górny',layer:'Półki',x:XL+P,y:HG-P,z:ODS,w:XP-XL-2*P,h:P,d:ZF-ODS,c:C.pol},
+  {n:'GNP: przegroda środkowa górna',layer:'Ścianki boczne',x:XM-P/2,y:HW+P,z:ODS+P,w:P,h:HG-HW-2*P,d:ZF-ODS-P,c:C.bok},
+  {n:'GNT: plecy górne',layer:'Ścianki tylne',x:XL+P,y:HW+P,z:ODS,w:XP-XL-2*P,h:HG-HW-2*P,d:P,c:C.tyl},
+
+  /* ===== Szafka po lewej, korpus dolny L (0–2120): boki z wycięciem wokół gzymsu, plecy 18 nad gzymsem ===== */
+  {n:'LB1: bok dolny przy pionie (wycięcie '+(WYC1-ODS)+' × '+WYCH+' wokół gzymsu i rury)',layer:'Ścianki boczne',x:ODS,y:0,z:ZF,w:XL-ODS,h:HW,d:P,c:C.bok},
+  {n:'LB2: bok dolny przy ścianie przedniej (wycięcie '+(WYC2-ODS)+' × '+WYCH+' wokół gzymsu; otwór na gniazdko)',layer:'Ścianki boczne',x:ODS,y:0,z:ZP-P,w:XL-ODS,h:HW,d:P,c:C.bok},
+  {n:'LT: plecy dolne (nad gzymsem, do wieńca LW)',layer:'Ścianki tylne',x:ODS,y:YP[0],z:ZF+P,w:P,h:HW-P-YP[0],d:ZP-ZF-2*P,c:C.tyl},
+  {n:'LW: wieniec dolnego korpusu na '+HW,layer:'Półki',x:ODS,y:HW-P,z:ZF+P,w:XL-ODS,h:P,d:ZP-ZF-2*P,c:C.pol},
+  {n:'LK: płyta pod kurtkami',layer:'Półki',x:ODS+P,y:YK,z:ZF+P,w:XL-ODS-P,h:P,d:ZP-ZF-2*P,c:C.pol},
+
+  /* ===== Szafka po lewej, korpus górny GL (2120–2582): otwarta półka bez frontów ===== */
+  {n:'GLB1: bok górny przy pionie (otwór na przewód wentylacyjny)',layer:'Ścianki boczne',x:ODS,y:HW,z:ZF,w:XL-ODS,h:HG-HW,d:P,c:C.bok},
+  {n:'GLB2: bok górny przy ścianie przedniej',layer:'Ścianki boczne',x:ODS,y:HW,z:ZP-P,w:XL-ODS,h:HG-HW,d:P,c:C.bok},
+  {n:'GLD: dno korpusu górnego',layer:'Półki',x:ODS,y:HW,z:ZF+P,w:XL-ODS,h:P,d:ZP-ZF-2*P,c:C.pol},
+  {n:'GLG: wieniec górny',layer:'Półki',x:ODS,y:HG-P,z:ZF+P,w:XL-ODS,h:P,d:ZP-ZF-2*P,c:C.pol},
+  {n:'GLT: plecy górne',layer:'Ścianki tylne',x:ODS,y:HW+P,z:ZF+P,w:P,h:HG-HW-2*P,d:ZP-ZF-2*P,c:C.tyl},
+
+  /* wycięcia w bokach L: tylko poglądowo (formatki są prostokątami, wycięcie w uwagach do zamówienia) */
+  {n:'Wycięcie w LB1 ('+(WYC1-ODS)+' × '+WYCH+', narożnik dolny przy ścianie)',layer:'Wycięcia',x:ODS,y:0,z:ZF-0.5,w:WYC1-ODS,h:WYCH,d:P+1,c:0xd23c3c,o:0.45},
+  {n:'Wycięcie w LB2 ('+(WYC2-ODS)+' × '+WYCH+', narożnik dolny przy ścianie)',layer:'Wycięcia',x:ODS,y:0,z:ZP-P-0.5,w:WYC2-ODS,h:WYCH,d:P+1,c:0xd23c3c,o:0.45},
+  /* kratka prostokątna nasunięta na przewód wentylacyjny, od strony półek (wymiar 180 × 180 ZAŁOŻONY) */
+  {n:'Kratka wentylacyjna prostokątna na przewodzie Ø'+W3+' (180 × 180 założone)',layer:'Osprzęt',x:W2-90,y:W1-90,z:ZF+P,w:180,h:180,d:8,c:0xe0a526},
+
+  /* drążki na kurtki Ø25 */
+  {t:'cyl3',n:'Drążek na kurtki N, połowa lewa (oś '+HD+')',layer:'Drążki',ax:'x',px:(XL+P+XM-P/2)/2,py:HD,pz:(ODS+P+ZF)/2,r:12.5,len:XM-P/2-XL-P,c:0x9aa5ad},
+  {t:'cyl3',n:'Drążek na dłuższe kurtki N, połowa prawa (oś '+HD+')',layer:'Drążki',ax:'x',px:(XM+P/2+XP-P)/2,py:HD,pz:(ODS+P+ZF)/2,r:12.5,len:XP-P-XM-P/2,c:0x9aa5ad},
+  {t:'cyl3',n:'Drążek na kurtki L, wzdłuż ściany (oś '+HD+')',layer:'Drążki',ax:'z',px:(ODS+P+XL)/2,py:HD,pz:(ZF+ZP)/2,r:12.5,len:ZP-ZF-2*P,c:0x9aa5ad}
+];
+
+function add(it){ITEMS.push(it);return it;}
+
+/* ---------- połowy szafki N ---------- */
+var H1={x0:XL+P,x1:XM-P/2}, H2={x0:XM+P/2,x1:XP-P}, ZW=ODS+P;   /* wnętrze: od lica pleców 23 do 576 */
+var ns=0;
+function polkaN(h,y,opis){ns++;add({n:'NS-'+ns+': półka nad butami ('+opis+')',layer:'Półki',x:h.x0,y:y,z:ZW,w:h.x1-h.x0,h:P,d:ZF-ZW,c:C.pol});}
+[[H1,'1'],[H2,'2']].forEach(function(q){
+  var h=q[0];
+  add({n:'NO-'+q[1]+': osłona przewodów wodnych, zdejmowana (0–'+YP[0]+', '+ZO+'–'+(ZO+P)+' od ściany)',layer:'Ścianki tylne',x:h.x0,y:0,z:ZO,w:h.x1-h.x0,h:YP[0],d:P,c:C.tyl});
+  /* osłona bez konfirmatów: u góry 2 kątowniki pod półką (od strony pokoju, niewidoczne), na dole 2 zatrzaski magnetyczne
+     na bokach za osłoną (blaszki na tylnym licu osłony); zdjęcie: odkręcić kątowniki, odciągnąć dół od magnesów */
+  [h.x0+60,h.x1-80].forEach(function(x){add({n:'Kątownik osłony NO-'+q[1]+' (pod półką, wkręty w półkę i osłonę)',layer:'Osprzęt',x:x,y:YP[0]-20,z:ZO+P,w:20,h:20,d:20,c:0x8a8f94});});
+  [[h.x0,1],[h.x1-12,-1]].forEach(function(m){add({n:'Zatrzask magnetyczny osłony NO-'+q[1]+' (na boku, za osłoną)',layer:'Osprzęt',x:m[0],y:40,z:ZO-14,w:12,h:30,d:14,c:0x5a6068});});
+});
+polkaN(H1,YP[0],'połowa lewa, 1');polkaN(H1,YP[1],'połowa lewa, 2');polkaN(H1,YP[2],'połowa lewa, 3');
+polkaN(H2,YP[0],'połowa prawa, 1');polkaN(H2,YP[1],'połowa prawa, 2; dno przedziału na dłuższe kurtki');
+add({n:'NK: płyta pod kurtkami (połowa lewa)',layer:'Półki',x:H1.x0,y:YK,z:ZW,w:H1.x1-H1.x0,h:P,d:ZF-ZW,c:C.pol});
+for(var i=0;i<3;i++){add({n:'LS-'+(i+1)+': półka nad butami '+(i+1),layer:'Półki',x:ODS+P,y:YP[i],z:ZF+P,w:XL-ODS-P,h:P,d:ZP-ZF-2*P,c:C.pol});}
+
+/* ---------- fronty górne N: chowane, TIP-ON, zawiasy po zewnętrznych stronach ---------- */
+var YF0=HW+P+SZCZ, YF1=HG-P-SZCZ;   /* 2140–2562: między dnem GND a wieńcem GNG */
+function zawiasy(fx,fw,lewa){var cx=lewa?fx+22.5:fx+fw-22.5;[YF0+100,YF1-100].forEach(function(cy){
+  add({n:'Zawias wpuszczany ('+(lewa?'lewa':'prawa')+')',layer:'Zawiasy',x:cx-17.5,y:cy-17.5,z:ZF-P+1,w:35,h:35,d:11,c:0x2b3034});});}
+add({n:'F1: front górny, połowa lewa (chowany, TIP-ON)',layer:'Fronty',x:H1.x0+SZCZ,y:YF0,z:ZF-P,w:H1.x1-H1.x0-2*SZCZ,h:YF1-YF0,d:P,c:C.front,o:0.55});
+add({n:'F2: front górny, połowa prawa (chowany, TIP-ON)',layer:'Fronty',x:H2.x0+SZCZ,y:YF0,z:ZF-P,w:H2.x1-H2.x0-2*SZCZ,h:YF1-YF0,d:P,c:C.front,o:0.55});
+zawiasy(H1.x0+SZCZ,H1.x1-H1.x0-2*SZCZ,true);
+zawiasy(H2.x0+SZCZ,H2.x1-H2.x0-2*SZCZ,false);
+
+/* ---------- szuflady: Blum MOVENTO do TIP-ON BLUMOTION, skrzynki 16, fronty chowane ----------
+   Katalog Blum (drewniane skrzynki, bok 16): szer. wewn. = LW − 42, długość = NL − 10, dno wpuszczone 13,
+   prześwit pod skrzynką 16, nad skrzynką min. 7 (wysokość skrzynki ≤ przedział − 23); głębokość za frontem chowanym
+   przyjęta z zapasem ≥ NL + 7 (katalog: NL + X + 3, +3 z regulacją głębokości).
+   Tył skrzynki stoi na dnie, dno sięga do końca boków: wariant Blum „bez podcięć” (option – no notching), zgodny z TIP-ON
+   BLUMOTION (pod dnem wolne 13 na całej szerokości, katalog wymaga podcięć min. 125); otwory Ø6 × 10 pod haki prowadnic
+   w tylnej krawędzi dna, 7 nad spodem dna (20 nad dolną krawędzią boków), 11 od wewnętrznego lica boków.
+   Pola sz/rola/ruch/skok: kontrola kolizji przy otwieraniu (garderoba/sprawdz_szuflady.js). */
+function szuflada(kod,fkod,opis,przodX,LW,NL,y0,b){
+  /* b: {x0,x1,z0,z1} wnętrze przedziału; przód na x1 (przodX) albo z1 */
+  var SKW=LW-42,DB=NL-10,yb=y0+16,REC=13,fh=SZD-2*SZCZ,r=przodX?'x':'z';
+  var tag=function(it,rola){it.sz=fkod;it.rola=rola;it.ruch=r;it.skok=NL;return add(it);};
+  var H=HSK, HC=H-REC-PS;   /* czoło i tył skrzynki stoją na dnie */
+  if(przodX){
+    var zc=(b.z0+b.z1)/2, z0=zc-SKW/2-PS, xf=b.x1-P, x0=xf-DB;
+    tag({n:fkod+': front szuflady '+opis+' (chowany, TIP-ON)',layer:'Fronty',x:xf,y:y0+SZCZ,z:b.z0+SZCZ,w:P,h:fh,d:b.z1-b.z0-2*SZCZ,c:C.front,o:0.8},'front');
+    tag({n:kod+'B-1: skrzynka '+opis+': bok',layer:'Skrzynki szuflad',x:x0,y:yb,z:z0,w:DB,h:H,d:PS,c:C.skr},'skrzynka');
+    tag({n:kod+'B-2: skrzynka '+opis+': bok',layer:'Skrzynki szuflad',x:x0,y:yb,z:z0+PS+SKW,w:DB,h:H,d:PS,c:C.skr},'skrzynka');
+    tag({n:kod+'D: skrzynka '+opis+': dno',layer:'Skrzynki szuflad',x:x0,y:yb+REC,z:z0+PS,w:DB,h:PS,d:SKW,c:C.skr},'skrzynka');
+    tag({n:kod+'C-1: skrzynka '+opis+': czoło',layer:'Skrzynki szuflad',x:xf-PS,y:yb+REC+PS,z:z0+PS,w:PS,h:HC,d:SKW,c:C.skr},'skrzynka');
+    tag({n:kod+'C-2: skrzynka '+opis+': tył',layer:'Skrzynki szuflad',x:x0,y:yb+REC+PS,z:z0+PS,w:PS,h:HC,d:SKW,c:C.skr},'skrzynka');
+  }else{
+    var xc=(b.x0+b.x1)/2, x0b=xc-SKW/2-PS, zf=b.z1-P, z0b=zf-DB;
+    tag({n:fkod+': front szuflady '+opis+' (chowany, TIP-ON)',layer:'Fronty',x:b.x0+SZCZ,y:y0+SZCZ,z:zf,w:b.x1-b.x0-2*SZCZ,h:fh,d:P,c:C.front,o:0.8},'front');
+    tag({n:kod+'B-1: skrzynka '+opis+': bok',layer:'Skrzynki szuflad',x:x0b,y:yb,z:z0b,w:PS,h:H,d:DB,c:C.skr},'skrzynka');
+    tag({n:kod+'B-2: skrzynka '+opis+': bok',layer:'Skrzynki szuflad',x:x0b+PS+SKW,y:yb,z:z0b,w:PS,h:H,d:DB,c:C.skr},'skrzynka');
+    tag({n:kod+'D: skrzynka '+opis+': dno',layer:'Skrzynki szuflad',x:x0b+PS,y:yb+REC,z:z0b,w:SKW,h:PS,d:DB,c:C.skr},'skrzynka');
+    tag({n:kod+'C-1: skrzynka '+opis+': czoło',layer:'Skrzynki szuflad',x:x0b+PS,y:yb+REC+PS,z:zf-PS,w:SKW,h:HC,d:PS,c:C.skr},'skrzynka');
+    tag({n:kod+'C-2: skrzynka '+opis+': tył',layer:'Skrzynki szuflad',x:x0b+PS,y:yb+REC+PS,z:z0b,w:SKW,h:HC,d:PS,c:C.skr},'skrzynka');
+  }
+}
+var YS=YP[2]+P;   /* dół przedziału szuflady: 876 */
+szuflada('S1','F3','SZ1 (N, połowa lewa)',false,H1.x1-H1.x0,NL1,YS,{x0:H1.x0,x1:H1.x1,z0:ZW,z1:ZF});
+szuflada('S2','F4','SZ2 (L)',true,ZP-ZF-2*P,NL2,YS,{x0:ODS+P,x1:XL,z0:ZF+P,z1:ZP-P});
+
+return {
+  title:'Garderoba 3D',
+  room:{W:AT,D:G,H:J},   /* ściany rysowane prosto: szerokość przy ścianie tylnej (przy przedniej A = 1825) */
+  wallThickness:100,
+  openings:[{wall:'przod',pos:A-DX-DW,w:DW,y:0,h:DH}],
+  views:{iso:[3.3,2.7,3.6],front:[0.91,1.3,4.9],top:[0.91,5.6,1.15],left:[-3.6,1.5,0.75]},
+  conceptLayers:[],
+  hiddenLayers:[],
+  fixedLayers:['Pion i gzyms','Osprzęt','Wycięcia'],
+  boardLayers:['Półki','Ścianki boczne','Ścianki tylne','Fronty'],
+  boardColor:{hex:0xc9c2b6,label:'docelowy: Egger U702 ST9 Kaszmir (od 2026-11-19)'},
+  variants:[],
+  items:ITEMS
+};
+})();
+
+</script>
+<script>
+(function(){
+var M=HF_MODEL, KROKI=[{"tytul": "Przygotowanie formatek i otworów", "kamera": {"cel": [920, 1260, 680], "oko": [3150, 2400, 3250]}, "nowe": [], "opis": ["Segregacja wspólnej dostawy 21850722: 92 szt. kaszmirowych 18 mm U702 ST9 = 56 szt. pralni (PR-, w tym 2 zapasowe fronty PR-F8 i PR-F10 bez zawiasów — odłożyć!) oraz 36 szt. garderoby (GD-: korpusy N, GN, L, GL i 4 fronty GD-F1..GD-F4); 10 szt. białych 16 mm W960 SM bez okleiny = WYŁĄCZNIE skrzynki szuflad GD-SZ1 i GD-SZ2!", "Poszerzenie przelotowych Ø5 → Ø7 (wiertło Maro 7 × 50 z 6.5a) + pogłębienie 10,4 mm (6.5b) wyłącznie w N i GN. NIE poszerzać Ø5 w białych skrzynkach 16 mm — tam tylko stożkowo pogłębić pod łby konfirmatów 5 × 40!", "Wycięcia narożników wokół gzymsu/rury: LB1 (184 × 335) i LB2 (129 × 335). Otwór Ø127 mm w GLB1: uwaga na trzpień HEX 11 mm vs futerko wkrętarki 10 mm — wiercić w młotowiertarce z uchwytem SDS+ 13 mm BEZ UDARU!", "Przewód wentylacyjny dociąć na 573 mm od ściany tylnej (3 mm przed GLB1). Otwór Ø66–68 w LB2 trasować dopiero po przymiarce na sucho! Zdjąć lub osłonić oczko w suficie (L1=1131, L2=1000)."]}, {"tytul": "Skrzynki szuflad GD-SZ1 i GD-SZ2 (16 mm, poza garderobą)", "kamera": {"cel": [760, 980, 760], "oko": [2150, 1780, 2150]}, "nowe": ["S1B-", "S1D:", "S1C-", "S2B-", "S2D:", "S2C-"], "opis": ["Składane na rozgrzewkę poza garderobą z 10 białych formatek 16 mm W960 SM: WYŁĄCZNIE konfirmaty 5 × 40 mm (5.15, 34 szt.) z licowaniem łbów pogłębiaczem 10,4 mm (6.5b) — NIE używać konfirmatów 7 × 50 (1D.4)!", "Wariant Blum bez podcięć tyłu (czoło i tył na dnie): wywiercić 2× Ø6 × 10 mm w tylnej krawędzi dna (7 mm nad spodem dna / 20 mm nad dołem boków, 11 mm od wewnętrznego lica boku, wzornik 3D Blum T65.1000.02).", "OBOWIĄZKOWE OSTRZEŻENIE TAK / NIE: sprzęgła MOVENTO T51.7601L/R (1B.6/1B.7) przykręcać do dna 16 mm WYŁĄCZNIE krótkimi wkrętami Ø3,5 × 15 mm (5.5b) — NIE 3,5 × 16 ani 4,0 × 16!", "Dociąć wałek synchronizacji Blum T60.1125W (1B.3): 267 mm dla SZ1 oraz 609 mm dla SZ2 (razem 876 mm ≤ 1125 mm)."]}, {"tytul": "Korpus dolny N (na wprost, 0–2120)", "kamera": {"cel": [1260, 1080, 300], "oko": [2250, 1850, 2750]}, "nowe": ["NB-1:", "NB-2:", "NP:", "NT:", "NW:", "NS-", "NK:"], "ukryj": ["S1B-", "S1D:", "S1C-", "S2B-", "S2D:", "S2C-"], "opis": ["Skręcić na środku pustego pokoju na konfirmatach 7 × 50 mm (1D.4, 85 szt.), postawić (przekątna boku 2197 < sufit 2586) i dosunąć do ściany tylnej z twardymi podkładkami dystansowymi 5 mm PET-G (ODS=5 mm; luz 3 mm do pionu, 4 mm do prawej ściany).", "Zakotwić przez plecy NT przez podkładki 5 mm: Fischer DuoPower 8 × 65 (5.1) + wkręty z pełnym gwintem Domax CPW 6,0 × 100 TX30 (5.2a) + podkładki M6 DIN 9021 (5.2b).", "Nakleić 6× zaślepki ABS 14 mm Kaszmir 5981 BS (1D.6) na 6 widocznych łbów konfirmatów w przegrodzie NP (połączenia NP → NK i NP → NS-3)."]}, {"tytul": "Korpus górny GN (2120–2582, PRZED korpusem L!)", "kamera": {"cel": [1260, 2240, 300], "oko": [2250, 2520, 2450]}, "nowe": ["GNB-1:", "GNB-2:", "GND:", "GNG:", "GNP:", "GNT:"], "ukryj": ["S1B-", "S1D:", "S1C-", "S2B-", "S2D:", "S2C-"], "opis": ["Złożyć POZA garderobą na konfirmatach 7 × 50 mm (1D.4, 32 szt.) — korpus ma 462 × 571 mm i przechodzi przez drzwi 694 mm.", "Wnieść i podnieść na wieniec NW ZANIM powstanie korpus dolny L (wtedy jest miejsce na manewr; luz pod sufitem 4 mm).", "Skręcić przez dno GND w wieniec NW 6× wkrętem stożkowym Ø4,0 × 30 (5.6a, z dala od konfirmatów) i zakotwić GNT do ściany przez podkładki 5 mm (5.1 + 5.2a + 5.2b)."]}, {"tytul": "Korpus dolny L (po lewej, BEZ KONFIRMATÓW — na miejscu!)", "kamera": {"cel": [480, 1080, 960], "oko": [3050, 1980, 2750]}, "nowe": ["LB1:", "LB2:", "LT:", "LW:", "LK:", "LS-", "Wycięcie w LB"], "ukryj": ["S1B-", "S1D:", "S1C-", "S2B-", "S2D:", "S2C-"], "opis": ["Wstawić LB1 (wycięcie 184 × 335) i LB2 (wycięcie 129 × 335) nad gzymsem. Po przymiarce LB2 na sucho wytrasować nad puszką Ø60 i wyciąć otwór Ø66–68 na Simet PD60!", "Wsunąć od pokoju LT, LS-1..LS-3, LK, LW i połączyć ~38 łącznikami narożnymi Kaszmir U702 (1D.9) od środka wkrętami Ø3,5 × 15 (5.5b, adapter kątowy 90° 6.11a).", "OBOWIĄZKOWE OSTRZEŻENIE: w przedziałach 243–244 mm przykręcić połówkę łącznika do półki PRZED wsunięciem; wszystkie 6 łączników przy LK NA GÓRZE LK (pod LK pracuje SZ2/F4!), 2 łączniki LS-1 ↔ LT NA GÓRZE LS-1 (pod LS-1 nie ma LT!), pod LS-1 przy bokach poza wycięciami (X ≥ 189), pod LW z dala od rozet drążka (X=363). Zakotwić LT przez podkładki 5 mm."]}, {"tytul": "Korpus górny GL (2120–2582, BEZ KONFIRMATÓW — kolejność a→b→c→d!)", "kamera": {"cel": [420, 2260, 980], "oko": [2450, 2550, 2150]}, "nowe": ["GLD:", "GLB1:", "GLB2:", "GLT:", "GLG:"], "ukryj": ["S1B-", "S1D:", "S1C-", "S2B-", "S2D:", "S2C-", "Wycięcie w LB"], "opis": ["Składany na miejscu z pojedynczych płyt na ~16 łącznikach Kaszmir U702 (1D.9 + Ø3,5 × 15 z 5.5b) w ŚCISŁEJ KOLEJNOŚCI:", "(a) GLD położyć na LW i przykręcić 4× Ø4,0 × 30 (5.6a); (b) postawić GLB1 i GLB2 na bokach L i połączyć łącznikami NA GÓRZE GLD;", "(c) wsunąć GLT, skręcić łącznikami z bokami/GLD i zakotwić do ściany przez twarde podkładki 5 mm (5.1 + 5.2a + 5.2b);", "(d) włożyć wieniec GLG z wcześniej przykręconymi połówkami łączników POD GLG i dokręcić do boków oraz GLT."]}, {"tytul": "Instalacje: wentylacja GLB1 + gniazdo wpuszczane LB2", "kamera": {"cel": [420, 1320, 1020], "oko": [3350, 1650, 2650]}, "nowe": ["Tuleja Ø125", "Kratka wentylacyjna"], "podswietl": ["Gniazdko"], "ukryj": ["S1B-", "S1D:", "S1C-", "S2B-", "S2D:", "S2C-", "Wycięcie w LB"], "opis": ["Wentylacja w GLB1: wsunąć tuleję ze spiro Ø125 (4.5, dł. 60–80 mm) przez otwór Ø127 w GLB1 w docięty przewód za szczeliną 3 mm, uszczelnić taśmą alu FIXO (4.8) / opaską (4.9), założyć kratkę prostokątną od strony otwartych półek.", "Gniazdo w LB2: pierścień dystansowy z tworzywa samogasnącego Simet PD60 dociąć na ~21 mm (grubość LB2 18 + szczelina 3) i przykręcić do puszki Ø60 w ścianie wkrętami do tworzyw Simet W40 (Ø3,2 × 40 — NIE śruby metryczne M3!).", "Narożniki mostka mechanizmu dodatkowo przykręcić do LB2. Podłączenie przewodów wykonuje elektryk."]}, {"tytul": "Zdejmowane osłony przewodów wodnych NO-1, NO-2", "kamera": {"cel": [1260, 320, 280], "oko": [2100, 980, 2150]}, "nowe": ["NO-1:", "NO-2:", "Kątownik osłony", "Zatrzask magnetyczny"], "ukryj": ["S1B-", "S1D:", "S1C-", "S2B-", "S2D:", "S2C-", "Wycięcie w LB"], "opis": ["Bez konfirmatów — pełny dostęp serwisowy do przewodów wodnych R1 i R2 (55 mm od tylnej ściany).", "Na dole: po 2 białe zatrzaski magnetyczne (1D.13) przykręcone na bokach NB-1, NP, NB-2 za osłoną (Y ok. 40 mm) + stalowe blaszki na tylnym licu NO-1 i NO-2.", "U góry: po 2 kątowniki stalowe 20 × 20 (5.13c) pod półkami NS-1 i NS-4 od strony pokoju (wkręty Ø3,5 × 15 z 5.5b)."]}, {"tytul": "Prowadnice MOVENTO, szuflady SZ1/SZ2 i fronty F3/F4", "kamera": {"cel": [760, 980, 760], "oko": [2150, 1780, 2150]}, "nowe": ["F3:", "F4:"], "podswietl": ["S1B-", "S1D:", "S1C-", "S2B-", "S2D:", "S2C-"], "ukryj": ["Wycięcie w LB"], "opis": ["Prowadnice MOVENTO 760H5000S (1C.2 w N) i 760H6000S (1D.1 w L): pierwsza linia wkrętów DOKŁADNIE 57,5 mm od przedniej krawędzi korpusu (37 + front 18 + szczelina 2,5 mm; BEZ zderzaka 298.7600!).", "Założyć jednostki TIP-ON BLUMOTION L1 (T60L7340 z 1F.1), adaptery T60.000D i docięte wałki T60.1125W (267 mm w SZ1, 609 mm w SZ2). Włożyć skrzynki SZ1/SZ2.", "OBOWIĄZKOWE OSTRZEŻENIE TAK / NIE: fronty chowane GD-F3 i GD-F4 przykręcać przez otwory regulacyjne Ø6–8 od środka skrzynki WYŁĄCZNIE wkrętami PODKŁADKOWYMI Ø4,0 × 30 (5.6b) + podkładkami poszerzanymi M4 DIN 9021 (5.12) — NIE stożkowymi 5.6a! Wyregulować szczelinę 2,0–2,5 mm.", "UWAGA UŻYTKOWA: nie otwierać SZ1 i SZ2 jednocześnie — kolidują w narożniku już przy 25 mm wysuwu drugiej szuflady!"]}, {"tytul": "Drążki na kurtki Ø25 mm (3 szt., oś Y=2037)", "kamera": {"cel": [860, 1880, 650], "oko": [2650, 2200, 2650]}, "nowe": ["Drążek na"], "ukryj": ["Wycięcie w LB"], "opis": ["Dociąć 3 odcinki rury Ø25 mm z puli 2 × 1,5 m (1F.3a): 534 mm (N połowa lewa), 534 mm (N połowa prawa) oraz 876 mm (L wzdłuż ściany).", "Oś drążków: Y=2037 mm (65 mm pod spodem wieńców NW i LW), w połowie głębokości przedziałów (w L na X=363 mm).", "OBOWIĄZKOWE OSTRZEŻENIE: wszystkie 6 rozet odlewanych Shop Line (1F.3a–b) przykręcać wkrętami Ø3,5 × 16 mm (5.5a) zamiast krótkich wkrętów z woreczka!"]}, {"tytul": "Fronty górne chowane GD-F1 i GD-F2", "kamera": {"cel": [1260, 2240, 300], "oko": [2250, 2520, 2450]}, "nowe": ["F1:", "F2:", "Zawias wpuszczany"], "ukryj": ["Wycięcie w LB"], "opis": ["OBOWIĄZKOWE OSTRZEŻENIE TAK / NIE: ODRZUCIĆ prowadniki fasolkowe 173L6100 z pudełek pralni (1C.1)! W GNB-1 i GNB-2 przykręcić WYŁĄCZNIE mimośrodowe 173H7100 (1B.5) wkrętami Ø4,0 × 16 (5.4) w pilotach CNC Ø3 × 12 (57 mm od krawędzi).", "Na wszystkie 4 zawiasy wpuszczane Blum 70T3790.TL INSERTA bez sprężyny (1B.1) założyć 4× ogranicznik kąta otwarcia 86° (70T3553 z 1B.2) — po 2 na F1 i F2!", "Długie TIP-ON 956A1004 + adaptery 956A1201 (1E.1) przykręcić po obu stronach przegrody GNP cofnięte o 40 mm od przodu i OBOWIĄZKOWO rozsunięte w pionie o ΔY ≥ 30 mm (wkręty Ø3,5 × 15 z 5.5b). Wyregulować szczelinę 2,0 mm.", "Wykończenie po montażu: akryl (5.14) do szczelin przy ścianach dobierać na żywo do ścinka U702 (NIE brać Soudal Beżowy 137684 — wysycha na różowo/łososiowo!)."]}], ZAWSZE_W=["Pion i gzyms"], ZAWSZE_N=["Rura wystająca", "Przewód wentylacyjny", "Przewód wodny", "Gniazdko", "Lampa"], MM=0.001;
+var BOARD=0xc5beb2, BOX16=0xf1efe9, NEW=0xf2a623;
+var NEAR=0.05, FOV=40*Math.PI/180;
+var LIGHT=norm([0.40,0.78,0.48]);
+
+var cur=0;
+var lista=document.getElementById('lista');
+var opisEl=document.getElementById('opis');
+var prevBtn=document.getElementById('prev');
+var nextBtn=document.getElementById('next');
+var viewEl=document.getElementById('view');
+var canvas=document.getElementById('scene');
+var ctx=canvas.getContext('2d');
+
+function starts(n,list){for(var i=0;i<list.length;i++){if(n.indexOf(list[i])===0)return true;}return false;}
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function add3(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+function sub3(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function mul3(a,s){return [a[0]*s,a[1]*s,a[2]*s];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function norm(a){var l=Math.sqrt(dot(a,a));return l>1e-12?[a[0]/l,a[1]/l,a[2]/l]:[0,1,0];}
+function hexRgb(h){return [(h>>16)&255,(h>>8)&255,h&255];}
+function shadeRgba(rgb,factor,alpha){
+  var r=Math.round(clamp(rgb[0]*factor,0,255));
+  var g=Math.round(clamp(rgb[1]*factor,0,255));
+  var b=Math.round(clamp(rgb[2]*factor,0,255));
+  return alpha<0.999?'rgba('+r+','+g+','+b+','+alpha.toFixed(3)+')':'rgb('+r+','+g+','+b+')';
+}
+
+KROKI.forEach(function(k,i){
+  var li=document.createElement('li');
+  li.textContent=k.tytul;
+  li.onclick=function(){go(i);};
+  lista.appendChild(li);
+});
+prevBtn.onclick=function(){go(cur-1);};
+nextBtn.onclick=function(){go(cur+1);};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight')go(cur+1);
+  else if(e.key==='ArrowLeft')go(cur-1);
+});
+
+var cam={target:[0.92,1.26,0.68],az:0.65,el:0.30,dist:3.6};
+function setCameraFromStep(k){
+  var c=k.kamera;
+  var t=[c.cel[0]*MM,c.cel[1]*MM,c.cel[2]*MM];
+  var e=[c.oko[0]*MM,c.oko[1]*MM,c.oko[2]*MM];
+  var d=sub3(e,t);
+  var dist=Math.sqrt(dot(d,d));
+  if(dist<0.05)dist=1.0;
+  cam.target=t;
+  cam.dist=clamp(dist,0.4,15.0);
+  cam.el=Math.asin(clamp(d[1]/dist,-0.98,0.98));
+  cam.az=Math.atan2(d[0],d[2]);
+}
+function cameraBasis(){
+  var ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  var eye=[
+    cam.target[0]+cam.dist*ce*Math.sin(cam.az),
+    cam.target[1]+cam.dist*se,
+    cam.target[2]+cam.dist*ce*Math.cos(cam.az)
+  ];
+  var forward=norm(sub3(cam.target,eye));
+  var upHint=Math.abs(forward[1])>0.99?[0,0,-1]:[0,1,0];
+  var right=norm(cross(forward,upHint));
+  var up=cross(right,forward);
+  return {eye:eye,forward:forward,right:right,up:up};
+}
+function toCam(p,b){
+  var dx=p[0]-b.eye[0],dy=p[1]-b.eye[1],dz=p[2]-b.eye[2];
+  return [
+    dx*b.right[0]+dy*b.right[1]+dz*b.right[2],
+    dx*b.up[0]+dy*b.up[1]+dz*b.up[2],
+    dx*b.forward[0]+dy*b.forward[1]+dz*b.forward[2]
+  ];
+}
+function clipPolyNear(pts){
+  var out=[],n=pts.length;
+  for(var i=0;i<n;i++){
+    var a=pts[i],b=pts[(i+1)%n];
+    var ia=a[2]>=NEAR,ib=b[2]>=NEAR;
+    if(ia)out.push(a);
+    if(ia!==ib){
+      var t=(NEAR-a[2])/(b[2]-a[2]);
+      out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,NEAR]);
+    }
+  }
+  return out;
+}
+function clipSegNear(a,b){
+  var ia=a[2]>=NEAR,ib=b[2]>=NEAR;
+  if(!ia&&!ib)return null;
+  if(ia&&ib)return [a,b];
+  var t=(NEAR-a[2])/(b[2]-a[2]);
+  var mid=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,NEAR];
+  return ia?[a,mid]:[mid,b];
+}
+
+function makeGridQuads(o,uVec,vVec,nu,nv,nrm){
+  var quads=[];
+  for(var i=0;i<nu;i++){
+    var u0=i/nu,u1=(i+1)/nu;
+    for(var j=0;j<nv;j++){
+      var v0=j/nv,v1=(j+1)/nv;
+      var p0=[o[0]+uVec[0]*u0+vVec[0]*v0,o[1]+uVec[1]*u0+vVec[1]*v0,o[2]+uVec[2]*u0+vVec[2]*v0];
+      var p1=[o[0]+uVec[0]*u1+vVec[0]*v0,o[1]+uVec[1]*u1+vVec[1]*v0,o[2]+uVec[2]*u1+vVec[2]*v0];
+      var p2=[o[0]+uVec[0]*u1+vVec[0]*v1,o[1]+uVec[1]*u1+vVec[1]*v1,o[2]+uVec[2]*u1+vVec[2]*v1];
+      var p3=[o[0]+uVec[0]*u0+vVec[0]*v1,o[1]+uVec[1]*u0+vVec[1]*v1,o[2]+uVec[2]*u0+vVec[2]*v1];
+      quads.push({pts:[p0,p1,p2,p3],n:nrm,c:[
+        (p0[0]+p2[0])*0.5,(p0[1]+p2[1])*0.5,(p0[2]+p2[2])*0.5
+      ]});
+    }
+  }
+  return quads;
+}
+function subdivideEdge(a,b,maxLen){
+  var d=sub3(b,a),len=Math.sqrt(dot(d,d));
+  var seg=Math.max(1,Math.ceil(len/maxLen));
+  var out=[];
+  for(var i=0;i<seg;i++){
+    var t0=i/seg,t1=(i+1)/seg;
+    out.push([
+      [a[0]+d[0]*t0,a[1]+d[1]*t0,a[2]+d[2]*t0],
+      [a[0]+d[0]*t1,a[1]+d[1]*t1,a[2]+d[2]*t1]
+    ]);
+  }
+  return out;
+}
+
+function buildBox(it){
+  var x0=it.x*MM,y0=it.y*MM,z0=it.z*MM;
+  var w=it.w*MM,h=it.h*MM,d=it.d*MM;
+  var STEP=0.28;
+  var nx=Math.max(1,Math.ceil(w/STEP));
+  var ny=Math.max(1,Math.ceil(h/STEP));
+  var nz=Math.max(1,Math.ceil(d/STEP));
+  var faces=[];
+  var defs=[
+    {id:0,o:[x0,y0,z0+d],u:[w,0,0],v:[0,h,0],nu:nx,nv:ny,n:[0,0,1]},
+    {id:1,o:[x0+w,y0,z0],u:[-w,0,0],v:[0,h,0],nu:nx,nv:ny,n:[0,0,-1]},
+    {id:2,o:[x0+w,y0,z0+d],u:[0,0,-d],v:[0,h,0],nu:nz,nv:ny,n:[1,0,0]},
+    {id:3,o:[x0,y0,z0],u:[0,0,d],v:[0,h,0],nu:nz,nv:ny,n:[-1,0,0]},
+    {id:4,o:[x0,y0+h,z0+d],u:[w,0,0],v:[0,0,-d],nu:nx,nv:nz,n:[0,1,0]},
+    {id:5,o:[x0,y0,z0],u:[w,0,0],v:[0,0,d],nu:nx,nv:nz,n:[0,-1,0]}
+  ];
+  defs.forEach(function(f){
+    var qs=makeGridQuads(f.o,f.u,f.v,f.nu,f.nv,f.n);
+    qs.forEach(function(q){q.fid=f.id;faces.push(q);});
+  });
+  var v=[
+    [x0,y0,z0],[x0+w,y0,z0],[x0+w,y0+h,z0],[x0,y0+h,z0],
+    [x0,y0,z0+d],[x0+w,y0,z0+d],[x0+w,y0+h,z0+d],[x0,y0+h,z0+d]
+  ];
+  var rawEdges=[
+    [0,1,1,5],[1,2,1,2],[2,3,1,4],[3,0,1,3],
+    [4,5,0,5],[5,6,0,2],[6,7,0,4],[7,4,0,3],
+    [0,4,3,5],[1,5,2,5],[2,6,2,4],[3,7,3,4]
+  ];
+  var edges=[];
+  rawEdges.forEach(function(e){
+    var segs=subdivideEdge(v[e[0]],v[e[1]],STEP);
+    segs.forEach(function(s){edges.push({a:s[0],b:s[1],f1:e[2],f2:e[3]});});
+  });
+  return {it:it,faces:faces,edges:edges,isBox:true};
+}
+
+function buildCyl(it){
+  var r=it.r*MM,len=it.len*MM,half=len*0.5;
+  var cx,cy,cz,rot='z';
+  if(it.t==='cyl'){
+    cx=it.cx*MM;cy=it.cy*MM;cz=(it.z+it.len*0.5)*MM;rot='z';
+  }else{
+    cx=it.px*MM;cy=it.py*MM;cz=it.pz*MM;
+    if(it.ax==='x')rot='x';
+    else if(it.ax==='z')rot='z';
+    else if(it.rx)rot='rx';
+    else rot='y';
+  }
+  var rx=it.rx||0,cosX=Math.cos(rx),sinX=Math.sin(rx);
+  function xform(p){
+    var x=p[0],y=p[1],z=p[2];
+    if(rot==='x')return [-y+cx,x+cy,z+cz];
+    if(rot==='z')return [x+cx,-z+cy,y+cz];
+    if(rot==='rx')return [x+cx,y*cosX-z*sinX+cy,y*sinX+z*cosX+cz];
+    return [x+cx,y+cy,z+cz];
+  }
+  function xnorm(n){
+    var x=n[0],y=n[1],z=n[2];
+    if(rot==='x')return norm([-y,x,z]);
+    if(rot==='z')return norm([x,-z,y]);
+    if(rot==='rx')return norm([x,y*cosX-z*sinX,y*sinX+z*cosX]);
+    return norm([x,y,z]);
+  }
+  var nSeg=14;
+  var nLen=Math.max(1,Math.ceil(len/0.25));
+  var faces=[],edges=[];
+  var rings=[];
+  for(var li=0;li<=nLen;li++){
+    var yl=-half+len*(li/nLen);
+    var ring=[];
+    for(var si=0;si<nSeg;si++){
+      var a=2*Math.PI*si/nSeg;
+      ring.push(xform([r*Math.cos(a),yl,r*Math.sin(a)]));
+    }
+    rings.push(ring);
+  }
+  for(var li=0;li<nLen;li++){
+    for(var si=0;si<nSeg;si++){
+      var s1=(si+1)%nSeg;
+      var a=(si+0.5)*2*Math.PI/nSeg;
+      var n=xnorm([Math.cos(a),0,Math.sin(a)]);
+      var p0=rings[li][si],p1=rings[li][s1],p2=rings[li+1][s1],p3=rings[li+1][si];
+      faces.push({pts:[p0,p1,p2,p3],n:n,c:[
+        (p0[0]+p2[0])*0.5,(p0[1]+p2[1])*0.5,(p0[2]+p2[2])*0.5
+      ]});
+    }
+  }
+  var nBot=xnorm([0,-1,0]),nTop=xnorm([0,1,0]);
+  var botPts=rings[0].slice().reverse();
+  var topPts=rings[nLen].slice();
+  faces.push({pts:botPts,n:nBot,c:xform([0,-half,0])});
+  faces.push({pts:topPts,n:nTop,c:xform([0,half,0])});
+  for(var si=0;si<nSeg;si++){
+    var s1=(si+1)%nSeg;
+    edges.push({a:rings[0][si],b:rings[0][s1],f1:-1,f2:-1});
+    edges.push({a:rings[nLen][si],b:rings[nLen][s1],f1:-1,f2:-1});
+  }
+  return {it:it,faces:faces,edges:edges,isBox:false};
+}
+
+var W=M.room.W*MM,H=M.room.H*MM,ROOM_D=M.room.D*MM;
+var roomQuads=[];
+makeGridQuads([0,0,-0.001],[W,0,0],[0,H,0],6,6,[0,0,1]).forEach(function(q){q.rgb=hexRgb(0xe3ded3);roomQuads.push(q);});
+makeGridQuads([-0.001,0,0],[0,0,ROOM_D],[0,H,0],5,6,[1,0,0]).forEach(function(q){q.rgb=hexRgb(0xded9cd);roomQuads.push(q);});
+makeGridQuads([0,0,0],[W,0,0],[0,0,ROOM_D],6,5,[0,1,0]).forEach(function(q){q.rgb=hexRgb(0xcfc8bb);roomQuads.push(q);});
+var roomEdges=[
+  [[0,0,0],[W,0,0]],
+  [[0,0,0],[0,H,0]],
+  [[0,0,0],[0,0,ROOM_D]],
+  [[W,0,0],[W,0,ROOM_D]],
+  [[0,0,ROOM_D],[W,0,ROOM_D]],
+  [[W,0,0],[W,H,0]]
+];
+var doorEdges=[];
+if(M.openings&&M.openings.length){
+  var op=M.openings[0];
+  var x0=op.pos*MM,x1=(op.pos+op.w)*MM,yh=op.h*MM;
+  doorEdges.push([[x0,0,ROOM_D],[x0,yh,ROOM_D]]);
+  doorEdges.push([[x0,yh,ROOM_D],[x1,yh,ROOM_D]]);
+  doorEdges.push([[x1,yh,ROOM_D],[x1,0,ROOM_D]]);
+}
+
+var items=M.items.map(function(it){
+  return (it.t==='cyl3'||it.t==='cyl')?buildCyl(it):buildBox(it);
+});
+var krokElem=items.map(function(obj){
+  var n=obj.it.n,L=obj.it.layer;
+  if(ZAWSZE_W.indexOf(L)>=0||starts(n,ZAWSZE_N))return -1;
+  for(var k=0;k<KROKI.length;k++){
+    if(starts(n,KROKI[k].nowe))return k;
+  }
+  return 99;
+});
+
+var cssW=800,cssH=600,rafId=0;
+function scheduleDraw(){
+  if(rafId)return;
+  rafId=requestAnimationFrame(function(){rafId=0;draw();});
+}
+function resize(){
+  var w=Math.max(1,viewEl.clientWidth),h=Math.max(1,viewEl.clientHeight);
+  var dpr=clamp(window.devicePixelRatio||1,1,2);
+  cssW=w;cssH=h;
+  canvas.width=Math.round(w*dpr);
+  canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  scheduleDraw();
+}
+
+function draw(){
+  if(!ctx)return;
+  var bg=getComputedStyle(viewEl).backgroundColor||'#f4f1ea';
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,cssW,cssH);
+
+  var b=cameraBasis();
+  var focal=(cssH*0.5)/Math.tan(FOV*0.5);
+  var cx=cssW*0.5,cy=cssH*0.5;
+  function proj(pc){return [cx+(pc[0]/pc[2])*focal,cy-(pc[1]/pc[2])*focal];}
+
+  var bgPolys=[];
+  for(var ri=0;ri<roomQuads.length;ri++){
+    var rq=roomQuads[ri];
+    var pc=[];
+    for(var j=0;j<rq.pts.length;j++)pc.push(toCam(rq.pts[j],b));
+    var cp=clipPolyNear(pc);
+    if(cp.length<3)continue;
+    var zSum=0;
+    for(var j=0;j<cp.length;j++)zSum+=cp[j][2];
+    var ndotl=Math.max(0,dot(rq.n,LIGHT));
+    var sh=0.86+0.14*ndotl;
+    bgPolys.push({z:zSum/cp.length,pts:cp.map(proj),fill:shadeRgba(rq.rgb,sh,1)});
+  }
+  bgPolys.sort(function(a,c){return c.z-a.z;});
+  for(var i=0;i<bgPolys.length;i++){
+    var p=bgPolys[i].pts;
+    ctx.beginPath();
+    ctx.moveTo(p[0][0],p[0][1]);
+    for(var j=1;j<p.length;j++)ctx.lineTo(p[j][0],p[j][1]);
+    ctx.closePath();
+    ctx.fillStyle=bgPolys[i].fill;
+    ctx.fill();
+    ctx.strokeStyle=bgPolys[i].fill;
+    ctx.lineWidth=0.6;
+    ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(80,74,64,0.28)';
+  ctx.lineWidth=1;
+  for(var ei=0;ei<roomEdges.length;ei++){
+    var re=roomEdges[ei];
+    var seg=clipSegNear(toCam(re[0],b),toCam(re[1],b));
+    if(!seg)continue;
+    var s0=proj(seg[0]),s1=proj(seg[1]);
+    ctx.beginPath();ctx.moveTo(s0[0],s0[1]);ctx.lineTo(s1[0],s1[1]);ctx.stroke();
+  }
+  if(doorEdges.length){
+    ctx.save();
+    ctx.setLineDash([5,4]);
+    ctx.strokeStyle='rgba(120,90,50,0.45)';
+    ctx.lineWidth=1.2;
+    for(var di=0;di<doorEdges.length;di++){
+      var de=doorEdges[di];
+      var dseg=clipSegNear(toCam(de[0],b),toCam(de[1],b));
+      if(!dseg)continue;
+      var ds0=proj(dseg[0]),ds1=proj(dseg[1]);
+      ctx.beginPath();ctx.moveTo(ds0[0],ds0[1]);ctx.lineTo(ds1[0],ds1[1]);ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  var K=KROKI[cur];
+  var drawList=[];
+  for(var idx=0;idx<items.length;idx++){
+    var obj=items[idx],it=obj.it,ks=krokElem[idx];
+    var vis=(ks===-1)||(ks<=cur);
+    if(K.ukryj&&starts(it.n,K.ukryj))vis=false;
+    if(!vis)continue;
+
+    var hex=it.c,alpha=(typeof it.o==='number')?it.o:1;
+    if(ks===-1){
+      alpha=1;
+    }else{
+      var nowy=(ks===cur)||(K.podswietl&&starts(it.n,K.podswietl));
+      var isCut=(it.layer==='Wycięcia');
+      var isBox16=(it.layer==='Skrzynki szuflad');
+      var isBoard=(it.layer==='Ścianki boczne'||it.layer==='Ścianki tylne'||it.layer==='Półki'||it.layer==='Fronty');
+      if(isCut){
+        hex=0xd23c3c;alpha=0.55;
+      }else if(nowy){
+        hex=NEW;alpha=(it.layer==='Fronty')?0.82:1;
+      }else if(isBox16){
+        hex=BOX16;alpha=1;
+      }else if(isBoard){
+        hex=BOARD;alpha=(it.layer==='Fronty')?0.78:1;
+      }
+    }
+    var rgb=hexRgb(hex);
+    var frontFlags=[true,true,true,true,true,true];
+    var opaque=alpha>=0.99;
+    if(obj.isBox&&opaque){
+      frontFlags=[false,false,false,false,false,false];
+      var x0=it.x*MM,y0=it.y*MM,z0=it.z*MM;
+      var w=it.w*MM,h=it.h*MM,d=it.d*MM;
+      var fCenters=[
+        [x0+w*0.5,y0+h*0.5,z0+d],
+        [x0+w*0.5,y0+h*0.5,z0],
+        [x0+w,y0+h*0.5,z0+d*0.5],
+        [x0,y0+h*0.5,z0+d*0.5],
+        [x0+w*0.5,y0+h,z0+d*0.5],
+        [x0+w*0.5,y0,z0+d*0.5]
+      ];
+      var fNormals=[[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];
+      for(var fi=0;fi<6;fi++){
+        var viewDir=sub3(b.eye,fCenters[fi]);
+        if(dot(fNormals[fi],viewDir)>-1e-6)frontFlags[fi]=true;
+      }
+    }
+
+    var faces=obj.faces;
+    for(var fi=0;fi<faces.length;fi++){
+      var f=faces[fi];
+      if(obj.isBox&&opaque&&!frontFlags[f.fid])continue;
+      var fn=f.n;
+      if(!opaque){
+        var vc=sub3(b.eye,f.c);
+        if(dot(fn,vc)<0)fn=[-fn[0],-fn[1],-fn[2]];
+      }else if(!obj.isBox){
+        var vc=sub3(b.eye,f.c);
+        if(dot(fn,vc)<-0.12)continue;
+      }
+      var fpc=[];
+      for(var j=0;j<f.pts.length;j++)fpc.push(toCam(f.pts[j],b));
+      var clipped=clipPolyNear(fpc);
+      if(clipped.length<3)continue;
+      var zSum=0;
+      for(var j=0;j<clipped.length;j++)zSum+=clipped[j][2];
+      var ndotl=Math.max(0,dot(fn,LIGHT));
+      var amb=0.93+0.07*fn[1];
+      var sh=(0.60+0.40*ndotl)*amb;
+      var fill=shadeRgba(rgb,sh,alpha);
+      var isSurface=(it.n.indexOf('Kratka wentylacyjna')===0||it.n.indexOf('Gniazdko')===0);
+      var zBias=(ks===-1&&it.layer==='Pion i gzyms')?0.20:(isSurface?-0.06:0);
+      drawList.push({t:0,z:zSum/clipped.length+zBias,pts:clipped.map(proj),fill:fill,opaque:opaque});
+    }
+
+    var edgeColor=opaque?'rgba(58,52,44,0.48)':'rgba(58,52,44,0.24)';
+    var edges=obj.edges;
+    for(var ei=0;ei<edges.length;ei++){
+      var e=edges[ei];
+      if(obj.isBox&&opaque&&!frontFlags[e.f1]&&!frontFlags[e.f2])continue;
+      var seg=clipSegNear(toCam(e.a,b),toCam(e.b,b));
+      if(!seg)continue;
+      var isSurfaceE=(it.n.indexOf('Kratka wentylacyjna')===0||it.n.indexOf('Gniazdko')===0);
+      var zBiasE=(ks===-1&&it.layer==='Pion i gzyms')?0.20:(isSurfaceE?-0.06:0);
+      var zm=(seg[0][2]+seg[1][2])*0.5-0.004+zBiasE;
+      drawList.push({t:1,z:zm,a:proj(seg[0]),b:proj(seg[1]),stroke:edgeColor});
+    }
+  }
+
+  drawList.sort(function(a,c){return c.z-a.z;});
+  ctx.lineJoin='round';
+  for(var i=0;i<drawList.length;i++){
+    var item=drawList[i];
+    if(item.t===0){
+      var pts=item.pts;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0],pts[0][1]);
+      for(var j=1;j<pts.length;j++)ctx.lineTo(pts[j][0],pts[j][1]);
+      ctx.closePath();
+      ctx.fillStyle=item.fill;
+      ctx.fill();
+      if(item.opaque){
+        ctx.strokeStyle=item.fill;
+        ctx.lineWidth=0.6;
+        ctx.stroke();
+      }
+    }else{
+      ctx.beginPath();
+      ctx.moveTo(item.a[0],item.a[1]);
+      ctx.lineTo(item.b[0],item.b[1]);
+      ctx.strokeStyle=item.stroke;
+      ctx.lineWidth=0.9;
+      ctx.stroke();
+    }
+  }
+}
+
+var ptrs=new Map();
+var lastPinchDist=0,lastPinchMid=null;
+function panCamera(dx,dy){
+  var b=cameraBasis();
+  var scale=cam.dist*0.0014;
+  cam.target=add3(cam.target,add3(mul3(b.right,-dx*scale),mul3(b.up,dy*scale)));
+}
+canvas.addEventListener('contextmenu',function(e){e.preventDefault();});
+canvas.addEventListener('pointerdown',function(e){
+  canvas.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,btn:e.button,shift:e.shiftKey});
+  if(ptrs.size===1)canvas.classList.add('grabbing');
+  if(ptrs.size===2){
+    var arr=Array.from(ptrs.values());
+    lastPinchDist=Math.hypot(arr[1].x-arr[0].x,arr[1].y-arr[0].y);
+    lastPinchMid=[(arr[0].x+arr[1].x)*0.5,(arr[0].y+arr[1].y)*0.5];
+  }
+});
+canvas.addEventListener('pointermove',function(e){
+  if(!ptrs.has(e.pointerId))return;
+  var prev=ptrs.get(e.pointerId);
+  var dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+  prev.x=e.clientX;prev.y=e.clientY;
+  if(ptrs.size===1){
+    if(prev.btn===2||e.shiftKey||prev.shift){
+      panCamera(dx,dy);
+    }else{
+      cam.az-=dx*0.007;
+      cam.el=clamp(cam.el+dy*0.007,-1.35,1.35);
+    }
+    scheduleDraw();
+  }else if(ptrs.size===2){
+    var arr=Array.from(ptrs.values());
+    var dist=Math.hypot(arr[1].x-arr[0].x,arr[1].y-arr[0].y);
+    var mid=[(arr[0].x+arr[1].x)*0.5,(arr[0].y+arr[1].y)*0.5];
+    if(lastPinchDist>5&&dist>5)cam.dist=clamp(cam.dist*(lastPinchDist/dist),0.4,15.0);
+    if(lastPinchMid)panCamera(mid[0]-lastPinchMid[0],mid[1]-lastPinchMid[1]);
+    lastPinchDist=dist;
+    lastPinchMid=mid;
+    scheduleDraw();
+  }
+});
+function endPtr(e){
+  ptrs.delete(e.pointerId);
+  if(ptrs.size<2){lastPinchDist=0;lastPinchMid=null;}
+  if(ptrs.size===0)canvas.classList.remove('grabbing');
+}
+canvas.addEventListener('pointerup',endPtr);
+canvas.addEventListener('pointercancel',endPtr);
+canvas.addEventListener('wheel',function(e){
+  e.preventDefault();
+  cam.dist=clamp(cam.dist*Math.exp(e.deltaY*0.0012),0.4,15.0);
+  scheduleDraw();
+},{passive:false});
+
+function go(i){
+  cur=Math.max(0,Math.min(KROKI.length-1,i));
+  var K=KROKI[cur];
+  setCameraFromStep(K);
+  opisEl.innerHTML='<h2>Krok '+(cur+1)+' z '+KROKI.length+': '+escHtml(K.tytul)+'</h2><ul>'+K.opis.map(function(t){return '<li>'+escHtml(t)+'</li>';}).join('')+'</ul>';
+  [].forEach.call(lista.children,function(li,j){li.className=(j===cur?'on':(j<cur?'done':''));});
+  prevBtn.disabled=cur===0;
+  nextBtn.disabled=cur===KROKI.length-1;
+  scheduleDraw();
+}
+
+window.addEventListener('resize',resize);
+window.addEventListener('themechange',scheduleDraw);
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(viewEl);
+go(0);
+resize();
+})();
+</script></body></html>

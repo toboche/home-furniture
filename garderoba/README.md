@@ -11,5 +11,9 @@ Stan (2026-11-19): wymiary potwierdzone w pomieszczeniu, gotowe do zamówienia; 
 - `komponenty.md`: okucia (zawiasy, TIP-ON, MOVENTO, konfirmaty, drążki); `sprawdz_szuflady.js`: kontrola kolizji przy otwieraniu szuflad
 - `model.js`: dane modelu (stałe z pomiarów na początku pliku), `reguly.py`: reguły dla skryptów
 - `zrodla/`: rzut architektoniczny (z dawnym układem łazienki, do pominięcia) i zdjęcia
+- `montaz/`: montaż krok po kroku (Wariant A, 11 kroków, offline bez CDN):
+  - `montaz/instrukcja_ikea.html` (książeczka wizualna 2D w stylu IKEA HTML + SVG, generowana przez `python3 garderoba/montaz/instrukcja_ikea.py`),
+  - `montaz/montaz_3d.html` (interaktywny podgląd 3D Canvas, generowany przez `python3 garderoba/montaz/montaz.py`)
 
 Założenia domyślne (płyta, okleina, złącza, sklep): `wspolne/zasady.md`.
+
