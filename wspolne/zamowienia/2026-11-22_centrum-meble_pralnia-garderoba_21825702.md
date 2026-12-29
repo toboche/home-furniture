@@ -14,7 +14,7 @@ Praktyczna instrukcja obsługi kalkulatora `centrum.meble.pl`: `wspolne/centrum_
 | **Numer rozkroju (aktualny)** | **`21850722`** *(zastępuje rewizję `21825702` po dodaniu okleiny dolnych krawędzi 6 formatek pralni — sekcja 8 — oraz wcześniejszą `21811821`; obie usunięte z koszyka)* |
 | **Link do podglądu / edycji** | `https://centrum.meble.pl/rozkroj,r21850722` |
 | **Ważność podglądu rozkroju** | do **`20.01.2027 r.`** |
-| **Status** | **`złożone` — OPŁACONE (`zapłacono`, `W trakcie realizacji`)** *(poprawka z sekcji 8 WPROWADZONA 2026-11-22)* |
+| **Status** | **`dostarczone` (`2026-12-29`)** *(złożone i opłacone `2026-11-22`, poprawka z sekcji 8 wprowadzona; dostarczone `92 szt.` `U702 ST9 Kaszmir 18 mm` + `10 szt.` `W960 SM Biały 16 mm` na skrzynki `GD-SZ1`/`GD-SZ2` + odpady)* |
 | **Status audytu** | **ZWERYFIKOWANE 100% NA ŻYWO Z SERWERA (`85/85` formatek, `620/620` unikalnych otworów / `715/715` z SZT, `6/6` dolnych krawędzi pralni, maks. odchyłka `0,000000 mm` — niezależny live DOM + wydruk `Drukuj` + SVG)** |
 | **Wariant cięcia** | **`PREMIUM (+standard)`** (dokładność 0,3 mm) |
 | **Kwota zapłacona (łącznie)** | **`6 077,99 PLN` brutto** (**`4 941,46 PLN` netto**) — rozkrój `5 922,99 PLN` + `Odbiór reszt` (odpady) `5,00 PLN` + `Odbiór osobisty Kraków` `150,00 PLN` |
