@@ -25,8 +25,10 @@ KROKI = [
     dict(tytul='Przygotowanie formatek i otworów', kamera=ALL_KAM, nowe=[], opis=[
         'Segregacja wspólnej dostawy 21850722: 92 szt. kaszmirowych 18 mm U702 ST9 = 56 szt. pralni (PR-, w tym 2 zapasowe fronty PR-F8 i PR-F10 bez zawiasów — odłożyć!) '
         'oraz 36 szt. garderoby (GD-: korpusy N, GN, L, GL i 4 fronty GD-F1..GD-F4); 10 szt. białych 16 mm W960 SM bez okleiny = WYŁĄCZNIE skrzynki szuflad GD-SZ1 i GD-SZ2!',
-        'Poszerzenie przelotowych Ø5 → Ø7 (wiertło Maro 7 × 50 z 6.5a) + pogłębienie 10,4 mm (6.5b) wyłącznie w N i GN. '
-        'NIE poszerzać Ø5 w białych skrzynkach 16 mm — tam tylko stożkowo pogłębić pod łby konfirmatów 5 × 40!',
+        'Poszerzenie przelotowych Ø5 → Ø7 (Maro 7 × 50 z 6.5a) + fazownik 10,4 mm (6.5b) wyłącznie w 10 formatkach N i GN (117×): '
+        'N (85×): NB-1 21× (od zewn.), NB-2 15× (od zewn.), NP 18× (12× prawa + 6× lewa), NT 24× (od ściany), NW 7× (od góry); '
+        'GN (32×): GNB-1 8×, GNB-2 8×, GND 7× (od dołu), GNG 7× (od góry), GNT 2× (od ściany). '
+        'NIE poszerzać 34× Ø5 w białych skrzynkach 16 mm (S1/S2 — konfirmaty 5 × 40, tylko lekkie sfazowanie łba!) ani środków Ø5×5 w LB2/GLB1, pilotów Ø3 i krawędzi Ø4!',
         'Wycięcia narożników wokół gzymsu/rury: LB1 (184 × 335) i LB2 (129 × 335). Otwór Ø127 mm w GLB1: uwaga na trzpień HEX 11 mm '
         'vs futerko wkrętarki 10 mm — wiercić w młotowiertarce z uchwytem SDS+ 13 mm BEZ UDARU!',
         'Przewód wentylacyjny dociąć na 573 mm od ściany tylnej (3 mm przed GLB1). Otwór Ø66–68 w LB2 trasować dopiero po przymiarce na sucho! '

@@ -1059,7 +1059,7 @@ STEPS = [
         bullets=[
             '<strong>Wycięcia już wykonane przez użytkownika (kontrola przed montażem):</strong> sprawdź wymiary wycięć ręcznych w <code>WSB-2</code> (<code>U 140 / R70</code> od tyłu), <code>WST</code> (<code>100 × 140</code> od prawej, pasek <code>31 mm</code> od góry), <code>SOP</code> (<code>U 170</code> od tyłu + podcięcie <code>25 × 25</code>), <code>SOT</code> (<code>Ø25</code> w <code>X=2850, Y=2180</code>) oraz <strong><code>SOD</code>: wycięcie <code>U</code> otwarte OD TYŁU (<code>170 / R85</code>, środek <code>120 mm</code> od tylnej krawędzi — <code>KU9-02</code>!) + podcięcie <code>25 × 25</code></strong>.',
             '<strong>Otwór <code>Ø160 mm</code> w <code>SOB-2</code> (do wykonania):</strong> przewierć środek CNC <code>Ø5</code> na wylot; wyosiuj płytkę cyrkla 3D <code>druk3d/cyrkiel_frezarka_fi160.stl</code> na frezie <code>Ø10 mm</code> tulejką <code>tulejka_centrujaca_frez10.stl</code>, przykręć do stopy frezarki, <strong>WYJMIJ tulejkę przed włączeniem!</strong> Włóż kołek <code>Ø5</code> z <code>1D.10</code> w gniazdo <code>R=75 mm</code> i wyfrezuj <code>Ø160</code> z obu stron (płyta podparta!), schodząc po <code>~3 mm</code> na przejście.',
-            '<strong>Poszerzenie i pogłębienie konfirmatów:</strong> przelotowe <code>Ø5 → Ø7</code> poszerz wiertłem stopniowym <code>Maro 7 × 50</code> (<code>6.5a</code>), a gniazda łbów pogłęb fazownikiem <code>10,4 mm</code> (<code>6.5b</code>) o <code>~0,5 mm</code> poniżej lica (zewnętrzne lica <code>WSB-2</code> i <code>SOB-2</code> oraz wewnętrzne <code>SOB-2</code> pod <code>WSD</code>/<code>WSS</code>).',
+            '<strong>Poszerzenie i pogłębienie konfirmatów (28 otworów):</strong> przelotowe <code>Ø5 → Ø7</code> poszerz wiertłem stopniowym <code>Maro 7 × 50</code> (<code>6.5a</code>) i pogłęb łby fazownikiem <code>10,4 mm</code> (<code>6.5b</code>) o <code>~0,5 mm</code> w <strong>4 formatkach</strong>: <code>SOB-2</code> (<code>10×</code>), <code>SOT</code> (<code>3×</code>), <code>WSB-2</code> (<code>9×</code>) i <code>WST</code> (<code>6×</code>) — dokładne pozycje i lista otworów, których <strong>NIE wolno ruszać</strong> (<code>24×</code> ślepe <code>Ø5</code> + <code>Ø3</code> + krawędzie <code>Ø4</code>), znajdują się na mapie poniżej: <a href="#otwory-powiekszenie"><strong>01B Mapa otworów Ø5 → Ø7</strong></a>.',
             '<strong>Pogłębienie <code>Ø8 × 35 → 85 mm</code> w <code>P1</code> i <code>P3</code>:</strong> złóż prowadnicę 3D <code>prowadnica_wiertla_8mm.stl</code> z <code>2× SKF 608-2Z</code> (<code>6.7</code>) + tuleją <code>34,1 mm</code>; naklej flagę z taśmy na wiertle <code>Drel Ø8 × 250</code> (<code>6.2</code>) dokładnie na <strong><code>140,0 mm</code></strong>; wsuń wiertło w otwór CNC do wycentrowania, zaciśnij ściskiem i pogłębiaj partiami.',
             '<strong>Rowki LED i impregnacja:</strong> wyfrezuj rowki <code>17,2 × 6 mm</code> (oś <code>39,1 mm</code> od krawędzi) w spodzie <code>P1</code> i <code>P3</code> (w tym przejście narożne <code>48,2 mm</code> w <code>P1</code>). Krawędzie wycięć przy okapie (<code>SOD</code>, <code>SOP</code>) i rowki zabezpiecz silikonem bezbarwnym lub lakierem.',
         ],
@@ -1616,6 +1616,27 @@ tr.row-warn td{background:rgba(220,38,38,0.06)}
 .ortho-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .ortho-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:9px;padding:8px}
 .ortho-title{font-size:11px;font-weight:800;text-align:center;margin-bottom:4px;color:#141413}
+.hm-legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:12.5px;margin:10px 0 12px;padding:8px 12px;border-radius:8px;background:var(--content,#f7f5f0);border:1px solid var(--border,#d4cfc4)}
+.hm-lg-item{display:inline-flex;align-items:center;gap:6px}
+.hm-dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.hm-dot-ok{background:#16a34a;border:2px solid #14532d;box-shadow:0 0 0 2px #dcfce7 inset}
+.hm-dot-no{background:#fee2e2;border:2px solid #b91c1c;color:#b91c1c;font-size:9px;font-weight:900;line-height:9px;text-align:center}
+.hm-dot-pilot{background:#e5e7eb;border:1.5px solid #6b7280;width:9px;height:9px}
+.hm-dot-deep{background:#fef3c7;border:2px solid #d97706}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.hm-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:10px;padding:10px;break-inside:avoid}
+.hm-card-wide{grid-column:1 / -1}
+.hm-card-stop{border:2px solid #b91c1c;background:#fff8f8}
+.hm-title{font-size:12.5px;font-weight:900;margin-bottom:2px;color:#141413;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+.hm-sub{font-size:11.5px;color:#44403c;margin-bottom:6px;line-height:1.35}
+.hm-pill{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.hm-pill-ok{background:#dcfce7;color:#14532d;border:1px solid #166534}
+.hm-pill-no{background:#fee2e2;color:#7f1d1d;border:1px solid #b91c1c}
+.hm-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hm-subgrid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hm-face-lbl{font-size:11px;font-weight:800;text-align:center;color:#1f2937;margin-bottom:2px}
+.hm-svg{display:block;width:100%;height:auto}
 .step-list{margin:10px 0 0;padding-left:20px}
 .step-list li{font-size:14px;margin-bottom:7px}
 .note-card{
@@ -1630,6 +1651,7 @@ body.only-warn .step-card[data-warn="0"]{display:none}
   .visual-grid{grid-template-columns:1fr}
   .taknie-grid{grid-template-columns:1fr}
   .ortho-grid{grid-template-columns:1fr}
+  .hm-grid,.hm-subgrid,.hm-subgrid-3{grid-template-columns:1fr}
 }
 @media (max-width:520px){
   .page{padding:10px 8px 48px}
@@ -1642,6 +1664,8 @@ body.only-warn .step-card[data-warn="0"]{display:none}
   .toc-bar,.cover-actions,.done-toggle,.back-top{display:none !important}
   .page{max-width:none;padding:0}
   .cover,.step-card,.inv-section{border-color:#000000;box-shadow:none;break-inside:avoid}
+  .hm-card{break-inside:avoid}
+  #otwory-powiekszenie{break-inside:auto}
   .step-card{page-break-after:auto}
 }
 '''
@@ -1686,6 +1710,242 @@ JS = r'''
 '''
 
 
+def _rh_axes(u_ax, v_ax, t_ax):
+    ax_map = {'x': 0, 'y': 1, 'z': 2}
+    perm = [ax_map[u_ax], ax_map[v_ax], ax_map[t_ax]]
+    inv = sum(1 for i in range(3) for j in range(i + 1, 3) if perm[i] > perm[j])
+    return inv % 2 == 0
+
+
+def _hole_world(p, h):
+    """Odtwarza rzeczywiste współrzędne (x, y, z) środka otworu FACE z otwory.json."""
+    u_ax, v_ax, t_ax = p['u'], p['v'], p['t']
+    rh = _rh_axes(u_ax, v_ax, t_ax)
+    du = p['DL'] - h['u'] if not rh else h['u']
+    pos = {
+        u_ax: p['lo'][u_ax] + du,
+        v_ax: p['lo'][v_ax] + h['v'],
+        t_ax: p['hi'][t_ax] if h['side'] == 'A' else p['lo'][t_ax],
+    }
+    return pos
+
+
+def _fmt_mm(val):
+    r = round(val)
+    if abs(val - r) < 0.05:
+        return '%d' % r
+    return ('%.1f' % val).replace('.', ',')
+
+
+def _render_kuchnia_face_svg(p, side_filter, w_ax, h_ax, labels, flip_w=False, cutout_fn=None, width=260, height=220):
+    """Rysuje skalowany widok jednego lica formatki kuchni z zaznaczeniem TAK (Ø5→Ø7) i NIE (ślepe Ø5, piloty Ø3)."""
+    x0, x1 = p['lo'][w_ax], p['hi'][w_ax]
+    y0, y1 = p['lo'][h_ax], p['hi'][h_ax]
+    dw = x1 - x0
+    dh = y1 - y0
+    # Marginesy pod opisy krawędzi
+    ml, mr, mt, mb = 36, 36, 26, 28
+    avail_w = width - ml - mr
+    avail_h = height - mt - mb
+    # Dla wysokich, wąskich boków utrzymujemy czytelną szerokość, skalując pion nieco bardziej kompaktowo
+    sx = avail_w / dw
+    sy = avail_h / dh
+    # Zamiast skrajnie chudego paska (1154×256) używamy spójnego rozciągnięcia tylko do czytelnego kadru
+    if sx / sy > 2.2:
+        sx = sy * 2.2
+    elif sy / sx > 2.2:
+        sy = sx * 2.2
+    bw = dw * sx
+    bh = dh * sy
+    ox = ml + (avail_w - bw) / 2.0
+    oy = mt + (avail_h - bh) / 2.0
+
+    def tx(wx):
+        frac = (wx - x0) / dw
+        if flip_w:
+            frac = 1.0 - frac
+        return ox + frac * bw
+
+    def ty(wy):
+        # oś y zawsze rośnie w górę na rysunku
+        return oy + (1.0 - (wy - y0) / dh) * bh
+
+    out = [
+        '<svg viewBox="0 0 %d %d" class="hm-svg">' % (width, height),
+        '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>' % (ox, oy, bw, bh),
+    ]
+    if cutout_fn:
+        out.append(cutout_fn(tx, ty, ox, oy, bw, bh, sx, sy))
+
+    # Opisy 4 krawędzi: (lewa, prawa, góra, dół)
+    lbl_l, lbl_r, lbl_t, lbl_b = labels
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">%s</text>' % (ox + bw / 2, oy - 8, esc(lbl_t)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">%s</text>' % (ox + bw / 2, oy + bh + 16, esc(lbl_b)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(-90 %.1f %.1f)">%s</text>' % (ox - 11, oy + bh / 2, ox - 11, oy + bh / 2, esc(lbl_l)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(90 %.1f %.1f)">%s</text>' % (ox + bw + 11, oy + bh / 2, ox + bw + 11, oy + bh / 2, esc(lbl_r)))
+
+    # Rysujemy otwory: najpierw szare piloty Ø3, potem czerwone NIE Ø5, na wierzchu zielone TAK Ø5→Ø7
+    face_holes = [h for h in p['holes'] if h['kind'] == 'FACE' and h['side'] == side_filter]
+    # Rysujemy również otwory przelotowe Ø5→Ø7 z przeciwnej strony? Nie — na danym licu pokazujemy tylko te, których łeb/wejście jest na tym licu,
+    # dzięki czemu użytkownik widzi dokładnie, którą stronę położyć do góry pod fazownik 10,4 mm!
+    pilots = [h for h in face_holes if h['d'] == 3]
+    no_holes = [h for h in face_holes if h['d'] == 5 and (h.get('pin') or h.get('pilot'))]
+    ok_holes = [h for h in face_holes if h['d'] == 5 and not h.get('pin') and not h.get('pilot')]
+
+    for h in pilots:
+        pos = _hole_world(p, h)
+        cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
+        out.append('<circle cx="%.1f" cy="%.1f" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>' % (cx, cy))
+
+    for h in no_holes:
+        pos = _hole_world(p, h)
+        cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
+        out.append('<circle cx="%.1f" cy="%.1f" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>' % (cx, cy))
+        out.append('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" stroke="#b91c1c" stroke-width="1.3"/>' % (cx - 2.6, cy - 2.6, cx + 2.6, cy + 2.6, cx + 2.6, cy - 2.6, cx - 2.6, cy + 2.6))
+
+    for h in ok_holes:
+        pos = _hole_world(p, h)
+        cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
+        out.append('<circle cx="%.1f" cy="%.1f" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>' % (cx, cy))
+        out.append('<circle cx="%.1f" cy="%.1f" r="2.3" fill="#dcfce7"/>' % (cx, cy))
+
+    # Krótki bilans pod wykresem
+    summary_parts = []
+    if ok_holes:
+        summary_parts.append('TAK Ø5→Ø7: %d×' % len(ok_holes))
+    if no_holes:
+        summary_parts.append('NIE Ø5 ślepe: %d×' % len(no_holes))
+    if pilots:
+        summary_parts.append('Ø3 piloty: %d×' % len(pilots))
+    if not summary_parts:
+        summary_parts.append('Brak otworów na tym licu')
+    out.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1f2937">%s</text>' % (width / 2, height - 2, esc(' • '.join(summary_parts))))
+    out.append('</svg>')
+    return '\n'.join(out)
+
+
+def build_widening_map_html(otwory):
+    by_code = {p['code']: p for p in otwory}
+
+    def cut_sob2(tx, ty, ox, oy, bw, bh, sx, sy):
+        cx, cy = tx(109.5), ty(2564)
+        rx, ry = 80 * sx, 80 * sy
+        return '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#ffffff" fill-opacity="0.72" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="3,2"/><text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4b5563">Ø160</text>' % (cx, cy, rx, ry, tx(148), cy + ry + 9.0)
+
+    def cut_wsb2(tx, ty, ox, oy, bw, bh, sx, sy):
+        cy = ty(2564)
+        x_back = tx(0)
+        x_mid = tx(97)
+        ry = 70 * sy
+        sweep = 0 if x_mid < x_back else 1
+        lx = tx(150)
+        return '<path d="M%.1f %.1f H%.1f A%.1f %.1f 0 0 %d %.1f %.1f H%.1f Z" fill="#fee2e2" fill-opacity="0.65" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">U 140</text>' % (x_back, cy - ry, x_mid, 70 * sx, ry, sweep, x_mid, cy + ry, x_back, lx, cy + ry + 8.5)
+
+    def cut_sot(tx, ty, ox, oy, bw, bh, sx, sy):
+        cx, cy = tx(2850), ty(2180)
+        return '<circle cx="%.1f" cy="%.1f" r="8.5" fill="#fee2e2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">Ø25</text>' % (cx, cy, cx, cy - 11)
+
+    def cut_wst(tx, ty, ox, oy, bw, bh, sx, sy):
+        # x 3086..3186, y 2494..2634
+        xl, xr = min(tx(3086), tx(3186)), max(tx(3086), tx(3186))
+        yt, yb = min(ty(2634), ty(2494)), max(ty(2634), ty(2494))
+        return '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fee2e2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.5" font-weight="800" fill="#991b1b">100×140</text>' % (xl, yt, xr - xl, yb - yt, (xl + xr) / 2, (yt + yb) / 2 + 2.3)
+
+    sob2 = by_code['SOB-2']
+    wsb2 = by_code['WSB-2']
+    sot = by_code['SOT']
+    wst = by_code['WST']
+    sob1 = by_code['SOB-1']
+
+    # Weryfikacja sumy z otwory.json
+    total_ok = 0
+    for code in ('SOB-2', 'SOT', 'WSB-2', 'WST'):
+        total_ok += sum(1 for h in by_code[code]['holes'] if h['kind'] == 'FACE' and h['d'] == 5 and not h.get('pin') and not h.get('pilot'))
+    assert total_ok == 28, 'Oczekiwano 28 otworów Ø5→Ø7 w kuchni, wyszło %d' % total_ok
+
+    return '''
+    <section id="otwory-powiekszenie" class="inv-section">
+      <div class="inv-head">
+        <h2>01B. Mapa otworów do powiększenia (Ø5 → Ø7 + fazownik) i lista „NIE RUSZAĆ”</h2>
+        <span class="badge">28× Ø5→Ø7 • 24× ślepe Ø5 (NIE!) • 8× Ø8×35→85</span>
+      </div>
+      <div class="taknie-grid" style="margin-top:8px">
+        <div class="tak-box">
+          <div class="tn-badge tak-badge">TAK &#10003; — POWIĘKSZYĆ (28 OTWORÓW)</div>
+          <p><strong>Przelotowe Ø5 (widać światło przez całą płytę 18 mm):</strong> przewierć na wylot wiertłem <code>Maro 7 × 50</code> (<code>6.5a</code>) i sfazuj ok. <strong><code>0,5 mm</code></strong> fazownikiem <code>10,4 mm</code> (<code>6.5b</code>) <strong>PO TEJ STRONIE, NA KTÓREJ SĄ ZIELONE KÓŁKA</strong> (tam schowa się łeb konfirmatu <code>7×50</code>).</p>
+        </div>
+        <div class="nie-box">
+          <div class="tn-badge nie-badge">NIE &#10007; — ZOSTAWIĆ W SPOKOJU!</div>
+          <p><strong>Ślepe Ø5 (dno na 5 / 10 / 11 mm):</strong> <code>24×</code> otworów pod podpórki półek, trzpienie <code>Minifix B24</code> i środki otwornic (w tym <code>1× SOP Ø5×5</code>) — <strong>nie wiercić Ø7!</strong> Nie ruszać też małych pilotów <strong><code>Ø3</code></strong> ani otworów <strong><code>Ø4</code> w krawędziach</strong> (tam wkręca się gwint konfirmatu!).</p>
+        </div>
+      </div>
+      <div class="hm-legend">
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-ok"></span><strong>POSZERZYĆ Ø5 → Ø7 na wylot + fazownik na TYM licu</strong></span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-no">&#10005;</span><strong>NIE RUSZAĆ (ślepe Ø5: podpórki / B24 / środki)</strong></span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-pilot"></span>NIE RUSZAĆ (piloty Ø3: okap / prowadniki F1)</span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-deep"></span>Czoła P1/P3: Ø8×35 → <strong>pogłębić do 85</strong></span>
+      </div>
+      <div class="table-wrap">
+        <table class="inv-table">
+          <thead>
+            <tr><th>FORMATKA (MM)</th><th>DO POSZERZENIA Ø5 → Ø7</th><th>PO KTÓREJ STRONIE FAZOWNIK 10,4 MM</th><th>CZEGO NIE RUSZAĆ NA TEJ FORMATCE</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong><code>SOB-2</code></strong> (1154×304)</td><td><strong>10×</strong> (6× od WS + 4× od SO)</td><td><strong>Od WS (+X):</strong> 4× tył (<code>SOT</code>, 9 mm od tyłu) + 2× góra (<code>SOW</code>, 9 mm od góry, 215/265 mm od tyłu).<br><strong>Od SO (-X):</strong> 2× dół (<code>WSD</code>, 9 mm od dołu) + 2× pod skrzynką (<code>WSS</code>, 959 mm od dołu).</td><td><strong>9× ślepe Ø5</strong> (<code>4×</code> podpórki <code>WSP</code> od WS, <code>4×</code> podpórki <code>SOD/SOP</code> od SO, <code>1× Ø5×5</code> środek <code>Ø160</code>) + <strong>8× piloty Ø3</strong> (okap + prowadniki F1).</td></tr>
+            <tr><td><strong><code>SOT</code></strong> (1154×516)</td><td><strong>3×</strong></td><td><strong>Od zewnątrz / ściany głównej (-Z):</strong> 3× przy samej górnej krawędzi (<code>SOW</code>, 9 mm od góry, 50 / 258 / 466 mm od lewej).</td><td><strong>1× ślepe Ø5×5</strong> (środek <code>Ø25</code> pod przewód okapu).</td></tr>
+            <tr><td><strong><code>WSB-2</code></strong> (1154×300)</td><td><strong>9×</strong></td><td><strong>Wszystkie 9× od zewnątrz / ścianki (+X):</strong> 3× tył (<code>WST</code>, 9 mm od tyłu) + 2× dół (<code>WSD</code>) + 2× skrzynka (<code>WSS</code>, 959 mm od dołu) + 2× góra (<code>WSW</code>, 215/265 mm od tyłu).</td><td><strong>5× ślepe Ø5</strong> (<code>4×</code> podpórki <code>WSP-1/2</code> od strony wnętrza WS + <code>1× Ø5×5</code> środek wycięcia <code>U 140</code>).</td></tr>
+            <tr><td><strong><code>WST</code></strong> (1154×256)</td><td><strong>6×</strong></td><td><strong>Wszystkie 6× od zewnątrz / ściany głównej (-Z):</strong> 2× góra (<code>WSW</code>, 9 mm od góry), 2× skrzynka (<code>WSS</code>, 195 mm od góry), 2× dół (<code>WSD</code>, 9 mm od dołu) — po 50 mm od boków.</td><td>Wycięcie <code>100×140</code> (już wykonane).</td></tr>
+            <tr><td><strong><code>SOB-1</code></strong> (1154×304)</td><td><strong>0× (NIC!)</strong></td><td>— (widoczny bok na <code>Minifix B24</code> i kołki!)</td><td><strong>8× ślepe Ø5</strong> (<code>4× Ø5×10</code> <code>SOD/SOP</code> + <code>4× Ø5×11</code> <code>Minifix B24</code>) + <code>4× Ø8×10</code> + <code>2× Ø3×5</code> okap.</td></tr>
+            <tr><td><strong><code>P1</code> / <code>P3</code></strong> (804×400 / 1978×200)</td><td><strong>0× Ø5</strong></td><td>— (średnica <code>Ø8</code> BEZ zmian!)</td><td><strong>8× otwory w czole Ø8×35:</strong> <strong>pogłębić do 85 mm</strong> wiertłem <code>Drel Ø8×250</code> w prowadnicy 3D (<code>P1</code>: 3×, <code>P3</code>: 5×).</td></tr>
+            <tr><td><strong><code>SOP</code>, <code>SOD</code>, <code>SOW</code>, <code>WSD</code>, <code>WSS</code>, <code>WSW</code>, <code>WSZ</code>, <code>WSP-1/2</code>, <code>F1</code></strong></td><td><strong>0×</strong></td><td>—</td><td><code>SOP</code>: <code>1× Ø5×5</code> środek <code>U 170</code>; pozostałe: wszystkie <strong><code>Ø4</code> w krawędziach</strong> i puszki <code>Ø35</code> w <code>F1</code> zostawić bez zmian!</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hm-grid">
+        <div class="hm-card hm-card-wide">
+          <div class="hm-title"><span><code>SOB-2</code> (1154 × 304 mm) — OBIE STRONY!</span><span class="hm-pill hm-pill-ok">10× Ø5→Ø7 • 9× NIE</span></div>
+          <div class="hm-sub">Najbardziej podchwytliwa płyta w kuchni: ma <strong>19 otworów Ø5</strong> (10 przelotowych do poszerzenia i 9 ślepych, których NIE wolno ruszać). 6 fazowników robisz od strony WS, a 4 od strony SO!</div>
+          <div class="hm-subgrid">
+            <div><div class="hm-face-lbl">Strona od WS (+X) — fazownik dla 6× zielonych</div>%s</div>
+            <div><div class="hm-face-lbl">Strona od SO (-X) — fazownik dla 4× zielonych</div>%s</div>
+          </div>
+        </div>
+        <div class="hm-card hm-card-wide">
+          <div class="hm-title"><span><code>WSB-2</code> (1154 × 300 mm) — OBIE STRONY</span><span class="hm-pill hm-pill-ok">9× Ø5→Ø7 • 5× NIE</span></div>
+          <div class="hm-sub">Wszystkie 9 fazowników robisz <strong>od zewnątrz (od ścianki)</strong> — wpuścić łby <strong>~0,5 mm poniżej lica</strong> (zostaje tylko 2 mm luzu do ścianki!). Na wewnętrznym licu od WS są wyłącznie ślepe otwory pod podpórki.</div>
+          <div class="hm-subgrid">
+            <div><div class="hm-face-lbl">Strona od ścianki (+X) — fazownik dla 9× zielonych</div>%s</div>
+            <div><div class="hm-face-lbl">Strona od wnętrza WS (-X) — TYLKO NIE!</div>%s</div>
+          </div>
+        </div>
+        <div class="hm-card">
+          <div class="hm-title"><span><code>SOT</code> (1154 × 516 mm)</span><span class="hm-pill hm-pill-ok">3× Ø5→Ø7 • 1× NIE</span></div>
+          <div class="hm-sub">Fazownik <strong>od zewnątrz (od ściany głównej)</strong> dla 3 otworów przy samej górnej krawędzi (<code>SOW</code>). Otworu <code>Ø5×5</code> (<code>Ø25</code>) nie poszerzać na <code>Ø7</code>.</div>
+          %s
+        </div>
+        <div class="hm-card">
+          <div class="hm-title"><span><code>WST</code> (1154 × 256 mm)</span><span class="hm-pill hm-pill-ok">6× Ø5→Ø7</span></div>
+          <div class="hm-sub">Fazownik <strong>od zewnątrz (od ściany głównej)</strong>: 2× góra (<code>WSW</code>), 2× pod skrzynką (<code>WSS</code>, 195 mm od góry) i 2× dół (<code>WSD</code>).</div>
+          %s
+        </div>
+        <div class="hm-card hm-card-wide hm-card-stop">
+          <div class="hm-title"><span><code>SOB-1</code> (1154 × 304 mm) — WIDOCZNY BOK</span><span class="hm-pill hm-pill-no">0× Ø7 — NIC NIE POSZERZAĆ!</span></div>
+          <div class="hm-sub">Wszystkie 8 otworów <code>Ø5</code> od wnętrza <code>SO</code> są <strong>ślepe</strong> (<code>4× Ø5×10</code> podpórki <code>SOD/SOP</code> + <code>4× Ø5×11</code> krótkie trzpienie <code>Minifix B24</code>). Zewnętrzne lico jest gładkie!</div>
+          %s
+        </div>
+      </div>
+    </section>
+    ''' % (
+        _render_kuchnia_face_svg(sob2, 'A', 'z', 'y', ('PRZÓD (OKLEINA)', 'TYŁ', 'GÓRA (SOW)', 'DÓŁ'), flip_w=True, cutout_fn=cut_sob2),
+        _render_kuchnia_face_svg(sob2, 'B', 'z', 'y', ('TYŁ', 'PRZÓD (OKLEINA)', 'GÓRA (SOW)', 'DÓŁ'), flip_w=False, cutout_fn=cut_sob2),
+        _render_kuchnia_face_svg(wsb2, 'A', 'z', 'y', ('PRZÓD (OKLEINA)', 'TYŁ', 'GÓRA (WSW)', 'DÓŁ'), flip_w=True, cutout_fn=cut_wsb2),
+        _render_kuchnia_face_svg(wsb2, 'B', 'z', 'y', ('TYŁ', 'PRZÓD (OKLEINA)', 'GÓRA (WSW)', 'DÓŁ'), flip_w=False, cutout_fn=cut_wsb2),
+        _render_kuchnia_face_svg(sot, 'B', 'x', 'y', ('PRAWA (SOB-2)', 'LEWA (SOB-1)', 'GÓRA (SOW)', 'DÓŁ'), flip_w=True, cutout_fn=cut_sot),
+        _render_kuchnia_face_svg(wst, 'B', 'x', 'y', ('PRAWA (WSB-2)', 'LEWA (SOB-2)', 'GÓRA (WSW)', 'DÓŁ'), flip_w=True, cutout_fn=cut_wst),
+        _render_kuchnia_face_svg(sob1, 'A', 'z', 'y', ('PRZÓD (OKLEINA)', 'TYŁ', 'GÓRA', 'DÓŁ'), flip_w=True, cutout_fn=None, width=420, height=205),
+    )
+
+
 def main():
     model = load_model()
     otwory = load_otwory()
@@ -1695,12 +1955,16 @@ def main():
 
     toc_chips = ['<a class="toc-chip" href="#inwentarz"><span class="tn">00</span> Inwentarz</a>']
     cards_html = []
+    widening_html = build_widening_map_html(otwory)
     for i, st in enumerate(STEPS):
         toc_chips.append(
             '<a id="toc-%s" class="toc-chip" href="#krok-%s"><span class="tn">%s</span> %s</a>'
             % (st['num'], st['num'], st['num'], esc(st['title'].split('(')[0].strip()))
         )
         cards_html.append(render_step_card(model, i, st))
+        if st['num'] == '01':
+            toc_chips.append('<a class="toc-chip" href="#otwory-powiekszenie"><span class="tn">01B</span> Otwory Ø5→Ø7</a>')
+            cards_html.append(widening_html)
 
     doc = '''<!DOCTYPE html>
 <html lang="pl">

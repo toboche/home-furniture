@@ -970,7 +970,7 @@ STEPS = [
         tools=['wkretarka', 'sds_bez_udaru', 'wyrzynarka', 'miarka'],
         bullets=[
             '<strong>Segregacja wspólnej dostawy <code>21850722</code>:</strong> w paczce kaszmirowych płyt <code>18 mm U702 ST9</code> przyszło łącznie <code>92 szt.</code> — oddziel <strong><code>56 szt.</code> pralni (<code>PR-</code></strong>, w tym <code>2</code> zapasowe fronty <code>PR-F8</code> i <code>PR-F10</code> bez otworów na zawiasy — odłożyć!) od <strong><code>36 szt.</code> garderoby (<code>GD-</code></strong>: korpusy <code>N, GN, L, GL</code> + <code>4</code> fronty <code>GD-F1..GD-F4</code>) oraz oddziel <strong><code>10 szt.</code> białych płyt <code>16 mm W960 SM</code> bez okleiny</strong> (= <strong>WYŁĄCZNIE wewnętrzne skrzynki szuflad <code>GD-SZ1</code> i <code>GD-SZ2</code></strong>).',
-            '<strong>Poszerzanie otworów pod konfirmaty:</strong> poszerz przelotowe <code>Ø5 → Ø7</code> wiertłem <code>Maro 7 × 50</code> (<code>6.5a</code>) i pogłęb fazownikiem <code>10,4 mm</code> (<code>6.5b</code>) <strong>wyłącznie w korpusach <code>N</code> i <code>GN</code> (<code>18 mm</code>)</strong>. <strong>NIE poszerzaj <code>Ø5</code> w białych skrzynkach <code>16 mm</code></strong> — tam tylko lekko pogłęb stożkowo fazownikiem <code>10,4 mm</code> pod licowanie łbów konfirmatów <code>5 × 40</code>!',
+            '<strong>Poszerzanie otworów pod konfirmaty (117 otworów w 10 formatkach):</strong> przelotowe <code>Ø5 → Ø7</code> poszerz wiertłem <code>Maro 7 × 50</code> (<code>6.5a</code>) i pogłęb fazownikiem <code>10,4 mm</code> (<code>6.5b</code>) <strong>wyłącznie w korpusach <code>N</code> (<code>85×</code>) i <code>GN</code> (<code>32×</code>)</strong>. <strong>NIE poszerzaj <code>34× Ø5</code> w białych skrzynkach <code>16 mm W960</code></strong> (tam tylko stożkowo sfazować łeb pod <code>5 × 40</code>!). Dokładne mapy stron i lic znajdziesz poniżej: <a href="#otwory-powiekszenie"><strong>01B Mapa otworów Ø5 → Ø7</strong></a>.',
             '<strong>Wycięcia narożników wokół gzymsu/rury:</strong> wyrzynarką z brzeszczotem Bosch wytnij dolne narożniki przy ścianie lewej w <code>LB1</code> (<code>184 × 335 mm</code>) oraz w <code>LB2</code> (<code>129 × 335 mm</code>).',
             '<strong>Otwór <code>Ø127 mm</code> w <code>GLB1</code> (wentylacja):</strong> wytnij otwornicą <code>BiM Ø127 mm</code> (<code>S.3</code>) w nawiercie środka CNC <code>Ø5 × 5</code> (płyta podparta, z obu stron). <strong>UWAGA NA TRZPIEŃ:</strong> futerko wkrętarki to <code>10 mm</code> — dla trzpienia <code>HEX 11 mm</code> użyj uchwytu <code>SDS+ 13 mm</code> w młotowiertarce <strong>OBOWIĄZKOWO BEZ UDARU</strong>!',
             '<strong>Przygotowanie pomieszczenia:</strong> dotnij przewód wentylacyjny na <strong><code>573 mm</code> od ściany tylnej</strong> (<code>3 mm</code> przed <code>GLB1</code>); zdejmij lub osłoń oczko w suficie (<code>L1 = 1131, L2 = 1000</code>). Otwór <code>Ø66–68</code> w <code>LB2</code> pod gniazdko wytrasuj dopiero w Kroku 05 po przymiarce <code>LB2</code> na sucho!',
@@ -1519,6 +1519,27 @@ tr.row-warn td{background:rgba(220,38,38,0.06)}
 .ortho-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .ortho-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:9px;padding:8px}
 .ortho-title{font-size:11px;font-weight:800;text-align:center;margin-bottom:4px;color:#141413}
+.hm-legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:12.5px;margin:10px 0 12px;padding:8px 12px;border-radius:8px;background:var(--content,#f7f5f0);border:1px solid var(--border,#d4cfc4)}
+.hm-lg-item{display:inline-flex;align-items:center;gap:6px}
+.hm-dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.hm-dot-ok{background:#16a34a;border:2px solid #14532d;box-shadow:0 0 0 2px #dcfce7 inset}
+.hm-dot-no{background:#fee2e2;border:2px solid #b91c1c;color:#b91c1c;font-size:9px;font-weight:900;line-height:9px;text-align:center}
+.hm-dot-pilot{background:#e5e7eb;border:1.5px solid #6b7280;width:9px;height:9px}
+.hm-dot-box16{background:#fef3c7;border:2px solid #b45309}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.hm-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:10px;padding:10px;break-inside:avoid}
+.hm-card-wide{grid-column:1 / -1}
+.hm-card-stop{border:2px solid #b91c1c;background:#fff8f8}
+.hm-title{font-size:12.5px;font-weight:900;margin-bottom:2px;color:#141413;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+.hm-sub{font-size:11.5px;color:#44403c;margin-bottom:6px;line-height:1.35}
+.hm-pill{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.hm-pill-ok{background:#dcfce7;color:#14532d;border:1px solid #166534}
+.hm-pill-no{background:#fee2e2;color:#7f1d1d;border:1px solid #b91c1c}
+.hm-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hm-subgrid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hm-face-lbl{font-size:11px;font-weight:800;text-align:center;color:#1f2937;margin-bottom:2px}
+.hm-svg{display:block;width:100%;height:auto}
 .step-list{margin:10px 0 0;padding-left:20px}
 .step-list li{font-size:14px;margin-bottom:7px}
 .note-card{
@@ -1533,6 +1554,7 @@ body.only-warn .step-card[data-warn="0"]{display:none}
   .visual-grid{grid-template-columns:1fr}
   .taknie-grid{grid-template-columns:1fr}
   .ortho-grid{grid-template-columns:1fr}
+  .hm-grid,.hm-subgrid,.hm-subgrid-3{grid-template-columns:1fr}
 }
 @media (max-width:520px){
   .page{padding:10px 8px 48px}
@@ -1545,6 +1567,8 @@ body.only-warn .step-card[data-warn="0"]{display:none}
   .toc-bar,.cover-actions,.done-toggle,.back-top{display:none !important}
   .page{max-width:none;padding:0}
   .cover,.step-card,.inv-section{border-color:#000000;box-shadow:none;break-inside:avoid}
+  .hm-card{break-inside:avoid}
+  #otwory-powiekszenie{break-inside:auto}
   .step-card{page-break-after:auto}
 }
 '''
@@ -1589,6 +1613,240 @@ JS = r'''
 '''
 
 
+def _rh_axes(u_ax, v_ax, t_ax):
+    ax_map = {'x': 0, 'y': 1, 'z': 2}
+    perm = [ax_map[u_ax], ax_map[v_ax], ax_map[t_ax]]
+    inv = sum(1 for i in range(3) for j in range(i + 1, 3) if perm[i] > perm[j])
+    return inv % 2 == 0
+
+
+def _hole_world(p, h):
+    u_ax, v_ax, t_ax = p['u'], p['v'], p['t']
+    rh = _rh_axes(u_ax, v_ax, t_ax)
+    du = p['DL'] - h['u'] if not rh else h['u']
+    return {
+        u_ax: p['lo'][u_ax] + du,
+        v_ax: p['lo'][v_ax] + h['v'],
+        t_ax: p['hi'][t_ax] if h['side'] == 'A' else p['lo'][t_ax],
+    }
+
+
+def _render_gd_face_svg(p, side_filter, w_ax, h_ax, labels, flip_w=False, flip_h=False, box16=False, cap_partners=None, width=250, height=205):
+    x0, x1 = p['lo'][w_ax], p['hi'][w_ax]
+    y0, y1 = p['lo'][h_ax], p['hi'][h_ax]
+    dw = x1 - x0
+    dh = y1 - y0
+    ml, mr, mt, mb = 36, 36, 26, 28
+    avail_w = width - ml - mr
+    avail_h = height - mt - mb
+    sx = avail_w / dw
+    sy = avail_h / dh
+    if sx / sy > 2.2:
+        sx = sy * 2.2
+    elif sy / sx > 2.2:
+        sy = sx * 2.2
+    bw = dw * sx
+    bh = dh * sy
+    ox = ml + (avail_w - bw) / 2.0
+    oy = mt + (avail_h - bh) / 2.0
+
+    def tx(wx):
+        frac = (wx - x0) / dw
+        if flip_w:
+            frac = 1.0 - frac
+        return ox + frac * bw
+
+    def ty(wy):
+        frac = (wy - y0) / dh
+        if flip_h:
+            return oy + frac * bh
+        return oy + (1.0 - frac) * bh
+
+    board_fill = '#ffffff' if box16 else '#e9e3d7'
+    out = [
+        '<svg viewBox="0 0 %d %d" class="hm-svg">' % (width, height),
+        '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" fill="%s" stroke="#141413" stroke-width="1.6"/>' % (ox, oy, bw, bh, board_fill),
+    ]
+    lbl_l, lbl_r, lbl_t, lbl_b = labels
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.2" font-weight="800" fill="#374151">%s</text>' % (ox + bw / 2, oy - 8, esc(lbl_t)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.2" font-weight="800" fill="#374151">%s</text>' % (ox + bw / 2, oy + bh + 15, esc(lbl_b)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.8" font-weight="700" fill="#4b5563" transform="rotate(-90 %.1f %.1f)">%s</text>' % (ox - 11, oy + bh / 2, ox - 11, oy + bh / 2, esc(lbl_l)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.8" font-weight="700" fill="#4b5563" transform="rotate(90 %.1f %.1f)">%s</text>' % (ox + bw + 11, oy + bh / 2, ox + bw + 11, oy + bh / 2, esc(lbl_r)))
+
+    face_holes = [h for h in p['holes'] if h['kind'] == 'FACE' and h['side'] == side_filter]
+    pilots = [h for h in face_holes if h['d'] == 3]
+    no_holes = [h for h in face_holes if h['d'] == 5 and (h.get('pin') or h.get('pilot'))]
+    ok_holes = [h for h in face_holes if h['d'] == 5 and not h.get('pin') and not h.get('pilot')]
+
+    for h in pilots:
+        pos = _hole_world(p, h)
+        cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
+        out.append('<circle cx="%.1f" cy="%.1f" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>' % (cx, cy))
+
+    for h in no_holes:
+        pos = _hole_world(p, h)
+        cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
+        out.append('<circle cx="%.1f" cy="%.1f" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>' % (cx, cy))
+        out.append('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" stroke="#b91c1c" stroke-width="1.3"/>' % (cx - 2.6, cy - 2.6, cx + 2.6, cy + 2.6, cx + 2.6, cy - 2.6, cx - 2.6, cy + 2.6))
+
+    for h in ok_holes:
+        pos = _hole_world(p, h)
+        cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
+        if box16:
+            out.append('<circle cx="%.1f" cy="%.1f" r="4.8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>' % (cx, cy))
+            out.append('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" stroke="#b45309" stroke-width="1.1"/>' % (cx - 2.2, cy - 2.2, cx + 2.2, cy + 2.2, cx + 2.2, cy - 2.2, cx - 2.2, cy + 2.2))
+        else:
+            is_cap = cap_partners and h['partner'] in cap_partners
+            stroke = '#0369a1' if is_cap else '#14532d'
+            fill = '#0284c7' if is_cap else '#16a34a'
+            out.append('<circle cx="%.1f" cy="%.1f" r="5.0" fill="%s" stroke="%s" stroke-width="1.4"/>' % (cx, cy, fill, stroke))
+            out.append('<circle cx="%.1f" cy="%.1f" r="1.9" fill="#f0fdf4"/>' % (cx, cy))
+
+    if box16:
+        foot = 'STOP — NIE Ø7! 5×40: %d× (tylko sfazować)' % len(ok_holes)
+    else:
+        parts = []
+        if ok_holes:
+            parts.append('TAK Ø5→Ø7: %d×' % len(ok_holes))
+        if no_holes:
+            parts.append('NIE Ø5 ślepe: %d×' % len(no_holes))
+        if pilots:
+            parts.append('Ø3 piloty: %d×' % len(pilots))
+        foot = ' • '.join(parts) if parts else 'Brak otworów'
+    out.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1f2937">%s</text>' % (width / 2, height - 2, esc(foot)))
+    out.append('</svg>')
+    return '\n'.join(out)
+
+
+def build_widening_map_html(otwory):
+    by_code = {p['code']: p for p in otwory}
+    n_codes = ('NB-1', 'NB-2', 'NP', 'NT', 'NW')
+    gn_codes = ('GNB-1', 'GNB-2', 'GND', 'GNG', 'GNT')
+    s_codes = ('S1B-1', 'S1B-2', 'S1D', 'S2B-1', 'S2B-2', 'S2D')
+
+    def cnt_thru(code):
+        return sum(1 for h in by_code[code]['holes'] if h['kind'] == 'FACE' and h['d'] == 5 and not h.get('pin') and not h.get('pilot'))
+
+    tot_n = sum(cnt_thru(c) for c in n_codes)
+    tot_gn = sum(cnt_thru(c) for c in gn_codes)
+    tot_s = sum(cnt_thru(c) for c in s_codes)
+    assert (tot_n, tot_gn, tot_s) == (85, 32, 34), (tot_n, tot_gn, tot_s)
+
+    return '''
+    <section id="otwory-powiekszenie" class="inv-section">
+      <div class="inv-head">
+        <h2>01B. Mapa otworów do powiększenia (Ø5 → Ø7 + fazownik) i lista „NIE RUSZAĆ”</h2>
+        <span class="badge">117× Ø5→Ø7 (N + GN) • 34× Ø5 w 16 mm (NIE Ø7!) • 2× Ø5×5</span>
+      </div>
+      <div class="taknie-grid" style="margin-top:8px">
+        <div class="tak-box">
+          <div class="tn-badge tak-badge">TAK &#10003; — POWIĘKSZYĆ (117 OTWORÓW)</div>
+          <p><strong>Wyłącznie 10 kaszmirowych formatek 18 mm z korpusów <code>N</code> (85×) i <code>GN</code> (32×):</strong> przewierć przelotowe <code>Ø5</code> na wylot wiertłem <code>Maro 7 × 50</code> (<code>6.5a</code>) i sfazuj ok. <strong><code>0,5 mm</code></strong> fazownikiem <code>10,4 mm</code> (<code>6.5b</code>) po stronie zielonych kółek.</p>
+        </div>
+        <div class="nie-box">
+          <div class="tn-badge nie-badge">NIE &#10007; — NIE WIERCIĆ Ø7!</div>
+          <p><strong>Białe skrzynki <code>16 mm W960</code> (<code>S1/S2</code>, 34× Ø5):</strong> NIE poszerzać! To konfirmaty <strong><code>5 × 40</code> (<code>5.15</code>)</strong> — tylko lekko sfazować gniazdo pod łeb. NIE ruszać też <code>Ø5×5</code> w <code>LB2</code>/<code>GLB1</code>, pilotów <code>Ø3×12</code> w <code>GNB-1/2</code> ani <strong><code>Ø4</code> w krawędziach</strong>!</p>
+        </div>
+      </div>
+      <div class="hm-legend">
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-ok"></span><strong>POSZERZYĆ Ø5 → Ø7 na wylot + fazownik na TYM licu</strong></span>
+        <span class="hm-lg-item"><span class="hm-dot" style="background:#0284c7;border:2px solid #0369a1"></span><strong>POSZERZYĆ Ø5 → Ø7</strong> (6 widocznych łbów w <code>NP</code> → zaślepki <code>U702</code>!)</span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-box16"></span><strong>Białe 16 mm (5×40): NIE Ø7 — tylko sfazować!</strong></span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-pilot"></span>NIE RUSZAĆ (piloty Ø3×12 pod prowadniki)</span>
+      </div>
+      <div class="table-wrap">
+        <table class="inv-table">
+          <thead>
+            <tr><th>KORPUS / FORMATKA</th><th>Ø5 → Ø7</th><th>PO KTÓREJ STRONIE FAZOWNIK 10,4 MM</th><th>UWAGI / NIE RUSZAĆ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong><code>N</code> — <code>NB-1</code></strong> (2120×571)</td><td><strong>21×</strong></td><td><strong>Od zewnątrz / pionu (-X)</strong>: 6× tył (<code>NT</code>), 3× góra (<code>NW</code>), 3× <code>NK</code>, 9× półki <code>NS-1/2/3</code></td><td>Brak innych otworów Ø5</td></tr>
+            <tr><td><strong><code>N</code> — <code>NB-2</code></strong> (2120×571)</td><td><strong>15×</strong></td><td><strong>Od zewnątrz / prawej ściany (+X)</strong>: 6× tył (<code>NT</code>), 3× góra (<code>NW</code>), 6× półki <code>NS-4/5</code></td><td>Brak innych otworów Ø5</td></tr>
+            <tr><td><strong><code>N</code> — <code>NP</code></strong> (2102×553)</td><td><strong>18×</strong></td><td><strong>Prawa (+X, w stronę F2):</strong> 12× (<code>NS-1/2/3</code> + <code>NK</code>) • <strong>Lewa (-X, w stronę SZ1):</strong> 6× (<code>NS-4/5</code>, przesunięte o 25 mm!)</td><td><strong>6 widocznych łbów</strong> na licu +X (<code>NK</code> 3× + <code>NS-3</code> 3×) → zaślepki <code>U702</code> (<code>1D.6</code>)</td></tr>
+            <tr><td><strong><code>N</code> — <code>NT</code></strong> (1767×1086)</td><td><strong>24×</strong></td><td><strong>Od zewnątrz / ściany tylnej (-Z)</strong>: 6× <code>NP</code> + 18× półki (<code>NS-1..5</code>, <code>NK</code>)</td><td>Zabezpieczyć łby na równo (podkładki 5 mm)</td></tr>
+            <tr><td><strong><code>N</code> — <code>NW</code></strong> (1086×571)</td><td><strong>7×</strong></td><td><strong>Od góry (+Y)</strong>: 3× <code>NP</code> + 4× <code>NT</code> (9 mm od tyłu)</td><td>Pod dnem <code>GND</code> — niewidoczne</td></tr>
+            <tr><td><strong><code>GN</code> — <code>GNB-1</code></strong> (571×462)</td><td><strong>8×</strong></td><td><strong>Od zewnątrz / pionu (-X)</strong>: 3× <code>GND</code>, 3× <code>GNG</code>, 2× <code>GNT</code></td><td>Od środka 4× piloty <strong><code>Ø3×12</code></strong> (nie ruszać!)</td></tr>
+            <tr><td><strong><code>GN</code> — <code>GNB-2</code></strong> (571×462)</td><td><strong>8×</strong></td><td><strong>Od zewnątrz / prawej ściany (+X)</strong>: 3× <code>GND</code>, 3× <code>GNG</code>, 2× <code>GNT</code></td><td>Od środka 4× piloty <strong><code>Ø3×12</code></strong> (nie ruszać!)</td></tr>
+            <tr><td><strong><code>GN</code> — <code>GND</code></strong> (1086×571)</td><td><strong>7×</strong></td><td><strong>Od dołu (-Y)</strong>: 3× <code>GNP</code> + 4× <code>GNT</code></td><td>Zlicować łby (leży na <code>NW</code>!)</td></tr>
+            <tr><td><strong><code>GN</code> — <code>GNG</code></strong> (1086×571)</td><td><strong>7×</strong></td><td><strong>Od góry (+Y)</strong>: 3× <code>GNP</code> + 4× <code>GNT</code></td><td>Luz pod sufitem 4 mm</td></tr>
+            <tr><td><strong><code>GN</code> — <code>GNT</code></strong> (1086×426)</td><td><strong>2×</strong></td><td><strong>Od zewnątrz / ściany tylnej (-Z)</strong>: 2× <code>GNP</code></td><td>Środek płyty (<code>x = 543 mm</code>)</td></tr>
+            <tr style="background:#fef2f2"><td><strong><code>S1B-1/2, S1D, S2B-1/2, S2D</code></strong> (16 mm)</td><td><strong>0× Ø7!</strong></td><td>Tylko lekkie sfazowanie gniazda pod łeb <strong><code>5×40</code> (<code>5.15</code>)</strong>!</td><td><strong>34× Ø5 zostaje Ø5!</strong> NIE wiercić Ø7 (konfirmat wpadnie luźno!)</td></tr>
+            <tr><td><strong><code>L</code>, <code>GL</code>, <code>NO-1/2</code>, <code>F1–F4</code>, półki</strong></td><td><strong>0× Ø7</strong></td><td>— (składane na łącznikach <code>1D.9</code>, bez konfirmatów)</td><td><strong><code>LB2</code>:</strong> 1× <code>Ø5×5</code> środek <code>Ø66–68</code>; <strong><code>GLB1</code>:</strong> 1× <code>Ø5×5</code> środek <code>Ø127</code>; wszystkie krawędzie <code>Ø4</code> zostawić!</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hm-grid">
+        <div class="hm-card">
+          <div class="hm-title"><span><code>NB-1</code> (2120 × 571 mm)</span><span class="hm-pill hm-pill-ok">21× Ø5→Ø7</span></div>
+          <div class="hm-sub">Fazownik <strong>od zewnątrz / pionu (-X)</strong>: 6× tył (<code>NT</code>), 3× góra (<code>NW</code>), 12× półki (<code>NS-1/2/3</code>, <code>NK</code>).</div>
+          %s
+        </div>
+        <div class="hm-card">
+          <div class="hm-title"><span><code>NB-2</code> (2120 × 571 mm)</span><span class="hm-pill hm-pill-ok">15× Ø5→Ø7</span></div>
+          <div class="hm-sub">Fazownik <strong>od zewnątrz / prawej ściany (+X)</strong>: 6× tył (<code>NT</code>), 3× góra (<code>NW</code>), 6× półki (<code>NS-4/5</code>).</div>
+          %s
+        </div>
+        <div class="hm-card hm-card-wide">
+          <div class="hm-title"><span><code>NP</code> (2102 × 553 mm) — OBIE STRONY!</span><span class="hm-pill hm-pill-ok">18× Ø5→Ø7 • 6× zaślepka</span></div>
+          <div class="hm-sub">Niebieskie otwory (<code>NS-3</code> i <code>NK</code>, razem 6×) są na <strong>prawym licu (+X)</strong>, widocznym w części na kurtki — naklej na nie zaślepki <code>ABS 14 mm U702</code> (<code>1D.6</code>).</div>
+          <div class="hm-subgrid">
+            <div><div class="hm-face-lbl">Strona prawa (+X, w stronę F2) — 12×</div>%s</div>
+            <div><div class="hm-face-lbl">Strona lewa (-X, w stronę SZ1) — 6×</div>%s</div>
+          </div>
+        </div>
+        <div class="hm-card">
+          <div class="hm-title"><span><code>NT</code> (1767 × 1086 mm)</span><span class="hm-pill hm-pill-ok">24× Ø5→Ø7</span></div>
+          <div class="hm-sub">Fazownik <strong>od zewnątrz / ściany tylnej (-Z)</strong>: pionowy rząd 6× w <code>NP</code> + poziome rzędy w półki.</div>
+          %s
+        </div>
+        <div class="hm-card">
+          <div class="hm-title"><span><code>NW</code> (1086 × 571 mm)</span><span class="hm-pill hm-pill-ok">7× Ø5→Ø7</span></div>
+          <div class="hm-sub">Fazownik <strong>od góry (+Y)</strong>: 4× tył (<code>NT</code>) + 3× środek (<code>NP</code>). Łby zlicować (na nim stoi <code>GND</code>!).</div>
+          %s
+        </div>
+        <div class="hm-card hm-card-wide">
+          <div class="hm-title"><span>Korpus górny <code>GN</code> (razem 32× Ø5→Ø7)</span><span class="hm-pill hm-pill-ok">GNB-1/2 • GND • GNG • GNT</span></div>
+          <div class="hm-sub">Małe formatki — wygodnie poszerzyć wszystkie na raz przed złożeniem <code>GN</code> poza garderobą. W <code>GNB-1</code>/<code>GNB-2</code> od środka zostawić nietknięte piloty <code>Ø3×12</code> pod prowadniki <code>173H7100</code>!</div>
+          <div class="hm-subgrid-3">
+            <div><div class="hm-face-lbl"><code>GNB-1</code> (-X od pionu) — 8×</div>%s</div>
+            <div><div class="hm-face-lbl"><code>GNB-2</code> (+X od ściany) — 8×</div>%s</div>
+            <div><div class="hm-face-lbl"><code>GNT</code> (-Z od ściany) — 2×</div>%s</div>
+          </div>
+          <div class="hm-subgrid" style="margin-top:8px">
+            <div><div class="hm-face-lbl"><code>GND</code> (-Y od dołu, zlicować!) — 7×</div>%s</div>
+            <div><div class="hm-face-lbl"><code>GNG</code> (+Y od góry) — 7×</div>%s</div>
+          </div>
+        </div>
+        <div class="hm-card hm-card-wide hm-card-stop">
+          <div class="hm-title"><span>STOP: Białe skrzynki szuflad <code>16 mm W960</code> (<code>S1</code> / <code>S2</code>)</span><span class="hm-pill hm-pill-no">0× Ø7 — NIE POSZERZAĆ 34 OTWORÓW Ø5!</span></div>
+          <div class="hm-sub">Wszystkie 34 otwory przelotowe <code>Ø5</code> w białych płytach <code>16 mm</code> są pod cieńsze konfirmaty <strong><code>5 × 40 mm</code> (<code>5.15</code>)</strong>. Wiertło <code>7 mm</code> zniszczyłoby połączenie! Użyj wyłącznie fazownika <code>10,4 mm</code> na wolnych obrotach, żeby schować łeb równo z płytą (prześwit <code>MOVENTO</code>).</div>
+          <div class="hm-subgrid-3">
+            <div><div class="hm-face-lbl"><code>S1B-1</code> (490×180) — 6× (5×40)</div>%s</div>
+            <div><div class="hm-face-lbl"><code>S1D</code> (492×490) — 4× (5×40)</div>%s</div>
+            <div><div class="hm-face-lbl"><code>S2D</code> (834×590) — 6× (5×40)</div>%s</div>
+          </div>
+          <div class="hm-sub" style="margin-top:6px;text-align:center">Analogicznie <strong>NIE poszerzać</strong> na ich lustrzanych/bliźniaczych płytach: <code>S1B-2</code> (6×), <code>S2B-1</code> (6×) i <code>S2B-2</code> (6×).</div>
+        </div>
+      </div>
+    </section>
+    ''' % (
+        _render_gd_face_svg(by_code['NB-1'], 'B', 'z', 'y', ('TYŁ (NT)', 'PRZÓD', 'GÓRA (NW)', 'DÓŁ'), flip_w=False),
+        _render_gd_face_svg(by_code['NB-2'], 'A', 'z', 'y', ('PRZÓD', 'TYŁ (NT)', 'GÓRA (NW)', 'DÓŁ'), flip_w=True),
+        _render_gd_face_svg(by_code['NP'], 'A', 'z', 'y', ('PRZÓD', 'TYŁ (NT)', 'GÓRA (NW)', 'DÓŁ'), flip_w=True, cap_partners={'NK', 'NS-3'}),
+        _render_gd_face_svg(by_code['NP'], 'B', 'z', 'y', ('TYŁ (NT)', 'PRZÓD', 'GÓRA (NW)', 'DÓŁ'), flip_w=False, cap_partners={'NK', 'NS-3'}),
+        _render_gd_face_svg(by_code['NT'], 'B', 'x', 'y', ('PRAWA (NB-2)', 'LEWA (NB-1)', 'GÓRA (NW)', 'DÓŁ'), flip_w=True),
+        _render_gd_face_svg(by_code['NW'], 'A', 'x', 'z', ('LEWA (NB-1)', 'PRAWA (NB-2)', 'TYŁ (NT)', 'PRZÓD'), flip_w=False, flip_h=True),
+        _render_gd_face_svg(by_code['GNB-1'], 'B', 'z', 'y', ('TYŁ', 'PRZÓD', 'GÓRA', 'DÓŁ'), flip_w=False, width=220, height=180),
+        _render_gd_face_svg(by_code['GNB-2'], 'A', 'z', 'y', ('PRZÓD', 'TYŁ', 'GÓRA', 'DÓŁ'), flip_w=True, width=220, height=180),
+        _render_gd_face_svg(by_code['GNT'], 'B', 'x', 'y', ('PRAWA', 'LEWA', 'GÓRA', 'DÓŁ'), flip_w=True, width=220, height=180),
+        _render_gd_face_svg(by_code['GND'], 'B', 'x', 'z', ('LEWA', 'PRAWA', 'TYŁ', 'PRZÓD'), flip_w=False, flip_h=True, width=250, height=185),
+        _render_gd_face_svg(by_code['GNG'], 'A', 'x', 'z', ('LEWA', 'PRAWA', 'TYŁ', 'PRZÓD'), flip_w=False, flip_h=True, width=250, height=185),
+        _render_gd_face_svg(by_code['S1B-1'], 'B', 'z', 'y', ('TYŁ', 'PRZÓD', 'GÓRA', 'DÓŁ'), flip_w=False, box16=True, width=220, height=160),
+        _render_gd_face_svg(by_code['S1D'], 'B', 'x', 'z', ('LEWA', 'PRAWA', 'TYŁ', 'PRZÓD'), flip_w=False, flip_h=True, box16=True, width=220, height=160),
+        _render_gd_face_svg(by_code['S2D'], 'B', 'z', 'x', ('BOK S2B-1', 'BOK S2B-2', 'PRZÓD (S2C-1)', 'TYŁ (S2C-2)'), flip_w=False, box16=True, width=220, height=160),
+    )
+
+
 def main():
     model = load_model()
     otwory = load_otwory()
@@ -1599,12 +1857,16 @@ def main():
 
     toc_chips = ['<a class="toc-chip" href="#inwentarz"><span class="tn">00</span> Inwentarz</a>']
     cards_html = []
+    widening_html = build_widening_map_html(otwory)
     for i, st in enumerate(STEPS):
         toc_chips.append(
             '<a id="toc-%s" class="toc-chip" href="#krok-%s"><span class="tn">%s</span> %s</a>'
             % (st['num'], st['num'], st['num'], esc(st['title'].split('(')[0].strip()))
         )
         cards_html.append(render_step_card(model, i, st))
+        if st['num'] == '01':
+            toc_chips.append('<a class="toc-chip" href="#otwory-powiekszenie"><span class="tn">01B</span> Otwory Ø5→Ø7</a>')
+            cards_html.append(widening_html)
 
     doc = '''<!DOCTYPE html>
 <html lang="pl">

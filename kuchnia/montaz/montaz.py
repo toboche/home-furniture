@@ -24,8 +24,9 @@ KROKI = [
         '+ podcięcie 25 × 25, SOP wycięcie U 170 od tyłu + podcięcie 25 × 25, SOT otwór Ø25 (X=2850, Y=2180).',
         'Do wykonania na stole (płyta podparta): otwór Ø160 w SOB-2 frezarką górnowrzecionową (frez Ø10) z cyrklem 3D '
         '(druk3d/cyrkiel_frezarka_fi160.stl + tulejka_centrujaca_frez10.stl, kołek Ø5 z 1D.10 w R=75 mm, z obu stron po ~3 mm — WYJĄĆ tulejkę przed włączeniem!).',
-        'Poszerzenie przelotowych Ø5 → Ø7 wiertłem Maro 7 × 50 (6.5a) + pogłębienie łbów fazownikiem 10,4 mm (6.5b) o ~0,5 mm '
-        '(zewnętrzne lica WSB-2 i SOB-2 oraz od wnętrza SOB-2 pod WSD/WSS).',
+        'Poszerzenie przelotowych Ø5 → Ø7 (wiertło Maro 7 × 50 z 6.5a, łby pogłębić fazownikiem 10,4 mm z 6.5b o ~0,5 mm): '
+        'SOB-2 10× (6× od WS pod SOT/SOW + 4× od SO pod WSD/WSS), SOT 3× (góra, od ściany), WSB-2 9× (od ścianki), WST 6× (od ściany) — razem 28×. '
+        'NIE ruszać 24× ślepych Ø5 (SOB-1: 8×, SOB-2: 9×, WSB-2: 5×, SOT: 1×, SOP: 1× środek U170 — patrz 01B w instrukcja_ikea.html!), pilotów Ø3 ani krawędzi Ø4!',
         'Pogłębienie 8 otworów Ø8 × 35 → 85 mm w P1 i P3 długim wiertłem Drel Ø8 × 250 (6.2) w prowadnicy 3D '
         '(prowadnica_wiertla_8mm.stl z 2× SKF 608-2Z z 6.7; flaga z taśmy na 140,0 mm). Frezowanie rowków MasterLED 17,2 × 6 mm. '
         'Zabezpieczenie krawędzi wycięć przy okapie (SOD, SOP) silikonem lub lakierem.']),
