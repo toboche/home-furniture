@@ -1253,12 +1253,41 @@ def count_holes_by_prefix(otwory):
     return by_code
 
 
+INV_PIECE_LABELS = {
+    'SOB': ['SOB-1', 'SOB-2'],
+    'WSP': ['WSP-1', 'WSP-2'],
+}
+
+METOD_ROWS = [
+    ('FM1', 'usłojenie 21a (kolumna 1, góra)', '597', '142', '1', 'ABS dookoła', '4 otw. Ø5×12 (Tył)'),
+    ('FM2', 'usłojenie 21b (kolumna 1, środek)', '597', '397', '1', 'ABS dookoła', '12 otw. Ø5×12 (Tył)'),
+    ('FM3', 'usłojenie 21c (kolumna 1, dół)', '597', '397', '1', 'ABS dookoła', '12 otw. Ø5×12 (Tył)'),
+    ('FM4', 'usłojenie 22a (kolumna 2, góra)', '597', '197', '1', 'ABS dookoła', '8 otw. Ø5×12 (Tył)'),
+    ('FM5', 'usłojenie 22b (kolumna 2, środek)', '597', '197', '1', 'ABS dookoła', '8 otw. Ø5×12 (Tył)'),
+    ('FM6', 'usłojenie 22c (kolumna 2, dół)', '597', '397', '1', 'ABS dookoła', '12 otw. Ø5×12 (Tył)'),
+]
+
+
+def _inv_checkboxes_cell(grp, kod, qty):
+    labels = INV_PIECE_LABELS.get(kod)
+    chips = []
+    for i in range(1, qty + 1):
+        lbl = labels[i - 1] if (labels and len(labels) >= i) else ('1/1' if qty == 1 else '#%d' % i)
+        key = '%s:%s:%d' % (grp, kod, i)
+        chips.append(
+            '<label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="%s" data-inv="%s"><span>%s</span></label>'
+            % (esc(grp), esc(key), esc(lbl))
+        )
+    return '<td><div class="inv-cb-wrap">%s</div></td>' % ''.join(chips)
+
+
 def build_inventory_html(formatki, otwory, podsum):
     hmap = count_holes_by_prefix(otwory)
     f_rows = []
     for r in formatki:
         kod = r['KOD']
         szt = r['SZT']
+        qty = int(szt)
         dl = r['DL']
         sz = r['SZ']
         okl = r['OKLEINA'] or '—'
@@ -1267,47 +1296,81 @@ def build_inventory_html(formatki, otwory, podsum):
             h_txt = '3 puszki Ø35'
         else:
             h_txt = '%d otw.' % h_cnt if h_cnt else 'brak CNC'
+        cb_td = _inv_checkboxes_cell('b18', kod, qty)
         f_rows.append(
-            '<tr><td><strong>%s</strong></td><td>%s</td><td><code>%s × %s</code></td>'
+            '<tr data-inv-row="b18:%s">%s<td><strong>%s</strong></td><td>%s</td><td><code>%s × %s</code></td>'
             '<td class="num">%s</td><td>%s</td><td>%s</td></tr>'
-            % (esc(kod), esc(r['NAZWA']), esc(dl), esc(sz), esc(szt), esc(okl), esc(h_txt))
+            % (esc(kod), cb_td, esc(kod), esc(r['NAZWA']), esc(dl), esc(sz), esc(szt), esc(okl), esc(h_txt))
+        )
+
+    m_rows = []
+    for kod, nazwa, dl, sz, szt, okl, h_txt in METOD_ROWS:
+        cb_td = _inv_checkboxes_cell('bmetod', kod, int(szt))
+        m_rows.append(
+            '<tr data-inv-row="bmetod:%s">%s<td><strong>%s</strong></td><td>%s</td><td><code>%s × %s</code></td>'
+            '<td class="num">%s</td><td>%s</td><td>%s</td></tr>'
+            % (esc(kod), cb_td, esc(kod), esc(nazwa), esc(dl), esc(sz), esc(szt), esc(okl), esc(h_txt))
         )
 
     o_rows = []
     for kod, nazwa, ilosc, gdzie, uwaga in OKUCIA_ROWS:
         is_warn = any(w in uwaga for w in ('ODRZUCIĆ', 'PUŁAPKA', 'BEZ ', 'NIE ', 'KU9-'))
         cls = ' class="row-warn"' if is_warn else ''
+        cb_td = _inv_checkboxes_cell('hw', kod, 1)
         o_rows.append(
-            '<tr%s><td><code>%s</code></td><td>%s</td><td class="num">%s</td><td>%s</td><td>%s</td></tr>'
-            % (cls, esc(kod), esc(nazwa), esc(ilosc), esc(gdzie), esc(uwaga))
+            '<tr data-inv-row="hw:%s"%s>%s<td><code>%s</code></td><td>%s</td><td class="num">%s</td><td>%s</td><td>%s</td></tr>'
+            % (esc(kod), cls, cb_td, esc(kod), esc(nazwa), esc(ilosc), esc(gdzie), esc(uwaga))
         )
+
+    tot_b18 = podsum['formatki']['sztuki']
+    tot_m = len(METOD_ROWS)
+    tot_hw = len(OKUCIA_ROWS)
 
     return '''
     <section id="inwentarz" class="inv-section">
       <div class="section-head">
         <h2>Inwentarz przed startem — Kuchnia (Egger H3710 Orzech Carini 18 mm)</h2>
         <div class="inv-meta">
-          <span><strong>%d</strong> formatek korpus/front (<code>%.2f m²</code>) + <code>6</code> frontów METOD</span>
+          <span><strong>%d</strong> formatek korpus/front (<code>%.2f m²</code>) + <code>%d</code> frontów METOD</span>
           <span><strong>%d</strong> konfirmatów <code>7×50</code></span>
           <span><strong>%d</strong> Minifix <code>B24</code> + <strong>%d</strong> kołków <code>Ø8×30</code></span>
           <span><strong>%d</strong> otworów CNC (<code>%d</code> kolizji)</span>
         </div>
+        <div class="inv-toolbar">
+          <div class="inv-toolbar-stats">
+            <span id="inv-prog-boards" class="inv-prog-pill">Przyniesiono płyt: 0 / %d szt. (+ METOD: 0/%d)</span>
+            <span id="inv-prog-hw" class="inv-prog-pill">Okucia: 0 / %d</span>
+          </div>
+          <div class="inv-toolbar-actions">
+            <button id="btn-inv-hide" class="btn btn-sm" type="button">Ukryj przyniesione</button>
+            <button id="btn-inv-reset" class="btn btn-sm" type="button">Wyczyść odznaczenia</button>
+          </div>
+        </div>
       </div>
       <div class="inv-tabs">
         <details open>
-          <summary>1. Formatki z <code>wyniki/formatki.csv</code> (%d pozycji / %d szt.)</summary>
+          <summary>1. Formatki z <code>wyniki/formatki.csv</code> (%d pozycji / %d szt.) <span class="inv-sum-badge" id="inv-sum-b18">0 / %d szt.</span></summary>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
+              <thead><tr><th>PRZYNIESIONE</th><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
               <tbody>%s</tbody>
             </table>
           </div>
         </details>
         <details open>
-          <summary>2. Paczki okuć i materiałów <code>OKUCIA-01</code> (z zaznaczeniem pułapek!)</summary>
+          <summary>1b. Fronty szuflad IKEA METOD z dostawy <code>21928081</code> (%d szt. — usłojenie przechodzące) <span class="inv-sum-badge" id="inv-sum-bmetod">0 / %d szt.</span></summary>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>KOD</th><th>POZYCJA</th><th>ILOŚĆ</th><th>KROK</th><th>UWAGI MONTAŻOWE</th></tr></thead>
+              <thead><tr><th>PRZYNIESIONE</th><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
+              <tbody>%s</tbody>
+            </table>
+          </div>
+        </details>
+        <details open>
+          <summary>2. Paczki okuć i materiałów <code>OKUCIA-01</code> (z zaznaczeniem pułapek!) <span class="inv-sum-badge" id="inv-sum-hw">0 / %d</span></summary>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>PRZYNIESIONE</th><th>KOD</th><th>POZYCJA</th><th>ILOŚĆ</th><th>KROK</th><th>UWAGI MONTAŻOWE</th></tr></thead>
               <tbody>%s</tbody>
             </table>
           </div>
@@ -1315,16 +1378,25 @@ def build_inventory_html(formatki, otwory, podsum):
       </div>
     </section>
     ''' % (
-        podsum['formatki']['sztuki'],
+        tot_b18,
         podsum['formatki']['m2'],
+        tot_m,
         podsum['laczniki']['konfirmaty'],
         4,
         podsum['laczniki']['kolki'],
         podsum['otwory_lacznie'],
         podsum['kolizje_otworow'],
+        tot_b18,
+        tot_m,
+        tot_hw,
         podsum['formatki']['pozycje'],
-        podsum['formatki']['sztuki'],
+        tot_b18,
+        tot_b18,
         '\n'.join(f_rows),
+        tot_m,
+        tot_m,
+        '\n'.join(m_rows),
+        tot_hw,
         '\n'.join(o_rows),
     )
 
@@ -1481,8 +1553,22 @@ code{
   border-radius:12px;padding:16px 18px;margin-bottom:20px;
 }
 .section-head h2{margin:0 0 8px;font-size:18px;font-weight:800}
-.inv-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:12px}
+.inv-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
 .inv-meta span{padding:4px 9px;border-radius:6px;background:var(--background,#f4f2ec);border:1px solid var(--border,#d4cfc4)}
+.inv-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.inv-toolbar-stats,.inv-toolbar-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.inv-prog-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;
+  background:var(--background,#f4f2ec);border:1.5px solid var(--border,#d4cfc4);color:var(--foreground,#141413);
+}
+.inv-prog-pill.is-done,.inv-sum-badge.is-done{background:#dcfce7;border-color:#166534;color:#14532d}
+.btn-sm{font-size:12px;padding:5px 10px;border-radius:7px}
+.inv-sum-badge{
+  display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;
+  font-size:11.5px;font-weight:800;white-space:nowrap;vertical-align:1px;
+  background:var(--background,#f4f2ec);border:1px solid var(--border,#c8c2b6);color:var(--foreground,#141413);
+}
 details{margin-top:10px;border:1px solid var(--border,#d4cfc4);border-radius:8px;padding:8px 10px}
 summary{cursor:pointer;font-weight:800;font-size:14px;padding:4px 2px}
 .tbl-wrap{overflow-x:auto;margin-top:8px}
@@ -1491,6 +1577,18 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border,#e5e0
 th{font-size:11.5px;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted-foreground,#57534e);background:var(--background,#f6f4ef)}
 td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.row-warn td{background:rgba(220,38,38,0.06)}
+.inv-cb-wrap{display:flex;flex-wrap:wrap;gap:4px;min-width:64px}
+.inv-cb-chip{
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;
+  border:1px solid #c8c2b6;background:#ffffff;color:#141413;white-space:nowrap;
+  user-select:none;
+}
+.inv-cb-chip input{margin:0;cursor:pointer;accent-color:#166534;width:14px;height:14px}
+.inv-cb-chip.is-checked{background:#dcfce7;border-color:#166534;color:#14532d}
+#inwentarz tr.is-partial td{background:#fffbeb}
+#inwentarz tr.is-brought td{background:#ecfdf3;color:#4b5563}
+body.hide-brought #inwentarz tr.is-brought{display:none}
 .step-card{
   background:var(--card,#ffffff);
   border:2px solid var(--foreground,#141413);
@@ -1627,7 +1725,8 @@ body.only-warn .step-card[data-warn="0"]{display:none}
 }
 @media print{
   body{background:#ffffff !important;color:#000000 !important}
-  .toc-bar,.cover-actions,.done-toggle,.back-top{display:none !important}
+  .toc-bar,.cover-actions,.done-toggle,.back-top,.inv-toolbar-actions{display:none !important}
+  body.hide-brought #inwentarz tr.is-brought{display:table-row !important}
   .page{max-width:none;padding:0}
   .cover,.step-card,.inv-section{border-color:#000000;box-shadow:none}
   .step-card{break-inside:auto}
@@ -1666,6 +1765,74 @@ JS = r'''
       sync();
     });
   }
+  var INV_KEY='hf_kuchnia_inv_v1';
+  var invDone={};
+  try{invDone=JSON.parse(localStorage.getItem(INV_KEY)||'{}')||{};}catch(e){invDone={};}
+  var invChecks=document.querySelectorAll('.inv-check');
+  var invRows=document.querySelectorAll('#inwentarz tr[data-inv-row]');
+  var invProgBoards=document.getElementById('inv-prog-boards');
+  var invProgHw=document.getElementById('inv-prog-hw');
+  var invSumB18=document.getElementById('inv-sum-b18');
+  var invSumMetod=document.getElementById('inv-sum-bmetod');
+  var invSumHw=document.getElementById('inv-sum-hw');
+  var tocInv=document.getElementById('toc-inv');
+  function syncInv(){
+    var c={b18:0,bmetod:0,hw:0}, t={b18:0,bmetod:0,hw:0};
+    for(var i=0;i<invChecks.length;i++){
+      var cb=invChecks[i], k=cb.getAttribute('data-inv'), g=cb.getAttribute('data-grp'), on=!!invDone[k];
+      cb.checked=on;
+      if(cb.parentElement)cb.parentElement.classList.toggle('is-checked',on);
+      if(t[g]!==undefined){t[g]++;if(on)c[g]++;}
+    }
+    for(var r=0;r<invRows.length;r++){
+      var row=invRows[r], rcs=row.querySelectorAll('.inv-check'), rc=0;
+      for(var j=0;j<rcs.length;j++){if(rcs[j].checked)rc++;}
+      var all=(rcs.length>0 && rc===rcs.length);
+      var part=(rc>0 && rc<rcs.length);
+      row.classList.toggle('is-brought',all);
+      row.classList.toggle('is-partial',part);
+    }
+    if(invProgBoards){
+      invProgBoards.textContent='Przyniesiono płyt: '+c.b18+' / '+t.b18+' szt. (+ METOD: '+c.bmetod+'/'+t.bmetod+')';
+      invProgBoards.classList.toggle('is-done',t.b18>0 && c.b18===t.b18 && c.bmetod===t.bmetod);
+    }
+    if(invProgHw){
+      invProgHw.textContent='Okucia: '+c.hw+' / '+t.hw;
+      invProgHw.classList.toggle('is-done',t.hw>0 && c.hw===t.hw);
+    }
+    if(invSumB18){
+      invSumB18.textContent=c.b18+' / '+t.b18+' szt.';
+      invSumB18.classList.toggle('is-done',t.b18>0 && c.b18===t.b18);
+    }
+    if(invSumMetod){
+      invSumMetod.textContent=c.bmetod+' / '+t.bmetod+' szt.';
+      invSumMetod.classList.toggle('is-done',t.bmetod>0 && c.bmetod===t.bmetod);
+    }
+    if(invSumHw){
+      invSumHw.textContent=c.hw+' / '+t.hw;
+      invSumHw.classList.toggle('is-done',t.hw>0 && c.hw===t.hw);
+    }
+    if(tocInv)tocInv.classList.toggle('is-done',t.b18>0 && c.b18===t.b18);
+    try{localStorage.setItem(INV_KEY,JSON.stringify(invDone));}catch(e){}
+  }
+  for(var i=0;i<invChecks.length;i++){
+    invChecks[i].addEventListener('change',function(){
+      invDone[this.getAttribute('data-inv')]=this.checked;
+      syncInv();
+    });
+  }
+  var btnInvHide=document.getElementById('btn-inv-hide');
+  if(btnInvHide)btnInvHide.addEventListener('click',function(){
+    var on=document.body.classList.toggle('hide-brought');
+    btnInvHide.classList.toggle('btn-active',on);
+    btnInvHide.textContent=on?'Pokaż wszystkie wiersze':'Ukryj przyniesione';
+  });
+  var btnInvReset=document.getElementById('btn-inv-reset');
+  if(btnInvReset)btnInvReset.addEventListener('click',function(){
+    if(!window.confirm('Wyczyścić wszystkie odznaczenia w sekcji Inwentarz?'))return;
+    invDone={};
+    syncInv();
+  });
   var btnPrint=document.getElementById('btn-print');
   if(btnPrint)btnPrint.addEventListener('click',function(){window.print();});
   var btnWarn=document.getElementById('btn-warn');
@@ -1675,6 +1842,7 @@ JS = r'''
     btnWarn.textContent=on?'Pokaż wszystkie kroki':'Tylko kroki z ostrzeżeniami TAK/NIE';
   });
   sync();
+  syncInv();
 })();
 '''
 
@@ -2973,7 +3141,7 @@ def main():
     podsum = load_podsumowanie()
     stan = git_stamp()
 
-    toc_chips = ['<a class="toc-chip" href="#inwentarz"><span class="tn">00</span> Inwentarz</a>']
+    toc_chips = ['<a id="toc-inv" class="toc-chip" href="#inwentarz"><span class="tn">00</span> Inwentarz</a>']
     cards_html = []
     widening_html = build_widening_map_html(otwory, formatki, model)
     cutout_html = build_cutout_sheet_kuchnia(otwory, formatki, model)

@@ -40,9 +40,9 @@ KROKI = [
         'Składane na rozgrzewkę poza garderobą z 10 białych formatek 16 mm W960 SM: WYŁĄCZNIE konfirmaty 5 × 40 mm (5.15, 34 szt.) '
         'z licowaniem łbów pogłębiaczem 10,4 mm (6.5b) — NIE używać konfirmatów 7 × 50 (1D.4)!',
         'Wariant Blum bez podcięć tyłu (czoło i tył na dnie): wywiercić 2× Ø6 × 10 mm w tylnej krawędzi dna (7 mm nad spodem dna / 20 mm nad dołem boków, '
-        '11 mm od wewnętrznego lica boku, wzornik 3D Blum T65.1000.02).',
-        'OBOWIĄZKOWE OSTRZEŻENIE TAK / NIE: sprzęgła MOVENTO T51.7601L/R (1B.6/1B.7) przykręcać do dna 16 mm WYŁĄCZNIE krótkimi wkrętami Ø3,5 × 15 mm (5.5b) '
-        '— NIE 3,5 × 16 ani 4,0 × 16!',
+        '11 mm od wewnętrznego lica boku, wzornik 3D garderoba/druk3d/wzornik_szuflady_movento.stl — schodek 30 mm pod Ø6 i 10 mm pod Ø2,5).',
+        'OBOWIĄZKOWE OSTRZEŻENIE TAK / NIE: sprzęgła MOVENTO T51.7601L/R (1B.6/1B.7) oprzeć w przednich narożnikach pod dnem (wariant 4-ścienny D1–D4, '
+        '2 pionowe wkręty 90° bez wiercenia 75°) i przykręcać WYŁĄCZNIE krótkimi wkrętami Ø3,5 × 15 mm (5.5b) — NIE 3,5 × 16 ani 4,0 × 16!',
         'Dociąć wałek synchronizacji Blum T60.1125W (1B.3): 267 mm dla SZ1 oraz 609 mm dla SZ2 (razem 876 mm ≤ 1125 mm).']),
     dict(tytul='Korpus dolny N (na wprost, 0–2120)', kamera=N_KAM,
          nowe=['NB-1:', 'NB-2:', 'NP:', 'NT:', 'NW:', 'NS-', 'NK:'], ukryj=UKRYJ_SZ, opis=[
@@ -83,8 +83,9 @@ KROKI = [
         'U góry: po 2 kątowniki stalowe 20 × 20 (5.13c) pod półkami NS-1 i NS-4 od strony pokoju (wkręty Ø3,5 × 15 z 5.5b).']),
     dict(tytul='Prowadnice MOVENTO, szuflady SZ1/SZ2 i fronty F3/F4', kamera=SZ_KAM,
          nowe=['F3:', 'F4:'], podswietl=UKRYJ_SZ, ukryj=['Wycięcie w LB'], opis=[
-        'Prowadnice MOVENTO 760H5000S (1C.2 w N) i 760H6000S (1D.1 w L): pierwsza linia wkrętów DOKŁADNIE 57,5 mm od przedniej krawędzi korpusu '
-        '(37 + front 18 + szczelina 2,5 mm; BEZ zderzaka 298.7600!).',
+        'Prowadnice MOVENTO 760H5000S (1C.2 w N) i 760H6000S (1D.1 w L): wg TD-132/1 oś wkrętów 38,5 mm nad półką NS-3 / LS-3 '
+        '(min. 38 mm; wymiar 21 mm jest poziomy!), a baza 37 mm Blum (4. otwór przedniego bloku szyny!) na 57,5–59,0 mm od przodu '
+        '(szablon 3D garderoba/druk3d/szablon_prowadnic_movento_korpus.stl: 40,5 mm = 2. otwór, 58,5 mm = 4. otwór, 90,5 mm = +32 mm; BEZ zderzaka 298.7600!).',
         'Założyć jednostki TIP-ON BLUMOTION L1 (T60L7340 z 1F.1), adaptery T60.000D i docięte wałki T60.1125W (267 mm w SZ1, 609 mm w SZ2). Włożyć skrzynki SZ1/SZ2.',
         'OBOWIĄZKOWE OSTRZEŻENIE TAK / NIE: fronty chowane GD-F3 i GD-F4 przykręcać przez otwory regulacyjne Ø6–8 od środka skrzynki WYŁĄCZNIE wkrętami PODKŁADKOWYMI Ø4,0 × 30 (5.6b) '
         '+ podkładkami poszerzanymi M4 DIN 9021 (5.12) — NIE stożkowymi 5.6a! Wyregulować szczelinę 2,0–2,5 mm.',

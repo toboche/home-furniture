@@ -937,8 +937,8 @@ STEPS = [
         bullets=[
             '<strong>Zalecane oklejenie przed złożeniem (opcjonalnie):</strong> białe płyty <code>16 mm W960</code> przyszły bez okleiny — przed skręceniem możesz okleić białym obrzeżem z klejem pod żelazko (<code>Biały W960 / mat</code>, <code>19–22 mm</code>) <strong>WYŁĄCZNIE górne krawędzie (<code>+Y</code>)</strong> ścianek widocznych po wysunięciu: <code>2× S1B (490) + 2× S1C (492) + 2× S2B (590) + 2× S2C (834) = 4,81 mb</code>. <strong>ZAKAZ oklejania dolnych krawędzi boków <code>S1B</code>/<code>S2B</code></strong> (prowadnice <code>MOVENTO</code> wymagają dokładnie <code>13 mm</code> podcięcia dna!).',
             'Skręć poza garderobą obie białe skrzynki <code>16 mm</code> (<code>GD-SZ1</code>: <code>16 szt.</code>, <code>GD-SZ2</code>: <code>18 szt.</code>) używając <strong>WYŁĄCZNIE konfirmatów <code>5 × 40 mm</code> (<code>5.15</code>)</strong>. Wszystkie łby pod dnami <code>S1D</code>/<code>S2D</code> i na zewnątrz boków muszą być zlicowane na równo (prześwit <code>MOVENTO</code>!).',
-            '<strong>Wariant Blum bez podcięć tyłu:</strong> w tylnej krawędzi dna <code>S1D</code> i <code>S2D</code> wywierć po <code>2× Ø6 × 10 mm</code> pod haki prowadnic — dokładnie <code>7 mm</code> nad spodem dna (<code>20 mm</code> nad dołem boków) i <code>11 mm</code> od wewnętrznego lica boków (użyj wzornika 3D <code>Blum T65.1000.02</code>).',
-            'Przykręć sprzęgła <code>MOVENTO</code> lewe i prawe (<code>T51.7601L</code> <code>1B.6</code> + <code>T51.7601R</code> <code>1B.7</code>) pod przodem dna <code>16 mm</code> używając <strong>WYŁĄCZNIE krótkich wkrętów <code>Ø3,5 × 15 mm</code> (<code>5.5b</code>)</strong>.',
+            '<strong>Wariant Blum bez podcięć tyłu:</strong> w tylnej krawędzi dna <code>S1D</code> i <code>S2D</code> wywierć po <code>2× Ø6 × 10 mm</code> pod haki prowadnic — dokładnie <code>7 mm</code> nad spodem dna (<code>20 mm</code> nad dołem boków) i <code>11 mm</code> od wewnętrznego lica boków (użyj wzornika 3D <code>garderoba/druk3d/wzornik_szuflady_movento.stl</code> — schodek <code>30 mm</code> pod ogranicznik <code>Ø6</code> i półka <code>10 mm</code> pod <code>Ø2,5</code>).',
+            'Oprzyj sprzęgła <code>MOVENTO</code> lewe i prawe (<code>T51.7601L</code> <code>1B.6</code> + <code>T51.7601R</code> <code>1B.7</code>) w przednich narożnikach pod dnem <code>16 mm</code> (wariant 4-ścienny <code>D1–D4</code>: dosuń do boku <code>S1B/S2B</code> i przedniej krawędzi dna, bez wiercenia <code>75°</code>) i przykręć pionowo <code>90°</code> <strong>WYŁĄCZNIE krótkimi wkrętami <code>Ø3,5 × 15 mm</code> (<code>5.5b</code>)</strong>.',
             'Dotnij piłą do metalu jeden wałek synchronizacji <strong><code>Blum T60.1125W</code> (<code>1B.3</code>)</strong> na dwa odcinki: <strong><code>267 mm</code></strong> (<code>SZ1</code>) oraz <strong><code>609 mm</code></strong> (<code>SZ2</code>) — razem <code>876 mm ≤ 1125 mm</code>.',
         ],
         tak_nie=(
@@ -1047,19 +1047,19 @@ STEPS = [
     dict(
         num='09',
         title='Prowadnice MOVENTO, szuflady SZ1/SZ2 i fronty F3/F4',
-        subtitle='Linia wkrętów 57,5 mm (BEZ 298.7600!) + podkładkowe 4,0×30 (5.6b) + M4 DIN 9021 (5.12)',
+        subtitle='Oś 38,5 mm nad półką + 58,5 mm (4. otwór bloku, BEZ 298.7600!) + 5.6b + M4 DIN 9021',
         parts=['SZ1 (gotowa skrzynka)', 'SZ2 (gotowa skrzynka)', 'F3 (530 × 204)', 'F4 (872 × 204)'],
         hardware=['MOVENTO 760H5000S (1C.2)', 'MOVENTO 760H6000S (1D.1)', '2 kpl. T60L7340 L1 + T60.000D (1F.1)', 'wałki 267 + 609 mm', 'Ø4,0×30 podkładkowe (5.6b)', 'M4 DIN 9021 (5.12)', 'Ø3,5×16 (5.5a)'],
         tools=['wkretarka', 'miarka', 'druk3d'],
         bullets=[
-            '<strong>Prowadnice <code>MOVENTO</code>:</strong> zamontuj <code>760H5000S</code> (<code>1C.2</code>) w korpusie <code>N</code> oraz <code>760H6000S</code> (<code>1D.1</code>) w korpusie <code>L</code> (wkręty <code>Ø3,5 × 16</code> <code>5.5a</code>). Pierwsza linia wkrętów musi wypaść dokładnie <strong><code>57,5 mm</code></strong> od przedniej krawędzi korpusu (<code>37 + front 18 + szczelina 2,5 mm</code>) — <strong>BEZ zderzaka głębokości <code>298.7600</code>!</strong>',
+            '<strong>Prowadnice <code>MOVENTO</code> (wg <code>TD-132/1</code>):</strong> zamontuj <code>760H5000S</code> (<code>1C.2</code>) w <code>N</code> oraz <code>760H6000S</code> (<code>1D.1</code>) w <code>L</code> (wkręty <code>Ø3,5 × 16</code> <code>5.5a</code>) używając symetrycznego szablonu <code>garderoba/druk3d/szablon_prowadnic_movento_korpus.stl</code> postawionego na półce <code>NS-3</code> / <code>LS-3</code>. Oś wkrętów leży <strong><code>38,5 mm</code> nad półką</strong> (<code>min. 38 mm</code>; wymiar <code>21 mm</code> jest poziomy!), a główna baza <code>37 mm</code> Blum (<strong><code>4.</code> otwór przedniego bloku szyny!</strong>) wypada na <strong><code>57,5–59,0 mm</code></strong> (w szablonie <strong><code>58,5 mm</code></strong> → <code>2.</code> otwór: <strong><code>40,5 mm</code></strong>, kolejny: <strong><code>90,5 mm</code></strong>) — <strong>BEZ zderzaka głębokości <code>298.7600</code>!</strong>',
             'Wepnij na prowadnice jednostki <code>TIP-ON BLUMOTION L1</code> (<code>T60L7340</code>, <code>1F.1</code>), załóż adaptery <code>T60.000D</code> oraz docięte w Kroku 02 wałki synchronizacji (<code>267 mm</code> w <code>SZ1</code>, <code>609 mm</code> w <code>SZ2</code>). Wsuń skrzynki <code>SZ1</code> i <code>SZ2</code> aż do kliknięcia sprzęgieł.',
-            '<strong>Fronty chowane <code>GD-F3</code> i <code>GD-F4</code>:</strong> wywierć w czołach skrzynek otwory regulacyjne <code>Ø6–8 mm</code>, ustaw fronty na szczelinomierzach 3D (<code>2,0–2,5 mm</code>) i przykręć od środka skrzynki <strong>wkrętami podkładkowymi <code>Ø4,0 × 30</code> (<code>5.6b</code>) + podkładkami poszerzanymi <code>M4 DIN 9021</code> (<code>5.12</code>)</strong>.',
+            '<strong>Fronty chowane <code>GD-F3</code> i <code>GD-F4</code>:</strong> wywierć w czołach skrzynek otwory regulacyjne <code>Ø6–8 mm</code>, ustaw fronty na szczelinomierzach 3D (<code>garderoba/druk3d/szczelinomierze_2_0_i_2_5mm.stl</code>) i przykręć od środka skrzynki <strong>wkrętami podkładkowymi <code>Ø4,0 × 30</code> (<code>5.6b</code>) + podkładkami poszerzanymi <code>M4 DIN 9021</code> (<code>5.12</code>)</strong>.',
             '<strong>Zasada użytkowa (narożnik):</strong> każda szuflada otwiera się swobodnie przy zamkniętej drugiej, ale <strong>nie wolno otwierać <code>SZ1</code> i <code>SZ2</code> jednocześnie</strong> (zderzają się w narożniku już przy <code>25 mm</code> wysuwu drugiej!).',
         ],
         tak_nie=(
-            'Ustawić prowadnice dokładnie na <strong><code>57,5 mm</code></strong> (BEZ <code>298.7600</code>); fronty <code>F3</code>/<code>F4</code> przykręcać <strong>podkładkowymi <code>Ø4,0 × 30</code> (<code>5.6b</code>) + <code>M4 DIN 9021</code> (<code>5.12</code>)</strong>.',
-            'NIE montować prowadnic na standardowe <code>37 mm</code> (fronty będą wystawać!); NIE używać stożkowych <code>4 × 30</code> (<code>5.6a</code>) w otworach regulacyjnych <code>Ø6–8</code>; NIE otwierać <code>SZ1</code> i <code>SZ2</code> naraz!'
+            'Ustawić oś szyn <strong><code>38,5 mm</code> nad półką</strong>, a <strong><code>4.</code> otwór bloku na <code>58,5 mm</code></strong> (<code>2.</code> otwór: <code>40,5 mm</code>; BEZ <code>298.7600</code>); fronty <code>F3</code>/<code>F4</code> przykręcać <strong>podkładkowymi <code>Ø4,0 × 30</code> (<code>5.6b</code>) + <code>M4 DIN 9021</code> (<code>5.12</code>)</strong>.',
+            'NIE mylić <code>1.</code> otworu z <code>4.</code> otworem bazowym ani nie montować na <code>37 mm</code> (fronty będą wystawać!); NIE używać stożkowych <code>4 × 30</code> (<code>5.6a</code>) w otworach <code>Ø6–8</code>; NIE otwierać <code>SZ1</code> i <code>SZ2</code> naraz!'
         ),
     ),
     dict(
@@ -1112,7 +1112,7 @@ OKUCIA_ROWS = [
     ('1B.3', 'Blum T60.1125W (wałek synchronizacji 1125 mm)', '1 szt.', 'Krok 02, 09', 'Dociąć na 267 mm (SZ1) + 609 mm (SZ2)'),
     ('1B.5', 'Blum 173H7100 (prowadnik 0 mm mimośród)', '4 szt.', 'Krok 11', 'TAK ✓ — ODRZUCIĆ fasolkowe 173L6100 z 1C.1!'),
     ('1B.6 / 1B.7', 'Blum T51.7601L + T51.7601R (sprzęgła MOVENTO)', '2 pary', 'Krok 02', 'Przykręcać WYŁĄCZNIE Ø3,5×15 (5.5b) w 16 mm!'),
-    ('1C.2 / 1D.1', 'MOVENTO 760H5000S (N) + 760H6000S (L)', '1 + 1 kpl.', 'Krok 09', 'Pierwsza linia wkrętów 57,5 mm (BEZ 298.7600!)'),
+    ('1C.2 / 1D.1', 'MOVENTO 760H5000S (N) + 760H6000S (L)', '1 + 1 kpl.', 'Krok 09', 'Oś 38,5 mm nad półką, 4. otwór bloku na 58,5 mm (2.: 40,5 mm; BEZ 298.7600!)'),
     ('1D.4', 'Konfirmat Häfele 7,0 × 50 mm', '117 szt.', 'Krok 03, 04', '85× N + 32× GN (NIE używać w 16 mm i NIE w L/GL!)'),
     ('1D.6', 'Zaślepki ABS 14 mm Kaszmir 5981 BS', '6 szt.', 'Krok 03', 'Na 6 widocznych łbów konfirmatów w NP'),
     ('1D.9', 'Kątownik komandorek Kaszmir 25×25×20', '~55 szt.', 'Krok 05, 06', '~38× w L + ~16× w GL (+ Ø3,5×15 z 5.5b)'),
@@ -1131,6 +1131,19 @@ OKUCIA_ROWS = [
 ]
 
 
+INV_PIECE_LABELS = {
+    'NB': ['NB-1', 'NB-2'],
+    'GNB': ['GNB-1', 'GNB-2'],
+    'NO': ['NO-1', 'NO-2'],
+    'NS': ['#1', '#2', '#3', '#4', '#5'],
+    'LS': ['#1', '#2', '#3'],
+    'S1B': ['S1B-1', 'S1B-2'],
+    'S1C': ['S1C-1', 'S1C-2'],
+    'S2B': ['S2B-1', 'S2B-2'],
+    'S2C': ['S2C-1', 'S2C-2'],
+}
+
+
 def count_holes_by_prefix(otwory):
     by_code = {}
     for part in otwory:
@@ -1143,14 +1156,28 @@ def count_holes_by_prefix(otwory):
     return by_code
 
 
+def _inv_checkboxes_cell(grp, kod, qty):
+    labels = INV_PIECE_LABELS.get(kod)
+    chips = []
+    for i in range(1, qty + 1):
+        lbl = labels[i - 1] if (labels and len(labels) >= i) else ('1/1' if qty == 1 else '#%d' % i)
+        key = '%s:%s:%d' % (grp, kod, i)
+        chips.append(
+            '<label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="%s" data-inv="%s"><span>%s</span></label>'
+            % (esc(grp), esc(key), esc(lbl))
+        )
+    return '<td><div class="inv-cb-wrap">%s</div></td>' % ''.join(chips)
+
+
 def build_inventory_html(f18, f16, otwory, podsum):
     hmap = count_holes_by_prefix(otwory)
 
-    def rows_from(rows, badge_html):
+    def rows_from(rows, badge_html, grp):
         out = []
         for r in rows:
             kod = r['KOD']
             szt = r['SZT']
+            qty = int(szt)
             dl = r['DL']
             sz = r['SZ']
             okl = r['OKLEINA'] or '—'
@@ -1159,10 +1186,11 @@ def build_inventory_html(f18, f16, otwory, podsum):
                 h_txt = '2 puszki INSERTA'
             else:
                 h_txt = '%d otw.' % h_cnt if h_cnt else 'brak CNC'
+            cb_td = _inv_checkboxes_cell(grp, kod, qty)
             out.append(
-                '<tr><td><strong>%s</strong> %s</td><td>%s</td><td><code>%s × %s</code></td>'
+                '<tr data-inv-row="%s:%s">%s<td><strong>%s</strong> %s</td><td>%s</td><td><code>%s × %s</code></td>'
                 '<td class="num">%s</td><td>%s</td><td>%s</td></tr>'
-                % (esc(kod), badge_html, esc(r['NAZWA']), esc(dl), esc(sz), esc(szt), esc(okl), esc(h_txt))
+                % (esc(grp), esc(kod), cb_td, esc(kod), badge_html, esc(r['NAZWA']), esc(dl), esc(sz), esc(szt), esc(okl), esc(h_txt))
             )
         return '\n'.join(out)
 
@@ -1173,10 +1201,16 @@ def build_inventory_html(f18, f16, otwory, podsum):
     for kod, nazwa, ilosc, gdzie, uwaga in OKUCIA_ROWS:
         is_warn = any(w in uwaga for w in ('ODRZUCIĆ', 'BEZ ', 'NIE ', 'OBOWIĄZKOWO', 'ΔY', 'WYŁĄCZNIE'))
         cls = ' class="row-warn"' if is_warn else ''
+        cb_td = _inv_checkboxes_cell('hw', kod, 1)
         o_rows.append(
-            '<tr%s><td><code>%s</code></td><td>%s</td><td class="num">%s</td><td>%s</td><td>%s</td></tr>'
-            % (cls, esc(kod), esc(nazwa), esc(ilosc), esc(gdzie), esc(uwaga))
+            '<tr data-inv-row="hw:%s"%s>%s<td><code>%s</code></td><td>%s</td><td class="num">%s</td><td>%s</td><td>%s</td></tr>'
+            % (esc(kod), cls, cb_td, esc(kod), esc(nazwa), esc(ilosc), esc(gdzie), esc(uwaga))
         )
+
+    tot_18 = podsum['formatki']['sztuki']
+    tot_16 = podsum['formatki_16mm']['sztuki']
+    tot_b = tot_18 + tot_16
+    tot_hw = len(OKUCIA_ROWS)
 
     return '''
     <section id="inwentarz" class="inv-section">
@@ -1189,31 +1223,41 @@ def build_inventory_html(f18, f16, otwory, podsum):
           <span><strong>~55</strong> komandorków <code>U702</code> (korpusy L i GL bez konfirmatów!)</span>
           <span><strong>%d</strong> otworów CNC (<code>%d</code> kolizji)</span>
         </div>
+        <div class="inv-toolbar">
+          <div class="inv-toolbar-stats">
+            <span id="inv-prog-boards" class="inv-prog-pill">Przyniesiono płyt: 0 / %d szt. (18 mm: 0/%d • 16 mm: 0/%d)</span>
+            <span id="inv-prog-hw" class="inv-prog-pill">Okucia: 0 / %d</span>
+          </div>
+          <div class="inv-toolbar-actions">
+            <button id="btn-inv-hide" class="btn btn-sm" type="button">Ukryj przyniesione</button>
+            <button id="btn-inv-reset" class="btn btn-sm" type="button">Wyczyść odznaczenia</button>
+          </div>
+        </div>
       </div>
       <div class="inv-tabs">
         <details open>
-          <summary>1. Formatki 18 mm U702 ST9 Kaszmir z <code>wyniki/formatki.csv</code> (%d pozycji / %d szt.)</summary>
+          <summary>1. Formatki 18 mm U702 ST9 Kaszmir z <code>wyniki/formatki.csv</code> (%d pozycji / %d szt.) <span class="inv-sum-badge" id="inv-sum-b18">0 / %d szt.</span></summary>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
+              <thead><tr><th>PRZYNIESIONE</th><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
               <tbody>%s</tbody>
             </table>
           </div>
         </details>
         <details open>
-          <summary>2. Formatki 16 mm W960 SM Białe (skrzynki SZ1/SZ2) z <code>wyniki/formatki_16mm.csv</code> (%d pozycji / %d szt.)</summary>
+          <summary>2. Formatki 16 mm W960 SM Białe (skrzynki SZ1/SZ2) z <code>wyniki/formatki_16mm.csv</code> (%d pozycji / %d szt.) <span class="inv-sum-badge" id="inv-sum-b16">0 / %d szt.</span></summary>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
+              <thead><tr><th>PRZYNIESIONE</th><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
               <tbody>%s</tbody>
             </table>
           </div>
         </details>
         <details open>
-          <summary>3. Paczki okuć i materiałów <code>OKUCIA-01</code> (z zaznaczeniem pułapek!)</summary>
+          <summary>3. Paczki okuć i materiałów <code>OKUCIA-01</code> (z zaznaczeniem pułapek!) <span class="inv-sum-badge" id="inv-sum-hw">0 / %d</span></summary>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>KOD</th><th>POZYCJA</th><th>ILOŚĆ</th><th>KROK</th><th>UWAGI MONTAŻOWE</th></tr></thead>
+              <thead><tr><th>PRZYNIESIONE</th><th>KOD</th><th>POZYCJA</th><th>ILOŚĆ</th><th>KROK</th><th>UWAGI MONTAŻOWE</th></tr></thead>
               <tbody>%s</tbody>
             </table>
           </div>
@@ -1221,13 +1265,15 @@ def build_inventory_html(f18, f16, otwory, podsum):
       </div>
     </section>
     ''' % (
-        podsum['formatki']['sztuki'], podsum['formatki']['m2'],
-        podsum['formatki_16mm']['sztuki'], podsum['formatki_16mm']['m2'],
+        tot_18, podsum['formatki']['m2'],
+        tot_16, podsum['formatki_16mm']['m2'],
         podsum['otwory_lacznie'], podsum['kolizje_otworow'],
-        podsum['formatki']['pozycje'], podsum['formatki']['sztuki'],
-        rows_from(f18, b18),
-        podsum['formatki_16mm']['pozycje'], podsum['formatki_16mm']['sztuki'],
-        rows_from(f16, b16),
+        tot_b, tot_18, tot_16, tot_hw,
+        podsum['formatki']['pozycje'], tot_18, tot_18,
+        rows_from(f18, b18, 'b18'),
+        podsum['formatki_16mm']['pozycje'], tot_16, tot_16,
+        rows_from(f16, b16, 'b16'),
+        tot_hw,
         '\n'.join(o_rows),
     )
 
@@ -1384,8 +1430,22 @@ code{
   border-radius:12px;padding:16px 18px;margin-bottom:20px;
 }
 .section-head h2{margin:0 0 8px;font-size:18px;font-weight:800}
-.inv-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:12px}
+.inv-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
 .inv-meta span{padding:4px 9px;border-radius:6px;background:var(--background,#f4f2ec);border:1px solid var(--border,#d4cfc4)}
+.inv-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.inv-toolbar-stats,.inv-toolbar-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.inv-prog-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;
+  background:var(--background,#f4f2ec);border:1.5px solid var(--border,#d4cfc4);color:var(--foreground,#141413);
+}
+.inv-prog-pill.is-done,.inv-sum-badge.is-done{background:#dcfce7;border-color:#166534;color:#14532d}
+.btn-sm{font-size:12px;padding:5px 10px;border-radius:7px}
+.inv-sum-badge{
+  display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;
+  font-size:11.5px;font-weight:800;white-space:nowrap;vertical-align:1px;
+  background:var(--background,#f4f2ec);border:1px solid var(--border,#c8c2b6);color:var(--foreground,#141413);
+}
 details{margin-top:10px;border:1px solid var(--border,#d4cfc4);border-radius:8px;padding:8px 10px}
 summary{cursor:pointer;font-weight:800;font-size:14px;padding:4px 2px}
 .tbl-wrap{overflow-x:auto;margin-top:8px}
@@ -1394,6 +1454,18 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border,#e5e0
 th{font-size:11.5px;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted-foreground,#57534e);background:var(--background,#f6f4ef)}
 td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.row-warn td{background:rgba(220,38,38,0.06)}
+.inv-cb-wrap{display:flex;flex-wrap:wrap;gap:4px;min-width:64px}
+.inv-cb-chip{
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;
+  border:1px solid #c8c2b6;background:#ffffff;color:#141413;white-space:nowrap;
+  user-select:none;
+}
+.inv-cb-chip input{margin:0;cursor:pointer;accent-color:#166534;width:14px;height:14px}
+.inv-cb-chip.is-checked{background:#dcfce7;border-color:#166534;color:#14532d}
+#inwentarz tr.is-partial td{background:#fffbeb}
+#inwentarz tr.is-brought td{background:#ecfdf3;color:#4b5563}
+body.hide-brought #inwentarz tr.is-brought{display:none}
 .mat-badge{display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:4px;vertical-align:1px}
 .mat-18{background:#e7dfd4;color:#292524;border:1px solid #b8aea0}
 .mat-16{background:#ffffff;color:#b91c1c;border:1px solid #b91c1c}
@@ -1530,7 +1602,8 @@ body.only-warn .step-card[data-warn="0"]{display:none}
 }
 @media print{
   body{background:#ffffff !important;color:#000000 !important}
-  .toc-bar,.cover-actions,.done-toggle,.back-top{display:none !important}
+  .toc-bar,.cover-actions,.done-toggle,.back-top,.inv-toolbar-actions{display:none !important}
+  body.hide-brought #inwentarz tr.is-brought{display:table-row !important}
   .page{max-width:none;padding:0}
   .cover,.step-card,.inv-section{border-color:#000000;box-shadow:none}
   .step-card{break-inside:auto}
@@ -1569,6 +1642,75 @@ JS = r'''
       sync();
     });
   }
+  var INV_KEY='hf_garderoba_inv_v1';
+  var invDone={};
+  try{invDone=JSON.parse(localStorage.getItem(INV_KEY)||'{}')||{};}catch(e){invDone={};}
+  var invChecks=document.querySelectorAll('.inv-check');
+  var invRows=document.querySelectorAll('#inwentarz tr[data-inv-row]');
+  var invProgBoards=document.getElementById('inv-prog-boards');
+  var invProgHw=document.getElementById('inv-prog-hw');
+  var invSumB18=document.getElementById('inv-sum-b18');
+  var invSumB16=document.getElementById('inv-sum-b16');
+  var invSumHw=document.getElementById('inv-sum-hw');
+  var tocInv=document.getElementById('toc-inv');
+  function syncInv(){
+    var c={b18:0,b16:0,hw:0}, t={b18:0,b16:0,hw:0};
+    for(var i=0;i<invChecks.length;i++){
+      var cb=invChecks[i], k=cb.getAttribute('data-inv'), g=cb.getAttribute('data-grp'), on=!!invDone[k];
+      cb.checked=on;
+      if(cb.parentElement)cb.parentElement.classList.toggle('is-checked',on);
+      if(t[g]!==undefined){t[g]++;if(on)c[g]++;}
+    }
+    for(var r=0;r<invRows.length;r++){
+      var row=invRows[r], rcs=row.querySelectorAll('.inv-check'), rc=0;
+      for(var j=0;j<rcs.length;j++){if(rcs[j].checked)rc++;}
+      var all=(rcs.length>0 && rc===rcs.length);
+      var part=(rc>0 && rc<rcs.length);
+      row.classList.toggle('is-brought',all);
+      row.classList.toggle('is-partial',part);
+    }
+    var bAll=c.b18+c.b16, tbAll=t.b18+t.b16;
+    if(invProgBoards){
+      invProgBoards.textContent='Przyniesiono płyt: '+bAll+' / '+tbAll+' szt. (18 mm: '+c.b18+'/'+t.b18+' • 16 mm: '+c.b16+'/'+t.b16+')';
+      invProgBoards.classList.toggle('is-done',tbAll>0 && bAll===tbAll);
+    }
+    if(invProgHw){
+      invProgHw.textContent='Okucia: '+c.hw+' / '+t.hw;
+      invProgHw.classList.toggle('is-done',t.hw>0 && c.hw===t.hw);
+    }
+    if(invSumB18){
+      invSumB18.textContent=c.b18+' / '+t.b18+' szt.';
+      invSumB18.classList.toggle('is-done',t.b18>0 && c.b18===t.b18);
+    }
+    if(invSumB16){
+      invSumB16.textContent=c.b16+' / '+t.b16+' szt.';
+      invSumB16.classList.toggle('is-done',t.b16>0 && c.b16===t.b16);
+    }
+    if(invSumHw){
+      invSumHw.textContent=c.hw+' / '+t.hw;
+      invSumHw.classList.toggle('is-done',t.hw>0 && c.hw===t.hw);
+    }
+    if(tocInv)tocInv.classList.toggle('is-done',tbAll>0 && bAll===tbAll);
+    try{localStorage.setItem(INV_KEY,JSON.stringify(invDone));}catch(e){}
+  }
+  for(var i=0;i<invChecks.length;i++){
+    invChecks[i].addEventListener('change',function(){
+      invDone[this.getAttribute('data-inv')]=this.checked;
+      syncInv();
+    });
+  }
+  var btnInvHide=document.getElementById('btn-inv-hide');
+  if(btnInvHide)btnInvHide.addEventListener('click',function(){
+    var on=document.body.classList.toggle('hide-brought');
+    btnInvHide.classList.toggle('btn-active',on);
+    btnInvHide.textContent=on?'Pokaż wszystkie wiersze':'Ukryj przyniesione';
+  });
+  var btnInvReset=document.getElementById('btn-inv-reset');
+  if(btnInvReset)btnInvReset.addEventListener('click',function(){
+    if(!window.confirm('Wyczyścić wszystkie odznaczenia w sekcji Inwentarz?'))return;
+    invDone={};
+    syncInv();
+  });
   var btnPrint=document.getElementById('btn-print');
   if(btnPrint)btnPrint.addEventListener('click',function(){window.print();});
   var btnWarn=document.getElementById('btn-warn');
@@ -1578,6 +1720,7 @@ JS = r'''
     btnWarn.textContent=on?'Pokaż wszystkie kroki':'Tylko kroki z ostrzeżeniami TAK/NIE';
   });
   sync();
+  syncInv();
 })();
 '''
 
@@ -2550,7 +2693,7 @@ def main():
     podsum = load_podsumowanie()
     stan = git_stamp()
 
-    toc_chips = ['<a class="toc-chip" href="#inwentarz"><span class="tn">00</span> Inwentarz</a>']
+    toc_chips = ['<a id="toc-inv" class="toc-chip" href="#inwentarz"><span class="tn">00</span> Inwentarz</a>']
     cards_html = []
     widening_html = build_widening_map_html(otwory, f18, f16, model)
     cutout_html = build_cutout_sheet_garderoba(otwory, f18, f16, model)

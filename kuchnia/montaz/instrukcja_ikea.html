@@ -83,8 +83,22 @@ code{
   border-radius:12px;padding:16px 18px;margin-bottom:20px;
 }
 .section-head h2{margin:0 0 8px;font-size:18px;font-weight:800}
-.inv-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:12px}
+.inv-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
 .inv-meta span{padding:4px 9px;border-radius:6px;background:var(--background,#f4f2ec);border:1px solid var(--border,#d4cfc4)}
+.inv-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.inv-toolbar-stats,.inv-toolbar-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.inv-prog-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;
+  background:var(--background,#f4f2ec);border:1.5px solid var(--border,#d4cfc4);color:var(--foreground,#141413);
+}
+.inv-prog-pill.is-done,.inv-sum-badge.is-done{background:#dcfce7;border-color:#166534;color:#14532d}
+.btn-sm{font-size:12px;padding:5px 10px;border-radius:7px}
+.inv-sum-badge{
+  display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;
+  font-size:11.5px;font-weight:800;white-space:nowrap;vertical-align:1px;
+  background:var(--background,#f4f2ec);border:1px solid var(--border,#c8c2b6);color:var(--foreground,#141413);
+}
 details{margin-top:10px;border:1px solid var(--border,#d4cfc4);border-radius:8px;padding:8px 10px}
 summary{cursor:pointer;font-weight:800;font-size:14px;padding:4px 2px}
 .tbl-wrap{overflow-x:auto;margin-top:8px}
@@ -93,6 +107,18 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border,#e5e0
 th{font-size:11.5px;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted-foreground,#57534e);background:var(--background,#f6f4ef)}
 td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.row-warn td{background:rgba(220,38,38,0.06)}
+.inv-cb-wrap{display:flex;flex-wrap:wrap;gap:4px;min-width:64px}
+.inv-cb-chip{
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;
+  border:1px solid #c8c2b6;background:#ffffff;color:#141413;white-space:nowrap;
+  user-select:none;
+}
+.inv-cb-chip input{margin:0;cursor:pointer;accent-color:#166534;width:14px;height:14px}
+.inv-cb-chip.is-checked{background:#dcfce7;border-color:#166534;color:#14532d}
+#inwentarz tr.is-partial td{background:#fffbeb}
+#inwentarz tr.is-brought td{background:#ecfdf3;color:#4b5563}
+body.hide-brought #inwentarz tr.is-brought{display:none}
 .step-card{
   background:var(--card,#ffffff);
   border:2px solid var(--foreground,#141413);
@@ -229,7 +255,8 @@ body.only-warn .step-card[data-warn="0"]{display:none}
 }
 @media print{
   body{background:#ffffff !important;color:#000000 !important}
-  .toc-bar,.cover-actions,.done-toggle,.back-top{display:none !important}
+  .toc-bar,.cover-actions,.done-toggle,.back-top,.inv-toolbar-actions{display:none !important}
+  body.hide-brought #inwentarz tr.is-brought{display:table-row !important}
   .page{max-width:none;padding:0}
   .cover,.step-card,.inv-section{border-color:#000000;box-shadow:none}
   .step-card{break-inside:auto}
@@ -270,7 +297,7 @@ body.only-warn .step-card[data-warn="0"]{display:none}
       <span>SPIS TREŚCI (KLIKNIJ KROK, ABY PRZEJŚĆ)</span>
       <span id="prog-txt">0 / 12 ukończono</span>
     </div>
-    <div class="toc-chips"><a class="toc-chip" href="#inwentarz"><span class="tn">00</span> Inwentarz</a>
+    <div class="toc-chips"><a id="toc-inv" class="toc-chip" href="#inwentarz"><span class="tn">00</span> Inwentarz</a>
 <a id="toc-01" class="toc-chip" href="#krok-01"><span class="tn">01</span> Przygotowanie formatek na stole</a>
 <a class="toc-chip" href="#otwory-powiekszenie"><span class="tn">01B</span> Otwory Ø5→Ø7</a>
 <a id="toc-02" class="toc-chip" href="#krok-02"><span class="tn">02</span> Złożenie skrzyni otwartej WS</a>
@@ -296,61 +323,85 @@ body.only-warn .step-card[data-warn="0"]{display:none}
           <span><strong>4</strong> Minifix <code>B24</code> + <strong>4</strong> kołków <code>Ø8×30</code></span>
           <span><strong>114</strong> otworów CNC (<code>0</code> kolizji)</span>
         </div>
+        <div class="inv-toolbar">
+          <div class="inv-toolbar-stats">
+            <span id="inv-prog-boards" class="inv-prog-pill">Przyniesiono płyt: 0 / 17 szt. (+ METOD: 0/6)</span>
+            <span id="inv-prog-hw" class="inv-prog-pill">Okucia: 0 / 25</span>
+          </div>
+          <div class="inv-toolbar-actions">
+            <button id="btn-inv-hide" class="btn btn-sm" type="button">Ukryj przyniesione</button>
+            <button id="btn-inv-reset" class="btn btn-sm" type="button">Wyczyść odznaczenia</button>
+          </div>
+        </div>
       </div>
       <div class="inv-tabs">
         <details open>
-          <summary>1. Formatki z <code>wyniki/formatki.csv</code> (15 pozycji / 17 szt.)</summary>
+          <summary>1. Formatki z <code>wyniki/formatki.csv</code> (15 pozycji / 17 szt.) <span class="inv-sum-badge" id="inv-sum-b18">0 / 17 szt.</span></summary>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
-              <tbody><tr><td><strong>SOB</strong></td><td>Szafka okapowa: boki (bez dna, okap między bokami)</td><td><code>1154 × 304</code></td><td class="num">2</td><td>1DL</td><td>41 otw.</td></tr>
-<tr><td><strong>SOT</strong></td><td>Szafka okapowa: tył</td><td><code>1154 × 516</code></td><td class="num">1</td><td>—</td><td>16 otw.</td></tr>
-<tr><td><strong>SOW</strong></td><td>Szafka okapowa: wieniec górny</td><td><code>516 × 286</code></td><td class="num">1</td><td>1DL</td><td>9 otw.</td></tr>
-<tr><td><strong>SOD</strong></td><td>Szafka okapowa: półka wkładana tuż nad okapem (na 4 podpórkach Ø5)</td><td><code>514 × 284</code></td><td class="num">1</td><td>1DL</td><td>brak CNC</td></tr>
-<tr><td><strong>SOP</strong></td><td>Szafka okapowa: półka nad okapem (na 4 podpórkach Ø5)</td><td><code>514 × 284</code></td><td class="num">1</td><td>1DL</td><td>1 otw.</td></tr>
-<tr><td><strong>WSB</strong></td><td>Wąska szafka: bok prawy (lewego boku brak, lewą ścianką jest SOB-2)</td><td><code>1154 × 300</code></td><td class="num">1</td><td>1DL</td><td>14 otw.</td></tr>
-<tr><td><strong>WST</strong></td><td>Wąska szafka: tył</td><td><code>1154 × 256</code></td><td class="num">1</td><td>—</td><td>9 otw.</td></tr>
-<tr><td><strong>WSD</strong></td><td>Wąska szafka: dno</td><td><code>282 × 256</code></td><td class="num">1</td><td>1SZ</td><td>6 otw.</td></tr>
-<tr><td><strong>WSW</strong></td><td>Wąska szafka: wieniec górny</td><td><code>282 × 256</code></td><td class="num">1</td><td>1SZ</td><td>4 otw.</td></tr>
-<tr><td><strong>WSS</strong></td><td>Wąska szafka: dno skrzynki na rurę (płytka półka przed zaślepką)</td><td><code>282 × 256</code></td><td class="num">1</td><td>1SZ</td><td>6 otw.</td></tr>
-<tr><td><strong>WSZ</strong></td><td>Wąska szafka: zaślepka skrzynki na rurę (zdejmowana)</td><td><code>254 × 165</code></td><td class="num">1</td><td>—</td><td>brak CNC</td></tr>
-<tr><td><strong>WSP</strong></td><td>Wąska szafka: półki na 4 podpórkach Ø5 (luz 1 z boków)</td><td><code>282 × 254</code></td><td class="num">2</td><td>1SZ</td><td>brak CNC</td></tr>
-<tr><td><strong>P1</strong></td><td>Półka LED: ściana lewa (wnęka)</td><td><code>804 × 400</code></td><td class="num">1</td><td>1DL</td><td>3 otw.</td></tr>
-<tr><td><strong>P3</strong></td><td>Półka LED: ściana główna</td><td><code>1978 × 200</code></td><td class="num">1</td><td>1DL</td><td>5 otw.</td></tr>
-<tr><td><strong>F1</strong></td><td>Front szafki okapowej, otwierany na docisk</td><td><code>1151 × 549</code></td><td class="num">1</td><td>2DL+2SZ</td><td>3 puszki Ø35</td></tr></tbody>
+              <thead><tr><th>PRZYNIESIONE</th><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
+              <tbody><tr data-inv-row="b18:SOB"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:SOB:1"><span>SOB-1</span></label><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:SOB:2"><span>SOB-2</span></label></div></td><td><strong>SOB</strong></td><td>Szafka okapowa: boki (bez dna, okap między bokami)</td><td><code>1154 × 304</code></td><td class="num">2</td><td>1DL</td><td>41 otw.</td></tr>
+<tr data-inv-row="b18:SOT"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:SOT:1"><span>1/1</span></label></div></td><td><strong>SOT</strong></td><td>Szafka okapowa: tył</td><td><code>1154 × 516</code></td><td class="num">1</td><td>—</td><td>16 otw.</td></tr>
+<tr data-inv-row="b18:SOW"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:SOW:1"><span>1/1</span></label></div></td><td><strong>SOW</strong></td><td>Szafka okapowa: wieniec górny</td><td><code>516 × 286</code></td><td class="num">1</td><td>1DL</td><td>9 otw.</td></tr>
+<tr data-inv-row="b18:SOD"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:SOD:1"><span>1/1</span></label></div></td><td><strong>SOD</strong></td><td>Szafka okapowa: półka wkładana tuż nad okapem (na 4 podpórkach Ø5)</td><td><code>514 × 284</code></td><td class="num">1</td><td>1DL</td><td>brak CNC</td></tr>
+<tr data-inv-row="b18:SOP"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:SOP:1"><span>1/1</span></label></div></td><td><strong>SOP</strong></td><td>Szafka okapowa: półka nad okapem (na 4 podpórkach Ø5)</td><td><code>514 × 284</code></td><td class="num">1</td><td>1DL</td><td>1 otw.</td></tr>
+<tr data-inv-row="b18:WSB"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:WSB:1"><span>1/1</span></label></div></td><td><strong>WSB</strong></td><td>Wąska szafka: bok prawy (lewego boku brak, lewą ścianką jest SOB-2)</td><td><code>1154 × 300</code></td><td class="num">1</td><td>1DL</td><td>14 otw.</td></tr>
+<tr data-inv-row="b18:WST"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:WST:1"><span>1/1</span></label></div></td><td><strong>WST</strong></td><td>Wąska szafka: tył</td><td><code>1154 × 256</code></td><td class="num">1</td><td>—</td><td>9 otw.</td></tr>
+<tr data-inv-row="b18:WSD"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:WSD:1"><span>1/1</span></label></div></td><td><strong>WSD</strong></td><td>Wąska szafka: dno</td><td><code>282 × 256</code></td><td class="num">1</td><td>1SZ</td><td>6 otw.</td></tr>
+<tr data-inv-row="b18:WSW"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:WSW:1"><span>1/1</span></label></div></td><td><strong>WSW</strong></td><td>Wąska szafka: wieniec górny</td><td><code>282 × 256</code></td><td class="num">1</td><td>1SZ</td><td>4 otw.</td></tr>
+<tr data-inv-row="b18:WSS"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:WSS:1"><span>1/1</span></label></div></td><td><strong>WSS</strong></td><td>Wąska szafka: dno skrzynki na rurę (płytka półka przed zaślepką)</td><td><code>282 × 256</code></td><td class="num">1</td><td>1SZ</td><td>6 otw.</td></tr>
+<tr data-inv-row="b18:WSZ"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:WSZ:1"><span>1/1</span></label></div></td><td><strong>WSZ</strong></td><td>Wąska szafka: zaślepka skrzynki na rurę (zdejmowana)</td><td><code>254 × 165</code></td><td class="num">1</td><td>—</td><td>brak CNC</td></tr>
+<tr data-inv-row="b18:WSP"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:WSP:1"><span>WSP-1</span></label><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:WSP:2"><span>WSP-2</span></label></div></td><td><strong>WSP</strong></td><td>Wąska szafka: półki na 4 podpórkach Ø5 (luz 1 z boków)</td><td><code>282 × 254</code></td><td class="num">2</td><td>1SZ</td><td>brak CNC</td></tr>
+<tr data-inv-row="b18:P1"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:P1:1"><span>1/1</span></label></div></td><td><strong>P1</strong></td><td>Półka LED: ściana lewa (wnęka)</td><td><code>804 × 400</code></td><td class="num">1</td><td>1DL</td><td>3 otw.</td></tr>
+<tr data-inv-row="b18:P3"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:P3:1"><span>1/1</span></label></div></td><td><strong>P3</strong></td><td>Półka LED: ściana główna</td><td><code>1978 × 200</code></td><td class="num">1</td><td>1DL</td><td>5 otw.</td></tr>
+<tr data-inv-row="b18:F1"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="b18" data-inv="b18:F1:1"><span>1/1</span></label></div></td><td><strong>F1</strong></td><td>Front szafki okapowej, otwierany na docisk</td><td><code>1151 × 549</code></td><td class="num">1</td><td>2DL+2SZ</td><td>3 puszki Ø35</td></tr></tbody>
             </table>
           </div>
         </details>
         <details open>
-          <summary>2. Paczki okuć i materiałów <code>OKUCIA-01</code> (z zaznaczeniem pułapek!)</summary>
+          <summary>1b. Fronty szuflad IKEA METOD z dostawy <code>21928081</code> (6 szt. — usłojenie przechodzące) <span class="inv-sum-badge" id="inv-sum-bmetod">0 / 6 szt.</span></summary>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>KOD</th><th>POZYCJA</th><th>ILOŚĆ</th><th>KROK</th><th>UWAGI MONTAŻOWE</th></tr></thead>
-              <tbody><tr><td><code>1A.2</code></td><td>Blum 70T3550.TL (zawias 110° bez sprężyny, F1)</td><td class="num">3 szt.</td><td>Krok 10</td><td>We front F1 wyłącznie krótkie Ø3,5×15 (5.5b)</td></tr>
-<tr class="row-warn"><td><code>1B.5</code></td><td>Blum 173H7100 (prowadnik 0 mm mimośród, F1)</td><td class="num">3 szt.</td><td>Krok 10</td><td>TAK ✓ — ODRZUCIĆ fasolkowe 173L6100 z 1C.1!</td></tr>
-<tr><td><code>1D.2</code></td><td>Trzpień Häfele Minifix B24 (Ø5×11 mm)</td><td class="num">4 szt.</td><td>Krok 04</td><td>TAK ✓ — użyć zamiast długich B34 z 1D.3!</td></tr>
-<tr class="row-warn"><td><code>1D.3</code></td><td>Puszka Häfele Minifix 15/18 (eMFAH)</td><td class="num">4 szt.</td><td>Krok 04</td><td>UWAGA PUŁAPKA: dołączone B34 ODRZUCIĆ!</td></tr>
-<tr><td><code>1D.4</code></td><td>Konfirmat Häfele 7,0 × 50 mm</td><td class="num">28 szt.</td><td>Krok 02, 04, 05</td><td>Łby w WSB-2 i SOB-2 wpuścić 0,5 mm (6.5b)</td></tr>
-<tr class="row-warn"><td><code>1D.8</code></td><td>Kołek bukowy Ø8 × 30 mm (Global-service)</td><td class="num">4 szt.</td><td>Krok 04</td><td>TAK ✓ — ODRZUCIĆ 8×40 (1D.16) i 8×35 (1D.7)!</td></tr>
-<tr class="row-warn"><td><code>1D.10</code></td><td>Podpórka kołkowa metalowa Ø5 mm (prosta)</td><td class="num">4 szt.</td><td>Krok 01, 08</td><td>Wyłącznie pod wyjmowaną SOD (BEZ wkrętów) + 1× cyrkiel</td></tr>
-<tr><td><code>1D.11</code></td><td>Podpórka łopatkowa Ø5 mm z otworem</td><td class="num">12 szt.</td><td>Krok 08</td><td>Wyłącznie pod SOP, WSP-1, WSP-2 (+ Ø3,0×12 z 5.11)</td></tr>
-<tr><td><code>1D.14</code></td><td>Odbojnik krótki ATM PG-040-T1 (49 mm)</td><td class="num">2 szt.</td><td>Krok 09</td><td>Pod WSW za WSZ (przymiarka na sucho nad rurą!)</td></tr>
-<tr><td><code>1D.15</code></td><td>Linka zabezpieczająca 20 cm (WSZ)</td><td class="num">1 szt. (+1)</td><td>Krok 09</td><td>Łączy WSZ ze spodem WSW (nad płytą indukcyjną)</td></tr>
-<tr><td><code>1E.2</code></td><td>Blum TIP-ON krótki 956.1004 + 956.1201</td><td class="num">1 kpl.</td><td>Krok 10</td><td>Na SOB-1 ok. Y=1850 (Ø3,5×15 z 5.5b)</td></tr>
-<tr class="row-warn"><td><code>2.1</code></td><td>Profil MasterLED wpuszczany czarny 1 m 12 mm</td><td class="num">6 szt.</td><td>Krok 12</td><td>Wciskać od spodu PO nasunięciu P1 i P3 (KU9-03!)</td></tr>
-<tr><td><code>3.1–3.3</code></td><td>Alubutyl AB-2 2 mm + K6s 6 mm + EPDM 4×30</td><td class="num">5+2+1</td><td>Krok 06, 07</td><td>Pod SOW i w WS bez pianki K6s — sam Alubutyl!</td></tr>
-<tr><td><code>3.4</code></td><td>Płyta gumowa LITA EPDM 3,0 mm 65 ShA</td><td class="num">2 ark.</td><td>Krok 07</td><td>Dystanse boczne okapu (≤3–3,5 mm) + 4 podkładki</td></tr>
-<tr class="row-warn"><td><code>4.1–4.4</code></td><td>Spiro Ø150 WALTER (2×15°, 2× mufa, 1,5 m, 90°)</td><td class="num">1 kpl.</td><td>Krok 06</td><td>Składać od prawej do lewej PRZED okapem (KU9-01)</td></tr>
-<tr><td><code>4.6 (3D)</code></td><td>Redukcja asymetryczna 150/125 PET-G (druk 3D)</td><td class="num">1 szt.</td><td>Krok 06</td><td>druk3d/redukcja_150_125.stl — płaska strona -Y do WST</td></tr>
-<tr class="row-warn"><td><code>4.7–4.8</code></td><td>Taśma FIXO TMP 0,6×17 + alu zbrojona FIXO</td><td class="num">1 + 1</td><td>Krok 06, 07</td><td>BEZ opaski 4.9 na króćcu okapu!</td></tr>
-<tr><td><code>5.1–5.2b</code></td><td>DuoPower 8×65 + Domax CPW 6×100 + M6 DIN 9021</td><td class="num">8 kpl.</td><td>Krok 03, 05</td><td>4× WST + 4× SOT (pełny gwint bez frezu, H1=80–90)</td></tr>
-<tr class="row-warn"><td><code>5.3</code></td><td>Pręt gwintowany M8×1000 kl. 8.8 (StaloweABC)</td><td class="num">2 szt.</td><td>Krok 11</td><td>8 odcinków po 160 mm (NIE miękka kl. 4.8!)</td></tr>
-<tr><td><code>5.4 / 5.5b</code></td><td>Wkręty Ø4,0×16 (prowadniki) + Ø3,5×15 (F1/WSZ)</td><td class="num">pula</td><td>Krok 09, 10</td><td>Ø4×16 w piloty Ø3×12; Ø3,5×15 we front F1</td></tr>
-<tr><td><code>5.7a / 5.7b</code></td><td>Wkręty podkładkowe Ø4,0×20 (okap) + Ø4,0×16 (TMP)</td><td class="num">pula</td><td>Krok 06, 07</td><td>4× 5.7a w boki okapu z EPDM; 5.7b taśma FIXO TMP</td></tr>
-<tr><td><code>5.8 / 5.10 / 5.11</code></td><td>Ø3,5×12 (120×20) + Ø4,0×40 (P1) + Ø3,0×12 (1D.11)</td><td class="num">pula</td><td>Krok 08, 12</td><td>5.10 w P1 wyłącznie dla X ≤ 335 mm!</td></tr>
-<tr><td><code>5.13d</code></td><td>Wąski łącznik płaski 120×20 LR5</td><td class="num">2 szt. (+2)</td><td>Krok 12</td><td>Spina styk P1/P3 od spodu (Z≈50 i 110)</td></tr>
-<tr class="row-warn"><td><code>6.2 / 6.3 / 6.5</code></td><td>Drel Ø8×250 + CYL-9 Ø8×250 + Maro 7×50 + 10,4</td><td class="num">1 kpl.</td><td>Krok 01, 03, 05</td><td>CYL-9 kafelki BEZ UDARU; Drel z prowadnicą 3D</td></tr>
-<tr><td><code>6.7 / 6.12 / 6.15 / 6.16</code></td><td>SKF 608-2Z + YT-6753 + Scapa 2501 + IPA 99,9%</td><td class="num">1 kpl.</td><td>Krok 01, 06, 07, 11</td><td>YT-6753 pod ogrzaną kotwę 300 ml; Scapa na króciec</td></tr></tbody>
+              <thead><tr><th>PRZYNIESIONE</th><th>KOD</th><th>ELEMENT</th><th>DL × SZ (MM)</th><th>SZT</th><th>OKLEINA</th><th>OTWORY CNC</th></tr></thead>
+              <tbody><tr data-inv-row="bmetod:FM1"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="bmetod" data-inv="bmetod:FM1:1"><span>1/1</span></label></div></td><td><strong>FM1</strong></td><td>usłojenie 21a (kolumna 1, góra)</td><td><code>597 × 142</code></td><td class="num">1</td><td>ABS dookoła</td><td>4 otw. Ø5×12 (Tył)</td></tr>
+<tr data-inv-row="bmetod:FM2"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="bmetod" data-inv="bmetod:FM2:1"><span>1/1</span></label></div></td><td><strong>FM2</strong></td><td>usłojenie 21b (kolumna 1, środek)</td><td><code>597 × 397</code></td><td class="num">1</td><td>ABS dookoła</td><td>12 otw. Ø5×12 (Tył)</td></tr>
+<tr data-inv-row="bmetod:FM3"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="bmetod" data-inv="bmetod:FM3:1"><span>1/1</span></label></div></td><td><strong>FM3</strong></td><td>usłojenie 21c (kolumna 1, dół)</td><td><code>597 × 397</code></td><td class="num">1</td><td>ABS dookoła</td><td>12 otw. Ø5×12 (Tył)</td></tr>
+<tr data-inv-row="bmetod:FM4"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="bmetod" data-inv="bmetod:FM4:1"><span>1/1</span></label></div></td><td><strong>FM4</strong></td><td>usłojenie 22a (kolumna 2, góra)</td><td><code>597 × 197</code></td><td class="num">1</td><td>ABS dookoła</td><td>8 otw. Ø5×12 (Tył)</td></tr>
+<tr data-inv-row="bmetod:FM5"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="bmetod" data-inv="bmetod:FM5:1"><span>1/1</span></label></div></td><td><strong>FM5</strong></td><td>usłojenie 22b (kolumna 2, środek)</td><td><code>597 × 197</code></td><td class="num">1</td><td>ABS dookoła</td><td>8 otw. Ø5×12 (Tył)</td></tr>
+<tr data-inv-row="bmetod:FM6"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="bmetod" data-inv="bmetod:FM6:1"><span>1/1</span></label></div></td><td><strong>FM6</strong></td><td>usłojenie 22c (kolumna 2, dół)</td><td><code>597 × 397</code></td><td class="num">1</td><td>ABS dookoła</td><td>12 otw. Ø5×12 (Tył)</td></tr></tbody>
+            </table>
+          </div>
+        </details>
+        <details open>
+          <summary>2. Paczki okuć i materiałów <code>OKUCIA-01</code> (z zaznaczeniem pułapek!) <span class="inv-sum-badge" id="inv-sum-hw">0 / 25</span></summary>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>PRZYNIESIONE</th><th>KOD</th><th>POZYCJA</th><th>ILOŚĆ</th><th>KROK</th><th>UWAGI MONTAŻOWE</th></tr></thead>
+              <tbody><tr data-inv-row="hw:1A.2"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1A.2:1"><span>1/1</span></label></div></td><td><code>1A.2</code></td><td>Blum 70T3550.TL (zawias 110° bez sprężyny, F1)</td><td class="num">3 szt.</td><td>Krok 10</td><td>We front F1 wyłącznie krótkie Ø3,5×15 (5.5b)</td></tr>
+<tr data-inv-row="hw:1B.5" class="row-warn"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1B.5:1"><span>1/1</span></label></div></td><td><code>1B.5</code></td><td>Blum 173H7100 (prowadnik 0 mm mimośród, F1)</td><td class="num">3 szt.</td><td>Krok 10</td><td>TAK ✓ — ODRZUCIĆ fasolkowe 173L6100 z 1C.1!</td></tr>
+<tr data-inv-row="hw:1D.2"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1D.2:1"><span>1/1</span></label></div></td><td><code>1D.2</code></td><td>Trzpień Häfele Minifix B24 (Ø5×11 mm)</td><td class="num">4 szt.</td><td>Krok 04</td><td>TAK ✓ — użyć zamiast długich B34 z 1D.3!</td></tr>
+<tr data-inv-row="hw:1D.3" class="row-warn"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1D.3:1"><span>1/1</span></label></div></td><td><code>1D.3</code></td><td>Puszka Häfele Minifix 15/18 (eMFAH)</td><td class="num">4 szt.</td><td>Krok 04</td><td>UWAGA PUŁAPKA: dołączone B34 ODRZUCIĆ!</td></tr>
+<tr data-inv-row="hw:1D.4"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1D.4:1"><span>1/1</span></label></div></td><td><code>1D.4</code></td><td>Konfirmat Häfele 7,0 × 50 mm</td><td class="num">28 szt.</td><td>Krok 02, 04, 05</td><td>Łby w WSB-2 i SOB-2 wpuścić 0,5 mm (6.5b)</td></tr>
+<tr data-inv-row="hw:1D.8" class="row-warn"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1D.8:1"><span>1/1</span></label></div></td><td><code>1D.8</code></td><td>Kołek bukowy Ø8 × 30 mm (Global-service)</td><td class="num">4 szt.</td><td>Krok 04</td><td>TAK ✓ — ODRZUCIĆ 8×40 (1D.16) i 8×35 (1D.7)!</td></tr>
+<tr data-inv-row="hw:1D.10" class="row-warn"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1D.10:1"><span>1/1</span></label></div></td><td><code>1D.10</code></td><td>Podpórka kołkowa metalowa Ø5 mm (prosta)</td><td class="num">4 szt.</td><td>Krok 01, 08</td><td>Wyłącznie pod wyjmowaną SOD (BEZ wkrętów) + 1× cyrkiel</td></tr>
+<tr data-inv-row="hw:1D.11"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1D.11:1"><span>1/1</span></label></div></td><td><code>1D.11</code></td><td>Podpórka łopatkowa Ø5 mm z otworem</td><td class="num">12 szt.</td><td>Krok 08</td><td>Wyłącznie pod SOP, WSP-1, WSP-2 (+ Ø3,0×12 z 5.11)</td></tr>
+<tr data-inv-row="hw:1D.14"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1D.14:1"><span>1/1</span></label></div></td><td><code>1D.14</code></td><td>Odbojnik krótki ATM PG-040-T1 (49 mm)</td><td class="num">2 szt.</td><td>Krok 09</td><td>Pod WSW za WSZ (przymiarka na sucho nad rurą!)</td></tr>
+<tr data-inv-row="hw:1D.15"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1D.15:1"><span>1/1</span></label></div></td><td><code>1D.15</code></td><td>Linka zabezpieczająca 20 cm (WSZ)</td><td class="num">1 szt. (+1)</td><td>Krok 09</td><td>Łączy WSZ ze spodem WSW (nad płytą indukcyjną)</td></tr>
+<tr data-inv-row="hw:1E.2"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:1E.2:1"><span>1/1</span></label></div></td><td><code>1E.2</code></td><td>Blum TIP-ON krótki 956.1004 + 956.1201</td><td class="num">1 kpl.</td><td>Krok 10</td><td>Na SOB-1 ok. Y=1850 (Ø3,5×15 z 5.5b)</td></tr>
+<tr data-inv-row="hw:2.1" class="row-warn"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:2.1:1"><span>1/1</span></label></div></td><td><code>2.1</code></td><td>Profil MasterLED wpuszczany czarny 1 m 12 mm</td><td class="num">6 szt.</td><td>Krok 12</td><td>Wciskać od spodu PO nasunięciu P1 i P3 (KU9-03!)</td></tr>
+<tr data-inv-row="hw:3.1–3.3"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:3.1–3.3:1"><span>1/1</span></label></div></td><td><code>3.1–3.3</code></td><td>Alubutyl AB-2 2 mm + K6s 6 mm + EPDM 4×30</td><td class="num">5+2+1</td><td>Krok 06, 07</td><td>Pod SOW i w WS bez pianki K6s — sam Alubutyl!</td></tr>
+<tr data-inv-row="hw:3.4"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:3.4:1"><span>1/1</span></label></div></td><td><code>3.4</code></td><td>Płyta gumowa LITA EPDM 3,0 mm 65 ShA</td><td class="num">2 ark.</td><td>Krok 07</td><td>Dystanse boczne okapu (≤3–3,5 mm) + 4 podkładki</td></tr>
+<tr data-inv-row="hw:4.1–4.4" class="row-warn"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:4.1–4.4:1"><span>1/1</span></label></div></td><td><code>4.1–4.4</code></td><td>Spiro Ø150 WALTER (2×15°, 2× mufa, 1,5 m, 90°)</td><td class="num">1 kpl.</td><td>Krok 06</td><td>Składać od prawej do lewej PRZED okapem (KU9-01)</td></tr>
+<tr data-inv-row="hw:4.6 (3D)"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:4.6 (3D):1"><span>1/1</span></label></div></td><td><code>4.6 (3D)</code></td><td>Redukcja asymetryczna 150/125 PET-G (druk 3D)</td><td class="num">1 szt.</td><td>Krok 06</td><td>druk3d/redukcja_150_125.stl — płaska strona -Y do WST</td></tr>
+<tr data-inv-row="hw:4.7–4.8" class="row-warn"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:4.7–4.8:1"><span>1/1</span></label></div></td><td><code>4.7–4.8</code></td><td>Taśma FIXO TMP 0,6×17 + alu zbrojona FIXO</td><td class="num">1 + 1</td><td>Krok 06, 07</td><td>BEZ opaski 4.9 na króćcu okapu!</td></tr>
+<tr data-inv-row="hw:5.1–5.2b"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:5.1–5.2b:1"><span>1/1</span></label></div></td><td><code>5.1–5.2b</code></td><td>DuoPower 8×65 + Domax CPW 6×100 + M6 DIN 9021</td><td class="num">8 kpl.</td><td>Krok 03, 05</td><td>4× WST + 4× SOT (pełny gwint bez frezu, H1=80–90)</td></tr>
+<tr data-inv-row="hw:5.3" class="row-warn"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:5.3:1"><span>1/1</span></label></div></td><td><code>5.3</code></td><td>Pręt gwintowany M8×1000 kl. 8.8 (StaloweABC)</td><td class="num">2 szt.</td><td>Krok 11</td><td>8 odcinków po 160 mm (NIE miękka kl. 4.8!)</td></tr>
+<tr data-inv-row="hw:5.4 / 5.5b"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:5.4 / 5.5b:1"><span>1/1</span></label></div></td><td><code>5.4 / 5.5b</code></td><td>Wkręty Ø4,0×16 (prowadniki) + Ø3,5×15 (F1/WSZ)</td><td class="num">pula</td><td>Krok 09, 10</td><td>Ø4×16 w piloty Ø3×12; Ø3,5×15 we front F1</td></tr>
+<tr data-inv-row="hw:5.7a / 5.7b"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:5.7a / 5.7b:1"><span>1/1</span></label></div></td><td><code>5.7a / 5.7b</code></td><td>Wkręty podkładkowe Ø4,0×20 (okap) + Ø4,0×16 (TMP)</td><td class="num">pula</td><td>Krok 06, 07</td><td>4× 5.7a w boki okapu z EPDM; 5.7b taśma FIXO TMP</td></tr>
+<tr data-inv-row="hw:5.8 / 5.10 / 5.11"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:5.8 / 5.10 / 5.11:1"><span>1/1</span></label></div></td><td><code>5.8 / 5.10 / 5.11</code></td><td>Ø3,5×12 (120×20) + Ø4,0×40 (P1) + Ø3,0×12 (1D.11)</td><td class="num">pula</td><td>Krok 08, 12</td><td>5.10 w P1 wyłącznie dla X ≤ 335 mm!</td></tr>
+<tr data-inv-row="hw:5.13d"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:5.13d:1"><span>1/1</span></label></div></td><td><code>5.13d</code></td><td>Wąski łącznik płaski 120×20 LR5</td><td class="num">2 szt. (+2)</td><td>Krok 12</td><td>Spina styk P1/P3 od spodu (Z≈50 i 110)</td></tr>
+<tr data-inv-row="hw:6.2 / 6.3 / 6.5" class="row-warn"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:6.2 / 6.3 / 6.5:1"><span>1/1</span></label></div></td><td><code>6.2 / 6.3 / 6.5</code></td><td>Drel Ø8×250 + CYL-9 Ø8×250 + Maro 7×50 + 10,4</td><td class="num">1 kpl.</td><td>Krok 01, 03, 05</td><td>CYL-9 kafelki BEZ UDARU; Drel z prowadnicą 3D</td></tr>
+<tr data-inv-row="hw:6.7 / 6.12 / 6.15 / 6.16"><td><div class="inv-cb-wrap"><label class="inv-cb-chip"><input type="checkbox" class="inv-check" data-grp="hw" data-inv="hw:6.7 / 6.12 / 6.15 / 6.16:1"><span>1/1</span></label></div></td><td><code>6.7 / 6.12 / 6.15 / 6.16</code></td><td>SKF 608-2Z + YT-6753 + Scapa 2501 + IPA 99,9%</td><td class="num">1 kpl.</td><td>Krok 01, 06, 07, 11</td><td>YT-6753 pod ogrzaną kotwę 300 ml; Scapa na króciec</td></tr></tbody>
             </table>
           </div>
         </details>
@@ -7566,6 +7617,74 @@ body.only-warn .step-card[data-warn="0"]{display:none}
       sync();
     });
   }
+  var INV_KEY='hf_kuchnia_inv_v1';
+  var invDone={};
+  try{invDone=JSON.parse(localStorage.getItem(INV_KEY)||'{}')||{};}catch(e){invDone={};}
+  var invChecks=document.querySelectorAll('.inv-check');
+  var invRows=document.querySelectorAll('#inwentarz tr[data-inv-row]');
+  var invProgBoards=document.getElementById('inv-prog-boards');
+  var invProgHw=document.getElementById('inv-prog-hw');
+  var invSumB18=document.getElementById('inv-sum-b18');
+  var invSumMetod=document.getElementById('inv-sum-bmetod');
+  var invSumHw=document.getElementById('inv-sum-hw');
+  var tocInv=document.getElementById('toc-inv');
+  function syncInv(){
+    var c={b18:0,bmetod:0,hw:0}, t={b18:0,bmetod:0,hw:0};
+    for(var i=0;i<invChecks.length;i++){
+      var cb=invChecks[i], k=cb.getAttribute('data-inv'), g=cb.getAttribute('data-grp'), on=!!invDone[k];
+      cb.checked=on;
+      if(cb.parentElement)cb.parentElement.classList.toggle('is-checked',on);
+      if(t[g]!==undefined){t[g]++;if(on)c[g]++;}
+    }
+    for(var r=0;r<invRows.length;r++){
+      var row=invRows[r], rcs=row.querySelectorAll('.inv-check'), rc=0;
+      for(var j=0;j<rcs.length;j++){if(rcs[j].checked)rc++;}
+      var all=(rcs.length>0 && rc===rcs.length);
+      var part=(rc>0 && rc<rcs.length);
+      row.classList.toggle('is-brought',all);
+      row.classList.toggle('is-partial',part);
+    }
+    if(invProgBoards){
+      invProgBoards.textContent='Przyniesiono płyt: '+c.b18+' / '+t.b18+' szt. (+ METOD: '+c.bmetod+'/'+t.bmetod+')';
+      invProgBoards.classList.toggle('is-done',t.b18>0 && c.b18===t.b18 && c.bmetod===t.bmetod);
+    }
+    if(invProgHw){
+      invProgHw.textContent='Okucia: '+c.hw+' / '+t.hw;
+      invProgHw.classList.toggle('is-done',t.hw>0 && c.hw===t.hw);
+    }
+    if(invSumB18){
+      invSumB18.textContent=c.b18+' / '+t.b18+' szt.';
+      invSumB18.classList.toggle('is-done',t.b18>0 && c.b18===t.b18);
+    }
+    if(invSumMetod){
+      invSumMetod.textContent=c.bmetod+' / '+t.bmetod+' szt.';
+      invSumMetod.classList.toggle('is-done',t.bmetod>0 && c.bmetod===t.bmetod);
+    }
+    if(invSumHw){
+      invSumHw.textContent=c.hw+' / '+t.hw;
+      invSumHw.classList.toggle('is-done',t.hw>0 && c.hw===t.hw);
+    }
+    if(tocInv)tocInv.classList.toggle('is-done',t.b18>0 && c.b18===t.b18);
+    try{localStorage.setItem(INV_KEY,JSON.stringify(invDone));}catch(e){}
+  }
+  for(var i=0;i<invChecks.length;i++){
+    invChecks[i].addEventListener('change',function(){
+      invDone[this.getAttribute('data-inv')]=this.checked;
+      syncInv();
+    });
+  }
+  var btnInvHide=document.getElementById('btn-inv-hide');
+  if(btnInvHide)btnInvHide.addEventListener('click',function(){
+    var on=document.body.classList.toggle('hide-brought');
+    btnInvHide.classList.toggle('btn-active',on);
+    btnInvHide.textContent=on?'Pokaż wszystkie wiersze':'Ukryj przyniesione';
+  });
+  var btnInvReset=document.getElementById('btn-inv-reset');
+  if(btnInvReset)btnInvReset.addEventListener('click',function(){
+    if(!window.confirm('Wyczyścić wszystkie odznaczenia w sekcji Inwentarz?'))return;
+    invDone={};
+    syncInv();
+  });
   var btnPrint=document.getElementById('btn-print');
   if(btnPrint)btnPrint.addEventListener('click',function(){window.print();});
   var btnWarn=document.getElementById('btn-warn');
@@ -7575,6 +7694,7 @@ body.only-warn .step-card[data-warn="0"]{display:none}
     btnWarn.textContent=on?'Pokaż wszystkie kroki':'Tylko kroki z ostrzeżeniami TAK/NIE';
   });
   sync();
+  syncInv();
 })();
 </script>
 </body>

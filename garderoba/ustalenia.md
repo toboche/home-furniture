@@ -332,3 +332,9 @@ USTALENIA Z KALKULATORA:
 - **Białe skrzynki szuflad `16 mm W960` (`GD-SZ1` i `GD-SZ2`):** zamówione bez okleiny — po wysunięciu szuflady od góry widać surowy wiór na **górnych krawędziach (`+Y`) 4 ścianek skrzynki**: `2× S1B (490)` + `2× S1C (492)` + `2× S2B (590)` + `2× S2C (834)` = **`4,81 mb`**.
 - **Zalecenie:** przed złożeniem skrzynek dokupić rolkę (`10 mb`) białego obrzeża z klejem pod żelazko (`Biały W960 / biały mat`, `19–22 mm`) i okleić **WYŁĄCZNIE górne krawędzie (`+Y`)**. **ZAKAZ oklejania dolnych krawędzi boków `S1B`/`S2B`** (prowadnice `Blum MOVENTO` wymagają dokładnie `13 mm` podcięcia dna!).
 
+## 2027-01-02 – zestaw plików `.stl` (`garderoba/druk3d/`) i weryfikacja `Blum MOVENTO TD-132/1`
+- Wygenerowano `5` gotowych plików `.stl` bez podpór (generator [`druk3d/przyrzady_garderoba.py`](druk3d/przyrzady_garderoba.py), instrukcja [`druk3d/README.md`](druk3d/README.md)): `wzornik_szuflady_movento.stl`, `szablon_prowadnic_movento_korpus.stl`, `szczelinomierze_2_0_i_2_5mm.stl`, `podkladki_scienne_U_5mm_x8.stl` i `podkladki_scienne_U_4mm_6mm_korekta.stl`.
+- **Weryfikacja z karty katalogowej `Blum MOVENTO TD-132/1` (str. 5, 13, 17, 19, 24) i `T65.1000.02`:**
+  - oś wkrętów prowadnicy `760H5000S` / `760H6000S` nad półką `NS-3` / `LS-3` (`Y = 876 mm`) wynosi **`38,50 mm` (`Y = 914,5 mm`)** (`min. 38 mm` w katalogu; wymiar `21 mm` jest poziomy!);
+  - głębokość pozioma dla frontu wpuszczanego `18 mm` z `TIP-ON BLUMOTION`: baza `37 mm` Blum to **`4.` otwór przedniego bloku szyny** (`57,5–59,0 mm` od przodu korpusu; w szablonie **`58,5 mm`** -> `2.` otwór na **`40,5 mm`**, kolejny na **`90,5 mm`**);
+  - sprzęgła `T51.7601L/R` na 4-ściennej skrzynce (`D1–D4`) bazują się w przednich narożnikach i mocowane są `2` pionowymi (`90°`) wkrętami `Ø3,5 × 15 mm` (`5.5b`), a tylne otwory `2× Ø6 × 10 mm` (`11 mm` od boku, `7 mm` od spodu dna) wierci się z `wzornik_szuflady_movento.stl`.
