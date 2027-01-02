@@ -148,6 +148,9 @@ tr.row-warn td{background:rgba(220,38,38,0.06)}
 }
 .lupka-ico{font-size:14px;line-height:1}
 .iso-svg,.lupka-svg,.ortho-svg{display:block;width:100%;height:auto}
+.svg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:4px 0 6px}
+.scroll-hint{display:none;font-size:11px;font-weight:700;color:#475569;text-align:center;margin:2px 0 4px}
+.hm-strip-svg,.hm-p-svg{display:block;width:100%;height:auto}
 .taknie-grid{
   display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px;
   break-inside:avoid;
@@ -159,32 +162,46 @@ tr.row-warn td{background:rgba(220,38,38,0.06)}
 .tn-badge{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:0.06em;padding:2px 8px;border-radius:4px}
 .tak-badge{background:#166534;color:#ffffff}
 .nie-badge{background:#b91c1c;color:#ffffff}
-.ortho-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-.ortho-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:9px;padding:8px}
-.ortho-title{font-size:11px;font-weight:800;text-align:center;margin-bottom:4px;color:#141413}
-.hm-legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:12.5px;margin:10px 0 12px;padding:8px 12px;border-radius:8px;background:var(--content,#f7f5f0);border:1px solid var(--border,#d4cfc4)}
+.ortho-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.ortho-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:9px;padding:10px;min-width:0;break-inside:avoid}
+.ortho-card-wide{grid-column:1 / -1}
+.ortho-title{font-size:11.5px;font-weight:800;text-align:center;margin-bottom:5px;color:#141413}
+.hm-legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px;margin:10px 0 12px;padding:8px 12px;border-radius:8px;background:var(--content,#f7f5f0);border:1px solid var(--border,#d4cfc4)}
 .hm-lg-item{display:inline-flex;align-items:center;gap:6px}
 .hm-dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
 .hm-dot-ok{background:#16a34a;border:2px solid #14532d;box-shadow:0 0 0 2px #dcfce7 inset}
 .hm-dot-no{background:#fee2e2;border:2px solid #b91c1c;color:#b91c1c;font-size:9px;font-weight:900;line-height:9px;text-align:center}
-.hm-dot-pilot{background:#e5e7eb;border:1.5px solid #6b7280;width:9px;height:9px}
-.hm-dot-deep{background:#fef3c7;border:2px solid #d97706}
+.hm-dot-ctr{background:#e0f2fe;border:2px solid #0369a1;color:#0369a1;font-size:10px;font-weight:900;line-height:9px;text-align:center}
+.hm-dot-pilot{background:#e5e7eb;border:1.5px solid #475569;width:9px;height:9px}
+.hm-dot-dowel{background:#ede9fe;border:2px solid #6d28d9}
+.hm-dot-deep{background:#fee2e2;border:2px solid #b91c1c;border-radius:2px;width:14px;height:8px}
+.hm-bar-abs{display:inline-block;width:18px;height:5px;background:#ea580c;border-radius:1px;flex:none}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
-.hm-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:10px;padding:10px;break-inside:avoid}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0;align-items:start}
+.hm-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:10px;padding:12px;min-width:0;break-inside:avoid}
 .hm-card-wide{grid-column:1 / -1}
 .hm-card-stop{border:2px solid #b91c1c;background:#fff8f8}
-.hm-title{font-size:12.5px;font-weight:900;margin-bottom:2px;color:#141413;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
-.hm-sub{font-size:11.5px;color:#44403c;margin-bottom:6px;line-height:1.35}
+.hm-ruler-card{margin:10px 0 12px;background:#ffffff}
+.hm-head-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+.hm-loc-svg{flex:0 0 64px;width:64px;height:54px;border-radius:4px}
+.hm-howto{background:#fffbeb;border:1px solid #f59e0b;border-left:4px solid #d97706;border-radius:6px;padding:6px 10px;font-size:11.5px;line-height:1.4;color:#451a03;margin:6px 0 8px}
+.hm-title{font-size:13px;font-weight:900;margin-bottom:2px;color:#141413;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+.hm-sub{font-size:11.5px;color:#44403c;margin-bottom:4px;line-height:1.38}
 .hm-pill{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .hm-pill-ok{background:#dcfce7;color:#14532d;border:1px solid #166534}
 .hm-pill-no{background:#fee2e2;color:#7f1d1d;border:1px solid #b91c1c}
-.hm-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hm-pill-blue{background:#e0f2fe;color:#075985;border:1px solid #0284c7}
+.hm-pill-scale{background:#f1f5f9;color:#334155;border:1px solid #94a3b8}
+.hm-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hm-subgrid > div,.hm-subgrid-3 > div{min-width:0}
 .hm-subgrid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hm-face-lbl{font-size:11px;font-weight:800;text-align:center;color:#1f2937;margin-bottom:2px}
-.hm-svg{display:block;width:100%;height:auto}
+.hm-face-lbl{font-size:10.8px;font-weight:800;text-align:center;color:#1f2937;margin:4px 0 3px;padding:3px 6px;border-radius:5px;background:#f1f5f9}
+.hm-svg{display:block;width:100%;height:auto;max-width:100%}
+.inv-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.inv-head h2{margin:0;font-size:18px;font-weight:800}
+.badge{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#141413;color:#ffe299}
 .step-list{margin:10px 0 0;padding-left:20px}
-.step-list li{font-size:14px;margin-bottom:7px}
+.step-list li{font-size:14px;margin-bottom:7px;overflow-wrap:anywhere}
 .note-card{
   margin:12px 0;padding:12px 14px;border-radius:9px;
   background:#fffbeb;border:1.5px solid #d97706;color:#451a03;font-size:13.5px;
@@ -199,19 +216,27 @@ body.only-warn .step-card[data-warn="0"]{display:none}
   .ortho-grid{grid-template-columns:1fr}
   .hm-grid,.hm-subgrid,.hm-subgrid-3{grid-template-columns:1fr}
 }
-@media (max-width:520px){
+@media (max-width:720px){
   .page{padding:10px 8px 48px}
   .cover,.step-card,.inv-section{padding:12px}
+  .hm-card,.ortho-card{padding:9px}
+  .hm-head-row{gap:8px}
+  .hm-loc-svg{flex:0 0 56px;width:56px;height:47px}
   .step-num{min-width:44px;height:44px;font-size:22px}
   .toc-bar{position:static}
+  .hm-pill{white-space:normal}
+  .scroll-hint{display:block}
 }
 @media print{
   body{background:#ffffff !important;color:#000000 !important}
   .toc-bar,.cover-actions,.done-toggle,.back-top{display:none !important}
   .page{max-width:none;padding:0}
-  .cover,.step-card,.inv-section{border-color:#000000;box-shadow:none;break-inside:avoid}
-  .hm-card{break-inside:avoid}
+  .cover,.step-card,.inv-section{border-color:#000000;box-shadow:none}
+  .step-card{break-inside:auto}
+  .visual-grid,.taknie-grid,.hm-card,.ortho-card,.hm-howto{break-inside:avoid;page-break-inside:avoid}
   #otwory-powiekszenie{break-inside:auto}
+  .svg-scroll{overflow:visible}
+  .hm-strip-svg,.hm-p-svg{min-width:0 !important;width:100% !important}
   .step-card{page-break-after:auto}
 }
 </style>
@@ -1001,59 +1026,301 @@ body.only-warn .step-card[data-warn="0"]{display:none}
           </div>
         </div>
         
-      
-    <div class="ortho-grid">
-      <div class="ortho-card">
-        <div class="ortho-title">WSB-2 (1154 × 300) — WYCIĘCIE U NA RURĘ RU</div>
-        <svg viewBox="0 0 260 155" class="ortho-svg">
-          <path d="M24 20 H236 V132 H24 V88 H74 A22 22 0 0 0 74 44 H24 Z" fill="#f3efe6" stroke="#141413" stroke-width="1.8"/>
-          <path d="M24 44 H74 A22 22 0 0 1 74 88 H24" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,2"/>
-          <circle cx="74" cy="66" r="2.8" fill="#b91c1c"/>
-          <text x="104" y="69" font-size="9.5" font-weight="800" fill="#b91c1c">R70 (140)</text>
-          <text x="150" y="39" text-anchor="middle" font-size="9" font-weight="700">ŚRODEK: Z=97, Y=2564</text>
-          <text x="150" y="114" text-anchor="middle" font-size="9" fill="#166534" font-weight="700">OTWARTE OD TYŁU (Z=0)</text>
-          <text x="130" y="146" text-anchor="middle" font-size="8.6" fill="#4b5563">Już wycięte — sprawdź luz wokół rury Ø130</text>
-        </svg>
-      </div>
-      <div class="ortho-card">
-        <div class="ortho-title">WST (1154 × 256) — WYCIĘCIE 100 × 140</div>
-        <svg viewBox="0 0 260 155" class="ortho-svg">
-          <path d="M28 18 H232 V38 H160 V98 H232 V134 H28 Z" fill="#f3efe6" stroke="#141413" stroke-width="1.8"/>
-          <rect x="160" y="38" width="72" height="60" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,2"/>
-          <text x="196" y="71" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c">100 × 140</text>
-          <text x="196" y="31" text-anchor="middle" font-size="8.0" font-weight="800" fill="#141413">PASEK 31 MM</text>
-          <circle cx="76" cy="52" r="4" fill="#166534"/><circle cx="122" cy="52" r="4" fill="#166534"/>
-          <text x="96" y="72" text-anchor="middle" font-size="8.4" font-weight="700" fill="#166534">KOTWY NA LEWO</text>
-          <text x="130" y="146" text-anchor="middle" font-size="8.6" fill="#4b5563">Od prawej krawędzi (strona WSB-2)</text>
-        </svg>
-      </div>
-      <div class="ortho-card">
-        <div class="ortho-title">SOP (514 × 284) — WYCIĘCIE U + PODCIĘCIE 25×25</div>
-        <svg viewBox="0 0 260 155" class="ortho-svg">
-          <path d="M24 22 H92 V64 A38 26 0 0 0 168 64 V22 H214 V40 H236 V130 H24 Z" fill="#f3efe6" stroke="#141413" stroke-width="1.8"/>
-          <path d="M92 22 V64 A38 26 0 0 0 168 64 V22 Z" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>
-          <rect x="214" y="22" width="22" height="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3,2"/>
-          <text x="130" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#b91c1c">U 170 (+15–20 W PRAWO)</text>
-          <text x="218" y="52" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">25×25</text>
-          <line x1="24" y1="130" x2="236" y2="130" stroke="#166534" stroke-width="3"/>
-          <text x="130" y="146" text-anchor="middle" font-size="8.6" fill="#4b5563">Otwarte od tyłu (Z=18); przód cały z okleiną</text>
-        </svg>
-      </div>
-      <div class="ortho-card">
-        <div class="ortho-title">SOD (514 × 284) — KU9-02: U OTWARTE OD TYŁU!</div>
-        <svg viewBox="0 0 260 155" class="ortho-svg">
-          <path d="M24 22 H84 V74 A46 28 0 0 0 176 74 V22 H214 V40 H236 V130 H24 Z" fill="#ffe39a" stroke="#141413" stroke-width="1.8"/>
-          <path d="M84 22 V74 A46 28 0 0 0 176 74 V22 Z" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,2"/>
-          <rect x="214" y="22" width="22" height="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3,2"/>
-          <text x="130" y="56" text-anchor="middle" font-size="9.2" font-weight="800" fill="#b91c1c">U 170 / R85</text>
-          <text x="130" y="71" text-anchor="middle" font-size="7.8" font-weight="700" fill="#b91c1c">ŚR. 120 OD TYŁU</text>
-          <text x="218" y="52" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">25×25</text>
-          <line x1="24" y1="130" x2="236" y2="130" stroke="#166534" stroke-width="3"/>
-          <text x="130" y="146" text-anchor="middle" font-size="8.6" font-weight="700" fill="#166534">PRZÓD CAŁY — WSUWANA BEZ KOLIZJI!</text>
-        </svg>
-      </div>
-    </div>
-    
+      <div class="ortho-grid">
+<div class="ortho-card">
+<div class="ortho-title">SOB-2 (1154 × 304) — DO WYKONANIA Ø160 (CYRKIEL 3D)</div>
+<svg viewBox="0 0 430 310" class="ortho-svg">
+<defs><clipPath id="clip-ku-sob2"><rect x="217.6" y="82.5" width="144.8" height="116.0"/></clipPath></defs>
+<text x="80.0" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">CAŁA PŁYTA 1:1 (0.21 px/mm)</text>
+<rect x="48.1" y="30.8" width="63.8" height="242.3" data-board="SOB-2" data-mm-w="304" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.5"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M54.5 32.8 C56.7 110.8 52.3 190.8 54.5 271.2"/>
+<path d="M67.2 32.8 C69.4 110.8 65.0 190.8 67.2 271.2"/>
+<path d="M80.0 32.8 C82.2 110.8 77.8 190.8 80.0 271.2"/>
+<path d="M92.8 32.8 C95.0 110.8 90.6 190.8 92.8 271.2"/>
+<path d="M105.5 32.8 C107.7 110.8 103.3 190.8 105.5 271.2"/>
+</g>
+<circle cx="88.9" cy="52.0" r="16.80" data-mm-r="80" fill="#fee2e2" fill-opacity="0.82" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/><circle cx="88.9" cy="52.0" r="1.8" fill="#0369a1"/>
+<line x1="48.1" y1="30.8" x2="48.1" y2="273.2" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<rect x="46.1" y="30.8" width="67.8" height="50.4" fill="none" stroke="#0369a1" stroke-width="1.1" stroke-dasharray="3,2"/>
+<line x1="48.1" y1="284.7" x2="111.9" y2="284.7" stroke="#334155" stroke-width="0.9"/>
+<line x1="48.1" y1="281.5" x2="48.1" y2="287.9" stroke="#334155" stroke-width="0.9"/>
+<line x1="111.9" y1="281.5" x2="111.9" y2="287.9" stroke="#334155" stroke-width="0.9"/>
+<text x="80.0" y="280.7" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">304</text>
+<line x1="36.1" y1="30.8" x2="36.1" y2="273.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="32.9" y1="30.8" x2="39.3" y2="30.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="32.9" y1="273.2" x2="39.3" y2="273.2" stroke="#334155" stroke-width="0.9"/>
+<text x="31.9" y="152.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 31.9 152.0)">1154</text>
+<text x="290.0" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1">STREFA CIĘCIA 1:1 (0.45 px/mm • OD WS +X)</text>
+<rect x="221.6" y="86.5" width="136.8" height="108.0" data-board="SOB-2-ZOOM" data-mm-w="304" data-mm-h="240" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g clip-path="url(#clip-ku-sob2)">
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M235.3 88.5 C237.5 122.1 233.1 157.8 235.3 192.5"/>
+<path d="M262.6 88.5 C264.8 122.1 260.4 157.8 262.6 192.5"/>
+<path d="M290.0 88.5 C292.2 122.1 287.8 157.8 290.0 192.5"/>
+<path d="M317.4 88.5 C319.6 122.1 315.2 157.8 317.4 192.5"/>
+<path d="M344.7 88.5 C346.9 122.1 342.5 157.8 344.7 192.5"/>
+</g>
+<circle cx="309.1" cy="131.9" r="36.00" data-mm-r="80" fill="#fee2e2" fill-opacity="0.82" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/><circle cx="309.1" cy="131.9" r="2.8" fill="#0369a1"/>
+</g>
+<line x1="221.6" y1="86.5" x2="221.6" y2="194.5" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<text x="309.1" y="123.4" text-anchor="middle" font-size="9.6" font-weight="900" fill="#991b1b" stroke="#fee2e2" stroke-width="2.5" paint-order="stroke">Ø160</text><text x="309.1" y="143.9" text-anchor="middle" font-size="7.1" font-weight="800" fill="#0369a1" stroke="#fee2e2" stroke-width="2.2" paint-order="stroke">⊕ 1053; 109,5</text><line x1="309.1" y1="76.5" x2="358.4" y2="76.5" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="309.1" y1="73.3" x2="309.1" y2="79.7" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="358.4" y1="73.3" x2="358.4" y2="79.7" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="333.8" y="72.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">109,5</text><line x1="370.4" y1="86.5" x2="370.4" y2="131.9" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="367.2" y1="86.5" x2="373.6" y2="86.5" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="367.2" y1="131.9" x2="373.6" y2="131.9" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="374.6" y="109.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 374.6 109.2)">101</text><text x="290.0" y="63.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#166534" stroke="#fcfbf8" stroke-width="2.4" paint-order="stroke">góra 21 mm pod wierzchem</text>
+<line x1="221.6" y1="206.0" x2="358.4" y2="206.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="221.6" y1="202.8" x2="221.6" y2="209.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="358.4" y1="202.8" x2="358.4" y2="209.2" stroke="#334155" stroke-width="0.9"/>
+<text x="290.0" y="202.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">304 mm</text>
+<line x1="211.6" y1="86.5" x2="211.6" y2="194.5" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="208.4" y1="86.5" x2="214.8" y2="86.5" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="208.4" y1="194.5" x2="214.8" y2="194.5" stroke="#0369a1" stroke-width="0.9"/>
+<text x="207.4" y="140.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 207.4 140.5)">wycinek 240 mm</text>
+<text x="215" y="292" text-anchor="middle" font-size="8.0" font-weight="800" fill="#1e293b">Wokół pilota ⊕ 1053; 109,5 (przewiercić Ø5, frezować z obu stron po ~3 mm!)</text>
+<text x="215" y="304" text-anchor="middle" font-size="7.4" font-weight="700" fill="#b91c1c">WYJĄĆ TULEJKĘ CENTRUJĄCĄ PRZED WŁĄCZENIEM FREZARKI!</text>
+</svg></div>
+<div class="ortho-card">
+<div class="ortho-title">WSB-2 (1154 × 300) — KONTROLA U 140 / R70</div>
+<svg viewBox="0 0 430 310" class="ortho-svg">
+<defs><clipPath id="clip-ku-wsb2"><rect x="218.5" y="82.5" width="143.0" height="116.0"/></clipPath></defs>
+<text x="80.0" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">CAŁA PŁYTA 1:1 (0.21 px/mm)</text>
+<rect x="48.5" y="30.8" width="63.0" height="242.3" data-board="WSB-2" data-mm-w="300" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.5"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M54.8 32.8 C57.0 110.8 52.6 190.8 54.8 271.2"/>
+<path d="M67.4 32.8 C69.6 110.8 65.2 190.8 67.4 271.2"/>
+<path d="M80.0 32.8 C82.2 110.8 77.8 190.8 80.0 271.2"/>
+<path d="M92.6 32.8 C94.8 110.8 90.4 190.8 92.6 271.2"/>
+<path d="M105.2 32.8 C107.4 110.8 103.0 190.8 105.2 271.2"/>
+</g>
+<path d="M111.5 37.3 H91.1 A14.70 14.70 0 0 0 91.1 66.7 H111.5 Z" fill="#fee2e2" fill-opacity="0.86" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/><circle cx="91.1" cy="52.0" r="1.5" fill="#b91c1c"/>
+<line x1="48.5" y1="30.8" x2="48.5" y2="273.2" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<rect x="46.5" y="30.8" width="67.0" height="50.4" fill="none" stroke="#0369a1" stroke-width="1.1" stroke-dasharray="3,2"/>
+<line x1="48.5" y1="284.7" x2="111.5" y2="284.7" stroke="#334155" stroke-width="0.9"/>
+<line x1="48.5" y1="281.5" x2="48.5" y2="287.9" stroke="#334155" stroke-width="0.9"/>
+<line x1="111.5" y1="281.5" x2="111.5" y2="287.9" stroke="#334155" stroke-width="0.9"/>
+<text x="80.0" y="280.7" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">300</text>
+<line x1="36.5" y1="30.8" x2="36.5" y2="273.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="33.3" y1="30.8" x2="39.7" y2="30.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="33.3" y1="273.2" x2="39.7" y2="273.2" stroke="#334155" stroke-width="0.9"/>
+<text x="32.3" y="152.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 32.3 152.0)">1154</text>
+<text x="290.0" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1">STREFA CIĘCIA 1:1 (0.45 px/mm • OD ŚCIANKI +X)</text>
+<rect x="222.5" y="86.5" width="135.0" height="108.0" data-board="WSB-2-ZOOM" data-mm-w="300" data-mm-h="240" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g clip-path="url(#clip-ku-wsb2)">
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M236.0 88.5 C238.2 122.1 233.8 157.8 236.0 192.5"/>
+<path d="M263.0 88.5 C265.2 122.1 260.8 157.8 263.0 192.5"/>
+<path d="M290.0 88.5 C292.2 122.1 287.8 157.8 290.0 192.5"/>
+<path d="M317.0 88.5 C319.2 122.1 314.8 157.8 317.0 192.5"/>
+<path d="M344.0 88.5 C346.2 122.1 341.8 157.8 344.0 192.5"/>
+</g>
+<path d="M357.5 100.4 H313.9 A31.50 31.50 0 0 0 313.9 163.4 H357.5 Z" fill="#fee2e2" fill-opacity="0.86" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/><circle cx="313.9" cy="131.9" r="2.5" fill="#b91c1c"/>
+</g>
+<line x1="222.5" y1="86.5" x2="222.5" y2="194.5" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<text x="321.4" y="123.9" text-anchor="middle" font-size="7.8" font-weight="900" fill="#991b1b" stroke="#fee2e2" stroke-width="2.2" paint-order="stroke">U 140 / R70</text><text x="321.4" y="143.9" text-anchor="middle" font-size="6.4" font-weight="800" fill="#475569" stroke="#fee2e2" stroke-width="2.0" paint-order="stroke">Z=97, Y=2564</text><line x1="313.9" y1="76.5" x2="357.5" y2="76.5" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="313.9" y1="73.3" x2="313.9" y2="79.7" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="357.5" y1="73.3" x2="357.5" y2="79.7" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="335.7" y="72.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">97</text><line x1="282.4" y1="177.4" x2="357.5" y2="177.4" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="282.4" y1="174.2" x2="282.4" y2="180.6" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="357.5" y1="174.2" x2="357.5" y2="180.6" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="319.9" y="173.4" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">gł. 167 mm</text>
+<line x1="222.5" y1="206.0" x2="357.5" y2="206.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="222.5" y1="202.8" x2="222.5" y2="209.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="357.5" y1="202.8" x2="357.5" y2="209.2" stroke="#334155" stroke-width="0.9"/>
+<text x="290.0" y="202.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">300 mm</text>
+<line x1="212.5" y1="86.5" x2="212.5" y2="194.5" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="209.3" y1="86.5" x2="215.7" y2="86.5" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="209.3" y1="194.5" x2="215.7" y2="194.5" stroke="#0369a1" stroke-width="0.9"/>
+<text x="208.3" y="140.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 208.3 140.5)">wycinek 240 mm</text>
+<text x="215" y="292" text-anchor="middle" font-size="8.0" font-weight="800" fill="#1e293b">Otwarte od tyłu Z=0 • środek Z=97, Y=2564 (1053 od dołu)</text>
+<text x="215" y="304" text-anchor="middle" font-size="7.4" font-weight="700" fill="#b91c1c">Sprawdź luz wokół rury RU Ø130 (wystaje 115 mm)</text>
+</svg></div>
+<div class="ortho-card">
+<div class="ortho-title">WST (1154 × 256) — KONTROLA 100 × 140 (PASEK 31 MM)</div>
+<svg viewBox="0 0 430 310" class="ortho-svg">
+<defs><clipPath id="clip-ku-wst"><rect x="228.4" y="82.5" width="123.2" height="116.0"/></clipPath></defs>
+<text x="80.0" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">CAŁA PŁYTA 1:1 (0.21 px/mm)</text>
+<rect x="53.1" y="30.8" width="53.8" height="242.3" data-board="WST" data-mm-w="256" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.5"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M58.5 32.8 C60.7 110.8 56.3 190.8 58.5 271.2"/>
+<path d="M69.2 32.8 C71.4 110.8 67.0 190.8 69.2 271.2"/>
+<path d="M80.0 32.8 C82.2 110.8 77.8 190.8 80.0 271.2"/>
+<path d="M90.8 32.8 C93.0 110.8 88.6 190.8 90.8 271.2"/>
+<path d="M101.5 32.8 C103.7 110.8 99.3 190.8 101.5 271.2"/>
+</g>
+<rect x="53.1" y="37.3" width="21.0" height="29.4" fill="#fee2e2" fill-opacity="0.86" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>
+<rect x="51.1" y="30.8" width="57.8" height="50.4" fill="none" stroke="#0369a1" stroke-width="1.1" stroke-dasharray="3,2"/>
+<line x1="53.1" y1="284.7" x2="106.9" y2="284.7" stroke="#334155" stroke-width="0.9"/>
+<line x1="53.1" y1="281.5" x2="53.1" y2="287.9" stroke="#334155" stroke-width="0.9"/>
+<line x1="106.9" y1="281.5" x2="106.9" y2="287.9" stroke="#334155" stroke-width="0.9"/>
+<text x="80.0" y="280.7" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">256</text>
+<line x1="41.1" y1="30.8" x2="41.1" y2="273.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="37.9" y1="30.8" x2="44.3" y2="30.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="37.9" y1="273.2" x2="44.3" y2="273.2" stroke="#334155" stroke-width="0.9"/>
+<text x="36.9" y="152.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 36.9 152.0)">1154</text>
+<text x="290.0" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1">STREFA CIĘCIA 1:1 (0.45 px/mm • OD ŚCIANY -Z)</text>
+<rect x="232.4" y="86.5" width="115.2" height="108.0" data-board="WST-ZOOM" data-mm-w="256" data-mm-h="240" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g clip-path="url(#clip-ku-wst)">
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M243.9 88.5 C246.1 122.1 241.7 157.8 243.9 192.5"/>
+<path d="M267.0 88.5 C269.2 122.1 264.8 157.8 267.0 192.5"/>
+<path d="M290.0 88.5 C292.2 122.1 287.8 157.8 290.0 192.5"/>
+<path d="M313.0 88.5 C315.2 122.1 310.8 157.8 313.0 192.5"/>
+<path d="M336.1 88.5 C338.3 122.1 333.9 157.8 336.1 192.5"/>
+</g>
+<rect x="232.4" y="100.5" width="45.0" height="63.0" fill="#fee2e2" fill-opacity="0.86" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>
+</g>
+<text x="290.0" y="216.5" text-anchor="middle" font-size="6.8" font-weight="800" fill="#64748b">BEZ OKLEINY</text>
+<text x="254.9" y="134.4" text-anchor="middle" font-size="7.2" font-weight="900" fill="#991b1b" stroke="#fee2e2" stroke-width="2.0" paint-order="stroke">100×140</text><text x="254.9" y="81.5" text-anchor="middle" font-size="6.6" font-weight="800" fill="#141413" stroke="#fcfbf8" stroke-width="2.2" paint-order="stroke">PASEK 31 MM</text><line x1="232.4" y1="175.4" x2="277.4" y2="175.4" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="232.4" y1="172.2" x2="232.4" y2="178.6" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="277.4" y1="172.2" x2="277.4" y2="178.6" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="254.9" y="171.4" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">100</text><line x1="287.4" y1="100.5" x2="287.4" y2="163.4" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="284.2" y1="100.5" x2="290.6" y2="100.5" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="284.2" y1="163.4" x2="290.6" y2="163.4" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="291.6" y="131.9" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 291.6 131.9)">140</text><text x="319.4" y="128.9" text-anchor="middle" font-size="6.4" font-weight="700" fill="#166534">kotwy</text><text x="319.4" y="137.9" text-anchor="middle" font-size="6.4" font-weight="700" fill="#166534">na prawo</text>
+<line x1="232.4" y1="206.0" x2="347.6" y2="206.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="232.4" y1="202.8" x2="232.4" y2="209.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="347.6" y1="202.8" x2="347.6" y2="209.2" stroke="#334155" stroke-width="0.9"/>
+<text x="290.0" y="202.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">256 mm</text>
+<line x1="222.4" y1="86.5" x2="222.4" y2="194.5" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="219.2" y1="86.5" x2="225.6" y2="86.5" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="219.2" y1="194.5" x2="225.6" y2="194.5" stroke="#0369a1" stroke-width="0.9"/>
+<text x="218.2" y="140.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 218.2 140.5)">wycinek 240 mm</text>
+<text x="215" y="292" text-anchor="middle" font-size="8.0" font-weight="800" fill="#1e293b">Od strony WSB-2 (na widoku -Z po lewej) • X=3086..3186, Y=2494..2634</text>
+<text x="215" y="304" text-anchor="middle" font-size="7.4" font-weight="700" fill="#b91c1c">BEZ OKLEINY — górne kotwy na lewo od wycięcia (patrząc od kuchni)</text>
+</svg></div>
+<div class="ortho-card">
+<div class="ortho-title">SOT (1154 × 516) — KONTROLA Ø25 (PRZEWÓD OKAPU)</div>
+<svg viewBox="0 0 430 310" class="ortho-svg">
+<defs><clipPath id="clip-ku-sot"><rect x="169.9" y="73.5" width="240.2" height="134.0"/></clipPath></defs>
+<text x="80.0" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">CAŁA PŁYTA 1:1 (0.21 px/mm)</text>
+<rect x="25.8" y="30.8" width="108.4" height="242.3" data-board="SOT" data-mm-w="516" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.5"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M36.7 32.8 C38.9 110.8 34.5 190.8 36.7 271.2"/>
+<path d="M58.3 32.8 C60.5 110.8 56.1 190.8 58.3 271.2"/>
+<path d="M80.0 32.8 C82.2 110.8 77.8 190.8 80.0 271.2"/>
+<path d="M101.7 32.8 C103.9 110.8 99.5 190.8 101.7 271.2"/>
+<path d="M123.3 32.8 C125.5 110.8 121.1 190.8 123.3 271.2"/>
+</g>
+<circle cx="38.8" cy="132.7" r="2.62" data-mm-r="12.5" fill="#fee2e2" fill-opacity="0.9" stroke="#b91c1c" stroke-width="1.5"/>
+<rect x="23.8" y="111.7" width="112.4" height="58.8" fill="none" stroke="#0369a1" stroke-width="1.1" stroke-dasharray="3,2"/>
+<line x1="25.8" y1="284.7" x2="134.2" y2="284.7" stroke="#334155" stroke-width="0.9"/>
+<line x1="25.8" y1="281.5" x2="25.8" y2="287.9" stroke="#334155" stroke-width="0.9"/>
+<line x1="134.2" y1="281.5" x2="134.2" y2="287.9" stroke="#334155" stroke-width="0.9"/>
+<text x="80.0" y="280.7" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">516</text>
+<line x1="13.8" y1="30.8" x2="13.8" y2="273.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="10.6" y1="30.8" x2="17.0" y2="30.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="10.6" y1="273.2" x2="17.0" y2="273.2" stroke="#334155" stroke-width="0.9"/>
+<text x="9.6" y="152.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 9.6 152.0)">1154</text>
+<text x="290.0" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1">STREFA CIĘCIA 1:1 (0.45 px/mm • OD ŚCIANY -Z)</text>
+<rect x="173.9" y="77.5" width="232.2" height="126.0" data-board="SOT-ZOOM" data-mm-w="516" data-mm-h="280" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g clip-path="url(#clip-ku-sot)">
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M197.1 79.5 C199.3 119.1 194.9 160.7 197.1 201.5"/>
+<path d="M243.6 79.5 C245.8 119.1 241.4 160.7 243.6 201.5"/>
+<path d="M290.0 79.5 C292.2 119.1 287.8 160.7 290.0 201.5"/>
+<path d="M336.4 79.5 C338.6 119.1 334.2 160.7 336.4 201.5"/>
+<path d="M382.9 79.5 C385.1 119.1 380.7 160.7 382.9 201.5"/>
+</g>
+<circle cx="201.8" cy="122.5" r="5.62" data-mm-r="12.5" fill="#fee2e2" fill-opacity="0.9" stroke="#b91c1c" stroke-width="1.5"/>
+</g>
+<text x="290.0" y="225.5" text-anchor="middle" font-size="6.8" font-weight="800" fill="#64748b">BEZ OKLEINY</text>
+<text x="199.8" y="108.9" text-anchor="start" font-size="8.0" font-weight="900" fill="#991b1b" stroke="#f3ebd8" stroke-width="2.4" paint-order="stroke">Ø25 (X=2850, Y=2180)</text><line x1="173.9" y1="142.1" x2="201.8" y2="142.1" stroke="#334155" stroke-width="0.9"/>
+<line x1="173.9" y1="138.9" x2="173.9" y2="145.3" stroke="#334155" stroke-width="0.9"/>
+<line x1="201.8" y1="138.9" x2="201.8" y2="145.3" stroke="#334155" stroke-width="0.9"/>
+<text x="187.8" y="138.1" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke"></text><text x="177.9" y="154.1" text-anchor="start" font-size="7.2" font-weight="800" fill="#b91c1c" stroke="#f3ebd8" stroke-width="2.4" paint-order="stroke">62 mm od SOB-2</text><text x="290.0" y="176.5" text-anchor="middle" font-size="7.0" font-weight="700" fill="#475569">485 mm od góry (669 mm od dołu)</text><circle cx="395.3" cy="185.5" r="3.38" fill="#f1f5f9" stroke="#64748b" stroke-width="1.1" stroke-dasharray="2,2"/><text x="389.3" y="187.5" text-anchor="end" font-size="6.1" font-weight="700" fill="#475569">Ø15 (od spodu)</text>
+<line x1="173.9" y1="215.0" x2="406.1" y2="215.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="173.9" y1="211.8" x2="173.9" y2="218.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="406.1" y1="211.8" x2="406.1" y2="218.2" stroke="#334155" stroke-width="0.9"/>
+<text x="290.0" y="211.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">516 mm</text>
+<line x1="163.9" y1="77.5" x2="163.9" y2="203.5" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="160.7" y1="77.5" x2="167.1" y2="77.5" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="160.7" y1="203.5" x2="167.1" y2="203.5" stroke="#0369a1" stroke-width="0.9"/>
+<text x="159.7" y="140.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 159.7 140.5)">wycinek 280 mm</text>
+<text x="215" y="292" text-anchor="middle" font-size="8.0" font-weight="800" fill="#1e293b">Środek X=2850, Y=2180 (62 mm od SOB-2, 485 mm od góry)</text>
+<text x="215" y="304" text-anchor="middle" font-size="7.4" font-weight="700" fill="#b91c1c">BEZ OKLEINY — KU9-06: przewód z przelotką PRZED dosunięciem SO!</text>
+</svg></div>
+<div class="ortho-card">
+<div class="ortho-title">SOP (514 × 284) — U 170 / R85 + 25×25</div>
+<svg viewBox="0 0 430 260" class="ortho-svg">
+<text x="215" y="15" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">SKALA 1:1 (0.50 px/mm) • WIDOK Z GÓRY (+Y), TYŁ U GÓRY (Z=18)</text>
+<rect x="86.5" y="44.0" width="257.0" height="142.0" data-board="SOP" data-mm-w="514" data-mm-h="284" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M88.5 61.8 C171.3 63.8 256.1 59.8 341.5 61.8"/>
+<path d="M88.5 97.2 C171.3 99.2 256.1 95.2 341.5 97.2"/>
+<path d="M88.5 132.8 C171.3 134.8 256.1 130.8 341.5 132.8"/>
+<path d="M88.5 168.2 C171.3 170.2 256.1 166.2 341.5 168.2"/>
+</g>
+<path d="M172.5 44.0 V89.8 A42.50 42.50 0 0 0 257.5 89.8 V44.0 Z" fill="#fee2e2" fill-opacity="0.86" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>
+<circle cx="215.0" cy="89.8" r="2.8" fill="#b91c1c"/>
+<path d="M266.5 44.0 V89.8 A42.50 42.50 0 0 1 224.0 132.2" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="3,2"/>
+<text x="261.5" y="90.0" text-anchor="start" font-size="6.8" font-weight="800" fill="#b45309">+15–20 mm</text>
+<rect x="331.0" y="44.0" width="12.5" height="12.5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="2.5,1.5"/>
+<text x="348.0" y="53.0" text-anchor="start" font-size="7.0" font-weight="800" fill="#b91c1c">25×25</text>
+<line x1="86.5" y1="186.0" x2="343.5" y2="186.0" stroke="#ea580c" stroke-width="4.5"/>
+<text x="215.0" y="198.5" text-anchor="middle" font-size="7.4" font-weight="900" fill="#9a3412">PRZÓD Z OKLEINĄ ABS (CAŁY — Z=302)</text>
+<text x="215.0" y="81.8" text-anchor="middle" font-size="9.0" font-weight="900" fill="#991b1b">U 170 / R85</text>
+<text x="215.0" y="101.8" text-anchor="middle" font-size="7.2" font-weight="800" fill="#b91c1c">śr. 91,5 od tyłu</text>
+<line x1="172.5" y1="37.0" x2="257.5" y2="37.0" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="172.5" y1="33.8" x2="172.5" y2="40.2" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="257.5" y1="33.8" x2="257.5" y2="40.2" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="215.0" y="33.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">170 mm</text>
+<line x1="74.5" y1="44.0" x2="74.5" y2="89.8" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="71.3" y1="44.0" x2="77.7" y2="44.0" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="71.3" y1="89.8" x2="77.7" y2="89.8" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="70.3" y="66.9" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 70.3 66.9)">91,5</text>
+<line x1="357.5" y1="44.0" x2="357.5" y2="186.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="354.3" y1="44.0" x2="360.7" y2="44.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="354.3" y1="186.0" x2="360.7" y2="186.0" stroke="#334155" stroke-width="0.9"/>
+<text x="361.7" y="115.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 361.7 115.0)">284 mm</text>
+<line x1="86.5" y1="214.0" x2="343.5" y2="214.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="86.5" y1="210.8" x2="86.5" y2="217.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="343.5" y1="210.8" x2="343.5" y2="217.2" stroke="#334155" stroke-width="0.9"/>
+<text x="215.0" y="210.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">514 mm (X=2397..2911)</text>
+<text x="215" y="242" text-anchor="middle" font-size="8.0" font-weight="800" fill="#1e293b">Pion Ø150: po przymiarce kolan 15° poszerzyć U o 15–20 mm w prawo!</text>
+<text x="215" y="254" text-anchor="middle" font-size="7.5" font-weight="800" fill="#166534">Otwarte od tyłu Z=18 — przód z okleiną cały (zabezpieczyć silikonem)</text>
+</svg></div>
+<div class="ortho-card">
+<div class="ortho-title">SOD (514 × 284) — KU9-02: U 170 / R85 OTWARTE OD TYŁU!</div>
+<svg viewBox="0 0 430 260" class="ortho-svg">
+<text x="215" y="15" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">SKALA 1:1 (0.50 px/mm) • WIDOK Z GÓRY (+Y), TYŁ U GÓRY (Z=18)</text>
+<rect x="86.5" y="44.0" width="257.0" height="142.0" data-board="SOD" data-mm-w="514" data-mm-h="284" fill="#fff4d6" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M88.5 61.8 C171.3 63.8 256.1 59.8 341.5 61.8"/>
+<path d="M88.5 97.2 C171.3 99.2 256.1 95.2 341.5 97.2"/>
+<path d="M88.5 132.8 C171.3 134.8 256.1 130.8 341.5 132.8"/>
+<path d="M88.5 168.2 C171.3 170.2 256.1 166.2 341.5 168.2"/>
+</g>
+<path d="M172.5 44.0 V104.0 A42.50 42.50 0 0 0 257.5 104.0 V44.0 Z" fill="#fee2e2" fill-opacity="0.86" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>
+<circle cx="215.0" cy="104.0" r="2.8" fill="#b91c1c"/>
+<rect x="331.0" y="44.0" width="12.5" height="12.5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="2.5,1.5"/>
+<text x="348.0" y="53.0" text-anchor="start" font-size="7.0" font-weight="800" fill="#b91c1c">25×25</text>
+<line x1="86.5" y1="186.0" x2="343.5" y2="186.0" stroke="#ea580c" stroke-width="4.5"/>
+<text x="215.0" y="198.5" text-anchor="middle" font-size="7.4" font-weight="900" fill="#9a3412">PRZÓD Z OKLEINĄ ABS (CAŁY — Z=302)</text>
+<text x="215.0" y="96.0" text-anchor="middle" font-size="9.0" font-weight="900" fill="#991b1b">U 170 / R85</text>
+<text x="215.0" y="116.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#b91c1c">śr. 120 od tyłu</text>
+<line x1="172.5" y1="37.0" x2="257.5" y2="37.0" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="172.5" y1="33.8" x2="172.5" y2="40.2" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="257.5" y1="33.8" x2="257.5" y2="40.2" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="215.0" y="33.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">170 mm</text>
+<line x1="74.5" y1="44.0" x2="74.5" y2="104.0" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="71.3" y1="44.0" x2="77.7" y2="44.0" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="71.3" y1="104.0" x2="77.7" y2="104.0" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="70.3" y="74.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 70.3 74.0)">120</text>
+<line x1="357.5" y1="44.0" x2="357.5" y2="186.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="354.3" y1="44.0" x2="360.7" y2="44.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="354.3" y1="186.0" x2="360.7" y2="186.0" stroke="#334155" stroke-width="0.9"/>
+<text x="361.7" y="115.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 361.7 115.0)">284 mm</text>
+<line x1="86.5" y1="214.0" x2="343.5" y2="214.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="86.5" y1="210.8" x2="86.5" y2="217.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="343.5" y1="210.8" x2="343.5" y2="217.2" stroke="#334155" stroke-width="0.9"/>
+<text x="215.0" y="210.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">514 mm (X=2397..2911)</text>
+<text x="215" y="242" text-anchor="middle" font-size="8.0" font-weight="800" fill="#1e293b">Środek 120 mm od tylnej krawędzi (Z=138, zostaje 79 mm przodu)</text>
+<text x="215" y="254" text-anchor="middle" font-size="7.5" font-weight="800" fill="#166534">PRZÓD CAŁY Z OKLEINĄ — WSUWANA NA 4× 1D.10 BEZ KOLIZJI!</text>
+</svg></div>
+</div>
 
       <ol class="step-list"><li><strong>Wycięcia już wykonane przez użytkownika (kontrola przed montażem):</strong> sprawdź wymiary wycięć ręcznych w <code>WSB-2</code> (<code>U 140 / R70</code> od tyłu), <code>WST</code> (<code>100 × 140</code> od prawej, pasek <code>31 mm</code> od góry), <code>SOP</code> (<code>U 170</code> od tyłu + podcięcie <code>25 × 25</code>), <code>SOT</code> (<code>Ø25</code> w <code>X=2850, Y=2180</code>) oraz <strong><code>SOD</code>: wycięcie <code>U</code> otwarte OD TYŁU (<code>170 / R85</code>, środek <code>120 mm</code> od tylnej krawędzi — <code>KU9-02</code>!) + podcięcie <code>25 × 25</code></strong>.</li><li><strong>Otwór <code>Ø160 mm</code> w <code>SOB-2</code> (do wykonania):</strong> przewierć środek CNC <code>Ø5</code> na wylot; wyosiuj płytkę cyrkla 3D <code>druk3d/cyrkiel_frezarka_fi160.stl</code> na frezie <code>Ø10 mm</code> tulejką <code>tulejka_centrujaca_frez10.stl</code>, przykręć do stopy frezarki, <strong>WYJMIJ tulejkę przed włączeniem!</strong> Włóż kołek <code>Ø5</code> z <code>1D.10</code> w gniazdo <code>R=75 mm</code> i wyfrezuj <code>Ø160</code> z obu stron (płyta podparta!), schodząc po <code>~3 mm</code> na przejście.</li><li><strong>Poszerzenie i pogłębienie konfirmatów (28 otworów):</strong> przelotowe <code>Ø5 → Ø7</code> poszerz wiertłem stopniowym <code>Maro 7 × 50</code> (<code>6.5a</code>) i pogłęb łby fazownikiem <code>10,4 mm</code> (<code>6.5b</code>) o <code>~0,5 mm</code> w <strong>4 formatkach</strong>: <code>SOB-2</code> (<code>10×</code>), <code>SOT</code> (<code>3×</code>), <code>WSB-2</code> (<code>9×</code>) i <code>WST</code> (<code>6×</code>) — dokładne pozycje i lista otworów, których <strong>NIE wolno ruszać</strong> (<code>24×</code> ślepe <code>Ø5</code> + <code>Ø3</code> + krawędzie <code>Ø4</code>), znajdują się na mapie poniżej: <a href="#otwory-powiekszenie"><strong>01B Mapa otworów Ø5 → Ø7</strong></a>.</li><li><strong>Pogłębienie <code>Ø8 × 35 → 85 mm</code> w <code>P1</code> i <code>P3</code>:</strong> złóż prowadnicę 3D <code>prowadnica_wiertla_8mm.stl</code> z <code>2× SKF 608-2Z</code> (<code>6.7</code>) + tuleją <code>34,1 mm</code>; naklej flagę z taśmy na wiertle <code>Drel Ø8 × 250</code> (<code>6.2</code>) dokładnie na <strong><code>140,0 mm</code></strong>; wsuń wiertło w otwór CNC do wycentrowania, zaciśnij ściskiem i pogłębiaj partiami.</li><li><strong>Rowki LED i impregnacja:</strong> wyfrezuj rowki <code>17,2 × 6 mm</code> (oś <code>39,1 mm</code> od krawędzi) w spodzie <code>P1</code> i <code>P3</code> (w tym przejście narożne <code>48,2 mm</code> w <code>P1</code>). Krawędzie wycięć przy okapie (<code>SOD</code>, <code>SOP</code>) i rowki zabezpiecz silikonem bezbarwnym lub lakierem.</li></ol>
     </article>
@@ -1062,7 +1329,7 @@ body.only-warn .step-card[data-warn="0"]{display:none}
     <section id="otwory-powiekszenie" class="inv-section">
       <div class="inv-head">
         <h2>01B. Mapa otworów do powiększenia (Ø5 → Ø7 + fazownik) i lista „NIE RUSZAĆ”</h2>
-        <span class="badge">28× Ø5→Ø7 • 24× ślepe Ø5 (NIE!) • 8× Ø8×35→85</span>
+        <span class="badge">28× Ø5→Ø7 • 24× ślepe Ø5 (w tym ⊕ Ø160) • 8× Ø8×35→85</span>
       </div>
       <div class="taknie-grid" style="margin-top:8px">
         <div class="tak-box">
@@ -1071,26 +1338,190 @@ body.only-warn .step-card[data-warn="0"]{display:none}
         </div>
         <div class="nie-box">
           <div class="tn-badge nie-badge">NIE &#10007; — ZOSTAWIĆ W SPOKOJU!</div>
-          <p><strong>Ślepe Ø5 (dno na 5 / 10 / 11 mm):</strong> <code>24×</code> otworów pod podpórki półek, trzpienie <code>Minifix B24</code> i środki otwornic (w tym <code>1× SOP Ø5×5</code>) — <strong>nie wiercić Ø7!</strong> Nie ruszać też małych pilotów <strong><code>Ø3</code></strong> ani otworów <strong><code>Ø4</code> w krawędziach</strong> (tam wkręca się gwint konfirmatu!).</p>
+          <p><strong>Ślepe Ø5 (dno na 5 / 10 / 11 mm):</strong> <code>24×</code> otworów w <code>otwory.json</code> — pod podpórki półek, trzpienie <code>Minifix B24</code> i środki otwornic (w tym <strong><code>⊕</code> środek cyrkla <code>Ø160</code> w <code>SOB-2</code></strong> oraz <code>1× SOP Ø5×5</code>) — <strong>nie wiercić Ø7!</strong> Nie ruszać też małych pilotów <strong><code>Ø3</code></strong> ani otworów <strong><code>Ø4</code> w krawędziach</strong> (tam wkręca się gwint konfirmatu!).</p>
         </div>
       </div>
       <div class="hm-legend">
         <span class="hm-lg-item"><span class="hm-dot hm-dot-ok"></span><strong>POSZERZYĆ Ø5 → Ø7 na wylot + fazownik na TYM licu</strong></span>
-        <span class="hm-lg-item"><span class="hm-dot hm-dot-no">&#10005;</span><strong>NIE RUSZAĆ (ślepe Ø5: podpórki / B24 / środki)</strong></span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-no">&#10005;</span><strong>NIE RUSZAĆ (ślepe Ø5: podpórki / B24)</strong></span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-ctr">&#8853;</span><strong>ŚRODEK CYRKLA / OTWORNICY (Ø5×5 — NIE Ø7!)</strong></span>
         <span class="hm-lg-item"><span class="hm-dot hm-dot-pilot"></span>NIE RUSZAĆ (piloty Ø3: okap / prowadniki F1)</span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-dowel"></span>Ø8×10 kołki (SOB-1)</span>
         <span class="hm-lg-item"><span class="hm-dot hm-dot-deep"></span>Czoła P1/P3: Ø8×35 → <strong>pogłębić do 85</strong></span>
+        <span class="hm-lg-item"><span class="hm-bar-abs"></span>Okleina ABS</span>
       </div>
+      <div class="hm-card hm-card-wide hm-ruler-card">
+<div class="hm-title"><span>01B-0. Sylwetki wszystkich płyt kuchni w JEDNEJ wspólnej skali 1:1</span><span class="hm-pill hm-pill-scale">1:1 • 0.24 px/mm</span></div>
+<div class="hm-sub">Szybkie rozróżnienie rozmiarów i „bliźniaków” (np. <code>SOB-2</code> 304 mm vs <code>SOB-1</code> 304 mm vs <code>WSB-2</code> 300 mm vs <code>WST</code> 256 mm oraz półek <code>P3</code> 1978 mm vs <code>P1</code> 804 mm). Pomarańczowa krawędź = okleina ABS.</div>
+<div class="scroll-hint">← Przewiń w bok, aby zobaczyć wszystkie płyty →</div>
+<div class="svg-scroll">
+<svg viewBox="0 0 1060 565" class="hm-strip-svg" style="min-width:740px">
+<line x1="34.0" y1="36" x2="34.0" y2="551" stroke="#cbd5e1" stroke-width="1.0"/>
+<line x1="94.0" y1="36" x2="94.0" y2="551" stroke="#e5e7eb" stroke-width="0.6"/>
+<line x1="154.0" y1="36" x2="154.0" y2="551" stroke="#cbd5e1" stroke-width="1.0"/>
+<line x1="214.0" y1="36" x2="214.0" y2="551" stroke="#e5e7eb" stroke-width="0.6"/>
+<line x1="274.0" y1="36" x2="274.0" y2="551" stroke="#cbd5e1" stroke-width="1.0"/>
+<line x1="334.0" y1="36" x2="334.0" y2="551" stroke="#e5e7eb" stroke-width="0.6"/>
+<line x1="394.0" y1="36" x2="394.0" y2="551" stroke="#cbd5e1" stroke-width="1.0"/>
+<line x1="454.0" y1="36" x2="454.0" y2="551" stroke="#e5e7eb" stroke-width="0.6"/>
+<line x1="514.0" y1="36" x2="514.0" y2="551" stroke="#cbd5e1" stroke-width="1.0"/>
+<line x1="574.0" y1="36" x2="574.0" y2="551" stroke="#e5e7eb" stroke-width="0.6"/>
+<line x1="634.0" y1="36" x2="634.0" y2="551" stroke="#cbd5e1" stroke-width="1.0"/>
+<line x1="694.0" y1="36" x2="694.0" y2="551" stroke="#e5e7eb" stroke-width="0.6"/>
+<line x1="754.0" y1="36" x2="754.0" y2="551" stroke="#cbd5e1" stroke-width="1.0"/>
+<line x1="814.0" y1="36" x2="814.0" y2="551" stroke="#e5e7eb" stroke-width="0.6"/>
+<line x1="874.0" y1="36" x2="874.0" y2="551" stroke="#cbd5e1" stroke-width="1.0"/>
+<line x1="934.0" y1="36" x2="934.0" y2="551" stroke="#e5e7eb" stroke-width="0.6"/>
+<line x1="994.0" y1="36" x2="994.0" y2="551" stroke="#cbd5e1" stroke-width="1.0"/>
+<line x1="34.0" y1="28" x2="514.0" y2="28" stroke="#141413" stroke-width="1.4"/>
+<line x1="34.0" y1="21" x2="34.0" y2="34" stroke="#141413" stroke-width="1.3"/>
+<text x="34.0" y="17" text-anchor="middle" font-size="9.0" font-weight="800" fill="#141413">0</text>
+<line x1="154.0" y1="21" x2="154.0" y2="34" stroke="#141413" stroke-width="1.3"/>
+<text x="154.0" y="17" text-anchor="middle" font-size="9.0" font-weight="800" fill="#141413">500</text>
+<line x1="274.0" y1="21" x2="274.0" y2="34" stroke="#141413" stroke-width="1.3"/>
+<text x="274.0" y="17" text-anchor="middle" font-size="9.0" font-weight="800" fill="#141413">1000</text>
+<line x1="394.0" y1="21" x2="394.0" y2="34" stroke="#141413" stroke-width="1.3"/>
+<text x="394.0" y="17" text-anchor="middle" font-size="9.0" font-weight="800" fill="#141413">1500</text>
+<line x1="514.0" y1="21" x2="514.0" y2="34" stroke="#141413" stroke-width="1.3"/>
+<text x="514.0" y="17" text-anchor="middle" font-size="9.0" font-weight="800" fill="#141413">2000 mm</text>
+<text x="1042.0" y="17" text-anchor="end" font-size="8.6" font-weight="800" fill="#475569">WSPÓLNA SKALA 1:1 (osie X i Y identyczne)</text>
+<text x="34" y="52" font-size="8.8" font-weight="900" fill="#475569">PÓŁKI I WYCIĘCIA POZIOME (1:1)</text>
+<rect x="34.0" y="104.0" width="474.7" height="48.0" data-board="P3" data-mm-w="1978" data-mm-h="200" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.9"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M36.0 110.0 C190.7 112.0 347.3 108.0 506.7 110.0"/>
+<path d="M36.0 122.0 C190.7 124.0 347.3 120.0 506.7 122.0"/>
+<path d="M36.0 134.0 C190.7 136.0 347.3 132.0 506.7 134.0"/>
+<path d="M36.0 146.0 C190.7 148.0 347.3 144.0 506.7 146.0"/>
+</g>
+<line x1="34.0" y1="152.0" x2="508.7" y2="152.0" stroke="#ea580c" stroke-width="4.2"/>
+<rect x="34.0" y="140.6" width="469.9" height="4.1" fill="none" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="3,2"/><line x1="70.0" y1="104.0" x2="70.0" y2="112.4" stroke="#141413" stroke-width="2.0"/><line x1="70.0" y1="112.4" x2="70.0" y2="124.4" stroke="#d97706" stroke-width="2.0"/><line x1="170.8" y1="104.0" x2="170.8" y2="112.4" stroke="#141413" stroke-width="2.0"/><line x1="170.8" y1="112.4" x2="170.8" y2="124.4" stroke="#d97706" stroke-width="2.0"/><line x1="271.6" y1="104.0" x2="271.6" y2="112.4" stroke="#141413" stroke-width="2.0"/><line x1="271.6" y1="112.4" x2="271.6" y2="124.4" stroke="#d97706" stroke-width="2.0"/><line x1="372.4" y1="104.0" x2="372.4" y2="112.4" stroke="#141413" stroke-width="2.0"/><line x1="372.4" y1="112.4" x2="372.4" y2="124.4" stroke="#d97706" stroke-width="2.0"/><line x1="473.2" y1="104.0" x2="473.2" y2="112.4" stroke="#141413" stroke-width="2.0"/><line x1="473.2" y1="112.4" x2="473.2" y2="124.4" stroke="#d97706" stroke-width="2.0"/>
+<text x="271.4" y="166.0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">P3 <tspan fill="#475569" font-size="8.2">×1</tspan></text>
+<text x="271.4" y="178.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">1978 × 200 mm</text>
+<text x="271.4" y="189.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0369a1">5× Ø8×35→85 + LED</text>
+<rect x="534.7" y="56.0" width="193.0" height="96.0" data-board="P1" data-mm-w="804" data-mm-h="400" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.9"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M536.7 68.0 C598.4 70.0 662.1 66.0 725.7 68.0"/>
+<path d="M536.7 92.0 C598.4 94.0 662.1 90.0 725.7 92.0"/>
+<path d="M536.7 116.0 C598.4 118.0 662.1 114.0 725.7 116.0"/>
+<path d="M536.7 140.0 C598.4 142.0 662.1 138.0 725.7 140.0"/>
+</g>
+<line x1="534.7" y1="152.0" x2="727.7" y2="152.0" stroke="#ea580c" stroke-width="4.2"/>
+<rect x="571.3" y="140.6" width="149.1" height="4.1" fill="none" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="3,2"/><rect x="716.2" y="59.1" width="4.1" height="85.6" fill="none" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="3,2"/><line x1="570.7" y1="56.0" x2="570.7" y2="64.4" stroke="#141413" stroke-width="2.0"/><line x1="570.7" y1="64.4" x2="570.7" y2="76.4" stroke="#d97706" stroke-width="2.0"/><line x1="630.7" y1="56.0" x2="630.7" y2="64.4" stroke="#141413" stroke-width="2.0"/><line x1="630.7" y1="64.4" x2="630.7" y2="76.4" stroke="#d97706" stroke-width="2.0"/><line x1="690.7" y1="56.0" x2="690.7" y2="64.4" stroke="#141413" stroke-width="2.0"/><line x1="690.7" y1="64.4" x2="690.7" y2="76.4" stroke="#d97706" stroke-width="2.0"/>
+<text x="631.2" y="166.0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">P1 <tspan fill="#475569" font-size="8.2">×1</tspan></text>
+<text x="631.2" y="178.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">804 × 400 mm</text>
+<text x="631.2" y="189.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0369a1">3× Ø8×35→85 + LED</text>
+<rect x="753.7" y="83.8" width="123.4" height="68.2" data-board="SOP" data-mm-w="514" data-mm-h="284" fill="#f8fafc" stroke="#0369a1" stroke-width="1.9"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M755.7 92.4 C794.4 94.4 835.1 90.4 875.0 92.4"/>
+<path d="M755.7 109.4 C794.4 111.4 835.1 107.4 875.0 109.4"/>
+<path d="M755.7 126.4 C794.4 128.4 835.1 124.4 875.0 126.4"/>
+<path d="M755.7 143.5 C794.4 145.5 835.1 141.5 875.0 143.5"/>
+</g>
+<line x1="753.7" y1="152.0" x2="877.0" y2="152.0" stroke="#ea580c" stroke-width="4.2"/>
+<path d="M795.0 83.8 V105.8 A20.40 20.40 0 0 0 835.8 105.8 V83.8 Z" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.0" stroke-dasharray="3,2"/><rect x="871.0" y="83.8" width="6.0" height="6.0" fill="#fef2f2" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="815.4" y="166.0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">SOP <tspan fill="#475569" font-size="8.2">×1</tspan></text>
+<text x="815.4" y="178.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">514 × 284 mm</text>
+<text x="815.4" y="189.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0369a1">0× Ø7 • U 170 (tył)</text>
+<rect x="903.0" y="83.8" width="123.4" height="68.2" data-board="SOD" data-mm-w="514" data-mm-h="284" fill="#fff7ed" stroke="#0369a1" stroke-width="1.9"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M905.0 92.4 C943.7 94.4 984.5 90.4 1024.4 92.4"/>
+<path d="M905.0 109.4 C943.7 111.4 984.5 107.4 1024.4 109.4"/>
+<path d="M905.0 126.4 C943.7 128.4 984.5 124.4 1024.4 126.4"/>
+<path d="M905.0 143.5 C943.7 145.5 984.5 141.5 1024.4 143.5"/>
+</g>
+<line x1="903.0" y1="152.0" x2="1026.4" y2="152.0" stroke="#ea580c" stroke-width="4.2"/>
+<path d="M944.3 83.8 V112.6 A20.40 20.40 0 0 0 985.1 112.6 V83.8 Z" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.0" stroke-dasharray="3,2"/><rect x="1020.4" y="83.8" width="6.0" height="6.0" fill="#fef2f2" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="964.7" y="166.0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">SOD <tspan fill="#475569" font-size="8.2">×1</tspan></text>
+<text x="964.7" y="178.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">514 × 284 mm</text>
+<text x="964.7" y="189.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0369a1">0× Ø7 • U 170 (KU9-02)</text>
+<text x="34" y="218" font-size="8.8" font-weight="900" fill="#475569">PŁYTY PIONOWE 1154 MM (1:1 — porównaj szerokości: 516 vs 304 vs 300 vs 256 mm!)</text>
+<rect x="55.0" y="229.0" width="123.8" height="277.0" data-board="SOT" data-mm-w="516" data-mm-h="1154" fill="#dcfce7" stroke="#166534" stroke-width="1.9"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M67.4 231.0 C69.6 320.4 65.2 411.8 67.4 504.0"/>
+<path d="M92.2 231.0 C94.4 320.4 90.0 411.8 92.2 504.0"/>
+<path d="M116.9 231.0 C119.1 320.4 114.7 411.8 116.9 504.0"/>
+<path d="M141.7 231.0 C143.9 320.4 139.5 411.8 141.7 504.0"/>
+<path d="M166.5 231.0 C168.7 320.4 164.3 411.8 166.5 504.0"/>
+</g>
+<circle cx="69.9" cy="345.4" r="3.00" data-mm-r="12.5" fill="#fef2f2" stroke="#0369a1" stroke-width="1.2"/>
+<text x="116.9" y="520.0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">SOT <tspan fill="#475569" font-size="8.2">×1</tspan></text>
+<text x="116.9" y="532.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">516 × 1154 mm</text>
+<text x="116.9" y="543.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#166534">3× Ø7 + Ø25 (bez okl.)</text>
+<rect x="265.0" y="229.0" width="73.0" height="277.0" data-board="SOB-2" data-mm-w="304" data-mm-h="1154" fill="#dcfce7" stroke="#166534" stroke-width="1.9"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M272.3 231.0 C274.5 320.4 270.1 411.8 272.3 504.0"/>
+<path d="M286.9 231.0 C289.1 320.4 284.7 411.8 286.9 504.0"/>
+<path d="M301.5 231.0 C303.7 320.4 299.3 411.8 301.5 504.0"/>
+<path d="M316.1 231.0 C318.3 320.4 313.9 411.8 316.1 504.0"/>
+<path d="M330.7 231.0 C332.9 320.4 328.5 411.8 330.7 504.0"/>
+</g>
+<line x1="265.0" y1="229.0" x2="265.0" y2="506.0" stroke="#ea580c" stroke-width="4.2"/>
+<circle cx="311.7" cy="253.3" r="19.20" data-mm-r="80" fill="#e0f2fe" fill-opacity="0.82" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="3,2"/>
+<text x="301.5" y="520.0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">SOB-2 <tspan fill="#475569" font-size="8.2">×1</tspan></text>
+<text x="301.5" y="532.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">304 × 1154 mm</text>
+<text x="301.5" y="543.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#166534">10× Ø7 + Ø160</text>
+<rect x="440.0" y="229.0" width="73.0" height="277.0" data-board="SOB-1" data-mm-w="304" data-mm-h="1154" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.9" stroke-dasharray="5,3"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M447.3 231.0 C449.5 320.4 445.1 411.8 447.3 504.0"/>
+<path d="M461.9 231.0 C464.1 320.4 459.7 411.8 461.9 504.0"/>
+<path d="M476.5 231.0 C478.7 320.4 474.3 411.8 476.5 504.0"/>
+<path d="M491.1 231.0 C493.3 320.4 488.9 411.8 491.1 504.0"/>
+<path d="M505.7 231.0 C507.9 320.4 503.5 411.8 505.7 504.0"/>
+</g>
+<line x1="440.0" y1="229.0" x2="440.0" y2="506.0" stroke="#ea580c" stroke-width="4.2"/>
+<text x="476.5" y="520.0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">SOB-1 <tspan fill="#475569" font-size="8.2">×1</tspan></text>
+<text x="476.5" y="532.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">304 × 1154 mm</text>
+<text x="476.5" y="543.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#b91c1c">STOP: 0× Ø7!</text>
+<rect x="615.0" y="229.0" width="72.0" height="277.0" data-board="WSB-2" data-mm-w="300" data-mm-h="1154" fill="#dcfce7" stroke="#166534" stroke-width="1.9"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M622.2 231.0 C624.4 320.4 620.0 411.8 622.2 504.0"/>
+<path d="M636.6 231.0 C638.8 320.4 634.4 411.8 636.6 504.0"/>
+<path d="M651.0 231.0 C653.2 320.4 648.8 411.8 651.0 504.0"/>
+<path d="M665.4 231.0 C667.6 320.4 663.2 411.8 665.4 504.0"/>
+<path d="M679.8 231.0 C682.0 320.4 677.6 411.8 679.8 504.0"/>
+</g>
+<line x1="615.0" y1="229.0" x2="615.0" y2="506.0" stroke="#ea580c" stroke-width="4.2"/>
+<path d="M687.0 236.5 H663.7 A16.80 16.80 0 0 0 663.7 270.1 H687.0 Z" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="651.0" y="520.0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">WSB-2 <tspan fill="#475569" font-size="8.2">×1</tspan></text>
+<text x="651.0" y="532.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">300 × 1154 mm</text>
+<text x="651.0" y="543.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#166534">9× Ø7 + U 140</text>
+<rect x="795.0" y="229.0" width="61.4" height="277.0" data-board="WST" data-mm-w="256" data-mm-h="1154" fill="#dcfce7" stroke="#166534" stroke-width="1.9"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M801.1 231.0 C803.3 320.4 798.9 411.8 801.1 504.0"/>
+<path d="M813.4 231.0 C815.6 320.4 811.2 411.8 813.4 504.0"/>
+<path d="M825.7 231.0 C827.9 320.4 823.5 411.8 825.7 504.0"/>
+<path d="M838.0 231.0 C840.2 320.4 835.8 411.8 838.0 504.0"/>
+<path d="M850.3 231.0 C852.5 320.4 848.1 411.8 850.3 504.0"/>
+</g>
+<rect x="795.0" y="236.5" width="24.0" height="33.6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="825.7" y="520.0" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">WST <tspan fill="#475569" font-size="8.2">×1</tspan></text>
+<text x="825.7" y="532.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">256 × 1154 mm</text>
+<text x="825.7" y="543.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#166534">6× Ø7 + 100×140</text>
+<rect x="900.0" y="290.0" width="144" height="120" rx="6" fill="#ffffff" stroke="#d4cfc4" stroke-width="1"/>
+<text x="910.0" y="308.0" font-size="8.0" font-weight="900" fill="#141413">LEGENDA SYLWETEK</text>
+<rect x="910.0" y="322.0" width="16" height="10" fill="#dcfce7" stroke="#166534" stroke-width="1.6"/>
+<text x="932.0" y="330.5" font-size="7.6" font-weight="700" fill="#1f2937">Ø5 → Ø7 (+ fazownik)</text>
+<rect x="910.0" y="343.0" width="16" height="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="932.0" y="351.5" font-size="7.6" font-weight="700" fill="#1f2937">Ø8×35→85 / Ø160 / Ø25</text>
+<rect x="910.0" y="364.0" width="16" height="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>
+<text x="932.0" y="372.5" font-size="7.6" font-weight="700" fill="#1f2937">STOP: 0× Ø7</text>
+<line x1="910.0" y1="390.0" x2="926.0" y2="390.0" stroke="#ea580c" stroke-width="4.2"/>
+<text x="932.0" y="393.5" font-size="7.6" font-weight="700" fill="#1f2937">Krawędź z okleiną ABS</text>
+<text x="972.0" y="401.0" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1f2937">Bez obróbki Ø5/Ø8:</text>
+<text x="972.0" y="412.0" text-anchor="middle" font-size="7.2" font-weight="700" fill="#334155">SOW, WSD, WSW, WSS, WSP, WSZ, F1</text>
+</svg></div></div>
+      <div class="scroll-hint">← Przewiń tabelę w bok, aby zobaczyć wszystkie kolumny →</div>
       <div class="table-wrap">
         <table class="inv-table">
           <thead>
             <tr><th>FORMATKA (MM)</th><th>DO POSZERZENIA Ø5 → Ø7</th><th>PO KTÓREJ STRONIE FAZOWNIK 10,4 MM</th><th>CZEGO NIE RUSZAĆ NA TEJ FORMATCE</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong><code>SOB-2</code></strong> (1154×304)</td><td><strong>10×</strong> (6× od WS + 4× od SO)</td><td><strong>Od WS (+X):</strong> 4× tył (<code>SOT</code>, 9 mm od tyłu) + 2× góra (<code>SOW</code>, 9 mm od góry, 215/265 mm od tyłu).<br><strong>Od SO (-X):</strong> 2× dół (<code>WSD</code>, 9 mm od dołu) + 2× pod skrzynką (<code>WSS</code>, 959 mm od dołu).</td><td><strong>9× ślepe Ø5</strong> (<code>4×</code> podpórki <code>WSP</code> od WS, <code>4×</code> podpórki <code>SOD/SOP</code> od SO, <code>1× Ø5×5</code> środek <code>Ø160</code>) + <strong>8× piloty Ø3</strong> (okap + prowadniki F1).</td></tr>
-            <tr><td><strong><code>SOT</code></strong> (1154×516)</td><td><strong>3×</strong></td><td><strong>Od zewnątrz / ściany głównej (-Z):</strong> 3× przy samej górnej krawędzi (<code>SOW</code>, 9 mm od góry, 50 / 258 / 466 mm od lewej).</td><td><strong>1× ślepe Ø5×5</strong> (środek <code>Ø25</code> pod przewód okapu).</td></tr>
-            <tr><td><strong><code>WSB-2</code></strong> (1154×300)</td><td><strong>9×</strong></td><td><strong>Wszystkie 9× od zewnątrz / ścianki (+X):</strong> 3× tył (<code>WST</code>, 9 mm od tyłu) + 2× dół (<code>WSD</code>) + 2× skrzynka (<code>WSS</code>, 959 mm od dołu) + 2× góra (<code>WSW</code>, 215/265 mm od tyłu).</td><td><strong>5× ślepe Ø5</strong> (<code>4×</code> podpórki <code>WSP-1/2</code> od strony wnętrza WS + <code>1× Ø5×5</code> środek wycięcia <code>U 140</code>).</td></tr>
-            <tr><td><strong><code>WST</code></strong> (1154×256)</td><td><strong>6×</strong></td><td><strong>Wszystkie 6× od zewnątrz / ściany głównej (-Z):</strong> 2× góra (<code>WSW</code>, 9 mm od góry), 2× skrzynka (<code>WSS</code>, 195 mm od góry), 2× dół (<code>WSD</code>, 9 mm od dołu) — po 50 mm od boków.</td><td>Wycięcie <code>100×140</code> (już wykonane).</td></tr>
-            <tr><td><strong><code>SOB-1</code></strong> (1154×304)</td><td><strong>0× (NIC!)</strong></td><td>— (widoczny bok na <code>Minifix B24</code> i kołki!)</td><td><strong>8× ślepe Ø5</strong> (<code>4× Ø5×10</code> <code>SOD/SOP</code> + <code>4× Ø5×11</code> <code>Minifix B24</code>) + <code>4× Ø8×10</code> + <code>2× Ø3×5</code> okap.</td></tr>
+            <tr><td><strong><code>SOB-2</code></strong> (1154×304)</td><td><strong>10×</strong> (6× od WS + 4× od SO)</td><td><strong>Od WS (+X):</strong> 4× tył (<code>SOT</code>, 9 mm od tyłu) + 2× góra (<code>SOW</code>, 9 mm od góry, 215/265 mm od tyłu).<br><strong>Od SO (-X):</strong> 2× dół (<code>WSD</code>, 9 mm od dołu) + 2× pod skrzynką (<code>WSS</code>, 959 mm od dołu).</td><td><strong>8× ślepe Ø5×10</strong> (<code>4×</code> podpórki <code>WSP</code> od WS, <code>4×</code> podpórki <code>SOD/SOP</code> od SO) + <strong><code>1× ⊕ Ø5×5</code> środek cyrkla <code>Ø160</code></strong> (przewiercić Ø5 pod kołek cyrkla, NIE Ø7!) + <strong>8× piloty Ø3</strong>.</td></tr>
+            <tr><td><strong><code>SOT</code></strong> (1154×516)</td><td><strong>3×</strong></td><td><strong>Od zewnątrz / ściany głównej (-Z):</strong> 3× przy samej górnej krawędzi (<code>SOW</code>, 9 mm od góry, 50 / 258 / 466 mm od lewej).</td><td><strong>1× ⊕ Ø5×5</strong> (środek <code>Ø25</code> pod przewód okapu) + <strong>3× Ø15×14 Minifix</strong> od środka (nie ruszać!).</td></tr>
+            <tr><td><strong><code>WSB-2</code></strong> (1154×300)</td><td><strong>9×</strong></td><td><strong>Wszystkie 9× od zewnątrz / ścianki (+X):</strong> 3× tył (<code>WST</code>, 9 mm od tyłu) + 2× dół (<code>WSD</code>) + 2× skrzynka (<code>WSS</code>, 959 mm od dołu) + 2× góra (<code>WSW</code>, 215/265 mm od tyłu).</td><td><strong>4× ślepe Ø5×10</strong> (podpórki <code>WSP-1/2</code> od wnętrza WS) + <strong>1× ⊕ Ø5×5</strong> (środek wycięcia <code>U 140</code>).</td></tr>
+            <tr><td><strong><code>WST</code></strong> (1154×256)</td><td><strong>6×</strong></td><td><strong>Wszystkie 6× od zewnątrz / ściany głównej (-Z):</strong> 2× góra (<code>WSW</code>, 9 mm od góry), 2× skrzynka (<code>WSS</code>, 195 mm od góry), 2× dół (<code>WSD</code>, 9 mm od dołu) — po 50 mm od boków.</td><td>Wycięcie <code>100×140</code> (już wykonane) + <strong>BEZ okleiny</strong>.</td></tr>
+            <tr><td><strong><code>SOB-1</code></strong> (1154×304)</td><td><strong>0× (NIC!)</strong></td><td>— (widoczny bok na <code>Minifix B24</code> i kołki!)</td><td><strong>8× ślepe Ø5</strong> (<code>4× Ø5×10</code> <code>SOD/SOP</code> + <code>4× Ø5×11</code> <code>Minifix B24</code>) + <strong><code>4× Ø8×10</code></strong> + <code>2× Ø3×5</code> okap.</td></tr>
             <tr><td><strong><code>P1</code> / <code>P3</code></strong> (804×400 / 1978×200)</td><td><strong>0× Ø5</strong></td><td>— (średnica <code>Ø8</code> BEZ zmian!)</td><td><strong>8× otwory w czole Ø8×35:</strong> <strong>pogłębić do 85 mm</strong> wiertłem <code>Drel Ø8×250</code> w prowadnicy 3D (<code>P1</code>: 3×, <code>P3</code>: 5×).</td></tr>
             <tr><td><strong><code>SOP</code>, <code>SOD</code>, <code>SOW</code>, <code>WSD</code>, <code>WSS</code>, <code>WSW</code>, <code>WSZ</code>, <code>WSP-1/2</code>, <code>F1</code></strong></td><td><strong>0×</strong></td><td>—</td><td><code>SOP</code>: <code>1× Ø5×5</code> środek <code>U 170</code>; pozostałe: wszystkie <strong><code>Ø4</code> w krawędziach</strong> i puszki <code>Ø35</code> w <code>F1</code> zostawić bez zmian!</td></tr>
           </tbody>
@@ -1098,200 +1529,656 @@ body.only-warn .step-card[data-warn="0"]{display:none}
       </div>
       <div class="hm-grid">
         <div class="hm-card hm-card-wide">
-          <div class="hm-title"><span><code>SOB-2</code> (1154 × 304 mm) — OBIE STRONY!</span><span class="hm-pill hm-pill-ok">10× Ø5→Ø7 • 9× NIE</span></div>
-          <div class="hm-sub">Najbardziej podchwytliwa płyta w kuchni: ma <strong>19 otworów Ø5</strong> (10 przelotowych do poszerzenia i 9 ślepych, których NIE wolno ruszać). 6 fazowników robisz od strony WS, a 4 od strony SO!</div>
+<div class="hm-head-row">
+<svg viewBox="0 0 64 54" width="64" height="54" class="hm-loc-svg" aria-label="Położenie w kuchni"><rect x="1" y="1" width="62" height="52" rx="4" fill="#faf7f0" stroke="#d4cfc4" stroke-width="1"/><rect x="3" y="8" width="2" height="40" fill="#cbd5e1"/><polygon points="5,38 12,38 10,43 5,43" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/><rect x="12" y="38" width="28" height="3.2" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/><rect x="41.5" y="10" width="10" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="51" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="13.2" height="2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="22" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="30" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="6.5" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="59.4" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="15.5" width="8.4" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="37.2" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><text x="20" y="34" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">P1+P3</text><text x="46.5" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">SO</text><text x="57" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">WS</text></svg>
+<div style="flex:1;min-width:0">
+<div class="hm-title"><span><code>P3</code> (1978 × 200) i <code>P1</code> (804 × 400) — pogłębianie czoła <code>Ø8 × 35 → 85 mm</code> + rowki <code>MasterLED</code></span><span class="hm-pill hm-pill-blue">8× Ø8×35→85 • SKALA 1:1 (0.31 px/mm)</span></div>
+<div class="hm-sub">Obie półki narysowane w <strong>jednej wspólnej ścisłej skali 1:1</strong>. UWAGA na różnicę <code>2 mm</code> na skrajnych końcach: <code>P3</code> ma ostatni otwór <strong><code>148 mm</code></strong> od prawego końca (przy <code>SOB-1</code>), a <code>P1</code> ma ostatni otwór <strong><code>154 mm</code></strong> od końca przy słupku!</div>
+</div></div>
+<div class="hm-howto"><strong>Jak rozpoznać i jak położyć na stole:</strong> <code>P3</code> = długa i wąska (<code>1978×200</code>, <code>5× Ø8×35</code> co <code>420 mm</code>); <code>P1</code> = krótka i szeroka (<code>804×400</code>, <code>3× Ø8×35</code>). Pomarańczową krawędź z okleiną ABS połóż <strong>DO SIEBIE (przód)</strong> — wiercisz i pogłębiasz wyłącznie w surowej tylnej krawędzi! Zaciśnij prowadnicę 3D z <code>2× 608-2Z</code>, flaga taśmy na <code>Drel Ø8×250</code> = <strong><code>140,0 mm</code></strong>.</div>
+<div class="scroll-hint">← Przewiń w bok, aby zobaczyć całe półki P3 / P1 →</div>
+<div class="svg-scroll">
+<svg viewBox="0 0 760 416" class="hm-p-svg" style="min-width:600px" data-scale="0.3100">
+<text x="68.0" y="18" font-size="9.5" font-weight="900" fill="#141413">P3 — 1978 × 200 MM (PRZÓD NA DOLE, OTWORY W TYLNEJ KRAWĘDZI Z=0 • ROZSTAW CO 420 MM)</text>
+<rect x="68.0" y="58.0" width="613.2" height="62.0" data-board="P3" data-mm-w="1978" data-mm-h="200" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M70.0 65.8 C270.3 67.8 472.7 63.8 679.2 65.8"/>
+<path d="M70.0 81.2 C270.3 83.2 472.7 79.2 679.2 81.2"/>
+<path d="M70.0 96.8 C270.3 98.8 472.7 94.8 679.2 96.8"/>
+<path d="M70.0 112.2 C270.3 114.2 472.7 110.2 679.2 112.2"/>
+</g>
+<text x="440.0" y="86.5" text-anchor="middle" font-size="6.8" font-weight="800" fill="#7c5326" opacity="0.88">SŁOJE ↔</text>
+<line x1="68.0" y1="120.0" x2="681.2" y2="120.0" stroke="#ea580c" stroke-width="4.5"/>
+<text x="374.6" y="132.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#9a3412">PRZÓD Z OKLEINĄ ABS (Z=200)</text>
+<text x="56.0" y="89.0" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569" transform="rotate(-90 56.0 89.0)">PRZY P1</text>
+<text x="693.2" y="89.0" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569" transform="rotate(90 693.2 89.0)">SOB-1</text>
+<rect x="68.0" y="105.2" width="607.0" height="5.3" fill="#e0f2fe" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4,2"/>
+<text x="374.6" y="102.7" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0369a1">ROWEK MASTERLED 17,2×6 (30,5..47,7 mm od przodu, oś 39,1 • stop 20 mm przed SOB-1)</text>
+<rect x="113.26" y="58.00" width="2.48" height="10.85" fill="#1e293b"/>
+<rect x="113.26" y="68.85" width="2.48" height="15.50" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>
+<line x1="114.5" y1="42.0" x2="114.5" y2="58.0" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>
+<text x="114.5" y="40.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">150</text>
+<line x1="114.5" y1="53.0" x2="244.7" y2="53.0" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="114.5" y1="49.8" x2="114.5" y2="56.2" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="244.7" y1="49.8" x2="244.7" y2="56.2" stroke="#0369a1" stroke-width="0.9"/>
+<text x="179.6" y="49.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">420</text>
+<rect x="243.46" y="58.00" width="2.48" height="10.85" fill="#1e293b"/>
+<rect x="243.46" y="68.85" width="2.48" height="15.50" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>
+<line x1="244.7" y1="42.0" x2="244.7" y2="58.0" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>
+<text x="244.7" y="40.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">570</text>
+<line x1="244.7" y1="53.0" x2="374.9" y2="53.0" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="244.7" y1="49.8" x2="244.7" y2="56.2" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="374.9" y1="49.8" x2="374.9" y2="56.2" stroke="#0369a1" stroke-width="0.9"/>
+<text x="309.8" y="49.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">420</text>
+<rect x="373.66" y="58.00" width="2.48" height="10.85" fill="#1e293b"/>
+<rect x="373.66" y="68.85" width="2.48" height="15.50" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>
+<line x1="374.9" y1="42.0" x2="374.9" y2="58.0" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>
+<text x="374.9" y="40.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">990</text>
+<line x1="374.9" y1="53.0" x2="505.1" y2="53.0" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="374.9" y1="49.8" x2="374.9" y2="56.2" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="505.1" y1="49.8" x2="505.1" y2="56.2" stroke="#0369a1" stroke-width="0.9"/>
+<text x="440.0" y="49.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">420</text>
+<rect x="503.86" y="58.00" width="2.48" height="10.85" fill="#1e293b"/>
+<rect x="503.86" y="68.85" width="2.48" height="15.50" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>
+<line x1="505.1" y1="42.0" x2="505.1" y2="58.0" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>
+<text x="505.1" y="40.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">1410</text>
+<line x1="505.1" y1="53.0" x2="635.3" y2="53.0" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="505.1" y1="49.8" x2="505.1" y2="56.2" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="635.3" y1="49.8" x2="635.3" y2="56.2" stroke="#0369a1" stroke-width="0.9"/>
+<text x="570.2" y="49.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">420</text>
+<rect x="634.06" y="58.00" width="2.48" height="10.85" fill="#1e293b"/>
+<rect x="634.06" y="68.85" width="2.48" height="15.50" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>
+<line x1="635.3" y1="42.0" x2="635.3" y2="58.0" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>
+<text x="635.3" y="40.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">1830</text>
+<line x1="68.0" y1="53.0" x2="114.5" y2="53.0" stroke="#166534" stroke-width="0.9"/>
+<line x1="68.0" y1="49.8" x2="68.0" y2="56.2" stroke="#166534" stroke-width="0.9"/>
+<line x1="114.5" y1="49.8" x2="114.5" y2="56.2" stroke="#166534" stroke-width="0.9"/>
+<text x="91.2" y="49.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#166534" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">150</text>
+<line x1="635.3" y1="53.0" x2="681.2" y2="53.0" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="635.3" y1="49.8" x2="635.3" y2="56.2" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="681.2" y1="49.8" x2="681.2" y2="56.2" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="658.2" y="49.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">148!</text>
+<line x1="68.0" y1="151.0" x2="681.2" y2="151.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="68.0" y1="147.8" x2="68.0" y2="154.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="681.2" y1="147.8" x2="681.2" y2="154.2" stroke="#334155" stroke-width="0.9"/>
+<text x="374.6" y="147.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">1978 mm (X=400..2378)</text>
+<line x1="713.2" y1="58.0" x2="713.2" y2="120.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="710.0" y1="58.0" x2="716.4" y2="58.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="710.0" y1="120.0" x2="716.4" y2="120.0" stroke="#334155" stroke-width="0.9"/>
+<text x="717.4" y="89.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 717.4 89.0)">200 mm</text>
+<line x1="36.0" y1="58.0" x2="36.0" y2="84.3" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="32.8" y1="58.0" x2="39.2" y2="58.0" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="32.8" y1="84.3" x2="39.2" y2="84.3" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="31.8" y="71.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 31.8 71.2)">85</text>
+<text x="68.0" y="182" font-size="9.5" font-weight="900" fill="#141413">P1 — 804 × 400 MM (PRZÓD NA DOLE, OTWORY W TYLNEJ KRAWĘDZI X=0)</text>
+<rect x="68.0" y="214.0" width="249.2" height="124.0" data-board="P1" data-mm-w="804" data-mm-h="400" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M70.0 229.5 C150.2 231.5 232.5 227.5 315.2 229.5"/>
+<path d="M70.0 260.5 C150.2 262.5 232.5 258.5 315.2 260.5"/>
+<path d="M70.0 291.5 C150.2 293.5 232.5 289.5 315.2 291.5"/>
+<path d="M70.0 322.5 C150.2 324.5 232.5 320.5 315.2 322.5"/>
+</g>
+<text x="177.7" y="276.0" text-anchor="middle" font-size="6.8" font-weight="800" fill="#7c5326" opacity="0.88">SŁOJE ↔</text>
+<rect x="295.2" y="214.0" width="22.0" height="103.8" fill="#bbf7d0" fill-opacity="0.34" stroke="#166534" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="292.2" y="313.2" text-anchor="end" font-size="6.4" font-weight="800" fill="#166534">3× Ø4×40: X ≤ 335</text>
+<line x1="68.0" y1="338.0" x2="317.2" y2="338.0" stroke="#ea580c" stroke-width="4.5"/>
+<text x="192.6" y="350.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#9a3412">PRZÓD Z OKLEINĄ ABS (X=400)</text>
+<text x="56.0" y="276.0" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569" transform="rotate(-90 56.0 276.0)">Z=0 (P3)</text>
+<text x="329.2" y="276.0" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569" transform="rotate(90 329.2 276.0)">SŁUPEK</text>
+<rect x="115.2" y="323.2" width="192.6" height="5.3" fill="#e0f2fe" fill-opacity="0.6" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4,2"/>
+<rect x="302.5" y="218.0" width="5.3" height="110.5" fill="#e0f2fe" fill-opacity="0.6" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4,2"/>
+<text x="198.2" y="319.4" text-anchor="middle" font-size="6.3" font-weight="800" fill="#0369a1">LED 17,2×6 (oś 39,1 od przodu i słupka)</text>
+<rect x="113.26" y="214.00" width="2.48" height="10.85" fill="#1e293b"/>
+<rect x="113.26" y="224.85" width="2.48" height="15.50" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>
+<line x1="114.5" y1="198.0" x2="114.5" y2="214.0" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>
+<text x="114.5" y="196.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">150</text>
+<line x1="114.5" y1="209.0" x2="192.0" y2="209.0" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="114.5" y1="205.8" x2="114.5" y2="212.2" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="192.0" y1="205.8" x2="192.0" y2="212.2" stroke="#0369a1" stroke-width="0.9"/>
+<text x="153.2" y="205.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">250</text>
+<rect x="190.76" y="214.00" width="2.48" height="10.85" fill="#1e293b"/>
+<rect x="190.76" y="224.85" width="2.48" height="15.50" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>
+<line x1="192.0" y1="198.0" x2="192.0" y2="214.0" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>
+<text x="192.0" y="196.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">400</text>
+<line x1="192.0" y1="209.0" x2="269.5" y2="209.0" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="192.0" y1="205.8" x2="192.0" y2="212.2" stroke="#0369a1" stroke-width="0.9"/>
+<line x1="269.5" y1="205.8" x2="269.5" y2="212.2" stroke="#0369a1" stroke-width="0.9"/>
+<text x="230.8" y="205.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">250</text>
+<rect x="268.26" y="214.00" width="2.48" height="10.85" fill="#1e293b"/>
+<rect x="268.26" y="224.85" width="2.48" height="15.50" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>
+<line x1="269.5" y1="198.0" x2="269.5" y2="214.0" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>
+<text x="269.5" y="196.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">650</text>
+<line x1="68.0" y1="209.0" x2="114.5" y2="209.0" stroke="#166534" stroke-width="0.9"/>
+<line x1="68.0" y1="205.8" x2="68.0" y2="212.2" stroke="#166534" stroke-width="0.9"/>
+<line x1="114.5" y1="205.8" x2="114.5" y2="212.2" stroke="#166534" stroke-width="0.9"/>
+<text x="91.2" y="205.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#166534" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">150</text>
+<line x1="269.5" y1="209.0" x2="317.2" y2="209.0" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="269.5" y1="205.8" x2="269.5" y2="212.2" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="317.2" y1="205.8" x2="317.2" y2="212.2" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="293.4" y="205.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">154!</text>
+<line x1="68.0" y1="366.0" x2="317.2" y2="366.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="68.0" y1="362.8" x2="68.0" y2="369.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="317.2" y1="362.8" x2="317.2" y2="369.2" stroke="#334155" stroke-width="0.9"/>
+<text x="192.6" y="362.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">804 mm (Z=0..804)</text>
+<line x1="349.2" y1="214.0" x2="349.2" y2="338.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="346.0" y1="214.0" x2="352.4" y2="214.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="346.0" y1="338.0" x2="352.4" y2="338.0" stroke="#334155" stroke-width="0.9"/>
+<text x="353.4" y="276.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 353.4 276.0)">400 mm</text>
+<line x1="36.0" y1="214.0" x2="36.0" y2="240.3" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="32.8" y1="214.0" x2="39.2" y2="214.0" stroke="#b91c1c" stroke-width="0.9"/>
+<line x1="32.8" y1="240.3" x2="39.2" y2="240.3" stroke="#b91c1c" stroke-width="0.9"/>
+<text x="31.8" y="227.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(-90 31.8 227.2)">85</text>
+<rect x="408.0" y="200.0" width="320" height="162" rx="8" fill="#fffdf7" stroke="#d4cfc4" stroke-width="1.3"/>
+<text x="422.0" y="218.0" font-size="8.6" font-weight="900" fill="#141413">SCHEMAT OTWORU W CZOLE Ø8 (POWIĘKSZENIE — NIE 1:1)</text>
+<rect x="430.0" y="246.0" width="240" height="45" fill="#f3ebd8" stroke="#141413" stroke-width="1.5"/>
+<rect x="430.0" y="258.5" width="80" height="20" fill="#1e293b"/>
+<text x="470.0" y="271.0" text-anchor="middle" font-size="7.4" font-weight="800" fill="#ffffff">CNC 0..35</text>
+<rect x="510.0" y="258.5" width="114" height="20" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="1"/>
+<text x="567.0" y="271.0" text-anchor="middle" font-size="7.4" font-weight="800" fill="#ffffff">POGŁĘBIĆ 35..85</text>
+<text x="676.0" y="256.0" font-size="7.0" font-weight="800" fill="#b91c1c">5 mm</text>
+<text x="676.0" y="286.0" font-size="7.0" font-weight="800" fill="#b91c1c">5 mm</text>
+<text x="676.0" y="271.0" font-size="7.2" font-weight="700" fill="#475569">Płyta 18 mm</text>
+<rect x="430.0" y="306.0" width="16" height="8" fill="#1e293b"/>
+<text x="452.0" y="313.0" font-size="7.6" font-weight="700" fill="#141413">Istniejący otwór CNC: Ø8 × 35 mm</text>
+<rect x="430.0" y="322.0" width="16" height="8" fill="#dc2626" stroke="#991b1b" stroke-width="0.6"/>
+<text x="452.0" y="329.0" font-size="7.6" font-weight="700" fill="#b91c1c">Odcinek do pogłębienia: +50 mm (do 85 mm)</text>
+<rect x="430.0" y="338.0" width="16" height="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,1.5"/>
+<text x="452.0" y="345.0" font-size="7.6" font-weight="700" fill="#0369a1">Rowek MasterLED pod spodem (17,2 × 6 mm, oś 39,1)</text>
+<text x="430.0" y="357.0" font-size="7.4" font-weight="800" fill="#166534">Drel Ø8×250 (6.2) + prowadnica 3D • FLAGA TAŚMY: 140,0 mm!</text>
+</svg></div></div>
+        <div class="hm-card hm-card-wide">
+          <div class="hm-head-row">
+            <svg viewBox="0 0 64 54" width="64" height="54" class="hm-loc-svg" aria-label="Położenie w kuchni"><rect x="1" y="1" width="62" height="52" rx="4" fill="#faf7f0" stroke="#d4cfc4" stroke-width="1"/><rect x="3" y="8" width="2" height="40" fill="#cbd5e1"/><polygon points="5,38 12,38 10,43 5,43" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="12" y="38" width="28" height="3.2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="41.5" y="10" width="10" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="51" y="10" width="2.2" height="29" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/><rect x="40" y="10" width="13.2" height="2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="22" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="30" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="6.5" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="59.4" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="15.5" width="8.4" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="37.2" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><text x="20" y="34" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">P1+P3</text><text x="46.5" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">SO</text><text x="57" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">WS</text></svg>
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>SOB-2</code> (1154 × 304 mm) — OBIE STRONY! (skala 1:1 = 0.25 px/mm)</span><span class="hm-pill hm-pill-ok">10× Ø5→Ø7 • 8× ślepe + 1× ⊕ Ø160</span></div>
+              <div class="hm-sub">Najbardziej podchwytliwa płyta w kuchni: <strong>10×</strong> przelotowe do poszerzenia, <strong>8×</strong> ślepe <code>Ø5×10</code> (NIE ruszać!), <strong><code>1× ⊕ Ø5×5</code></strong> (środek cyrkla <code>Ø160</code> — przewiercić <code>Ø5</code> pod kołek, <strong>NIE <code>Ø7</code>!</strong>) oraz <strong>8× piloty <code>Ø3</code></strong>.</div>
+            </div>
+          </div>
+          <div class="hm-howto"><strong>Jak rozpoznać i jak położyć na stole:</strong> <code>SOB-2</code> (<strong>304 mm</strong>) ma <strong>10×</strong> przelotowe + <strong><code>⊕</code> środek <code>Ø160</code></strong> + <strong><code>8× Ø3</code></strong> (bez wycięcia <code>U</code>!). Na start połóż stroną z <strong><code>6× Ø3</code></strong> (prowadniki <code>F1</code>) <strong>do stołu</strong> i okleiną po lewej → fazujesz 6× zielone (<code>+X</code>); potem odwróć i sfazuj 4× zielone (<code>-X</code>).</div>
           <div class="hm-subgrid">
-            <div><div class="hm-face-lbl">Strona od WS (+X) — fazownik dla 6× zielonych</div><svg viewBox="0 0 260 220" class="hm-svg">
-<rect x="81.9" y="26.0" width="96.2" height="166.0" rx="2" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
-<ellipse cx="143.4" cy="40.5" rx="25.3" ry="11.5" fill="#ffffff" fill-opacity="0.72" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="3,2"/><text x="131.3" y="61.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4b5563">Ø160</text>
-<text x="130.0" y="18.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">GÓRA (SOW)</text>
-<text x="130.0" y="208.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">DÓŁ</text>
-<text x="70.9" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(-90 70.9 109.0)">PRZÓD (OKLEINA)</text>
-<text x="189.1" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(90 189.1 109.0)">TYŁ</text>
-<circle cx="143.4" cy="40.5" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M140.8 37.9 L146.0 43.1 M146.0 37.9 L140.8 43.1" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="162.3" cy="146.9" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M159.7 144.3 L164.9 149.5 M164.9 144.3 L159.7 149.5" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="99.0" cy="146.9" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M96.4 144.3 L101.6 149.5 M101.6 144.3 L96.4 149.5" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="162.3" cy="101.3" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M159.7 98.7 L164.9 103.9 M164.9 98.7 L159.7 103.9" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="99.0" cy="101.3" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M96.4 98.7 L101.6 103.9 M101.6 98.7 L96.4 103.9" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="175.3" cy="184.8" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="175.3" cy="184.8" r="2.3" fill="#dcfce7"/>
-<circle cx="175.3" cy="134.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="175.3" cy="134.3" r="2.3" fill="#dcfce7"/>
-<circle cx="175.3" cy="83.7" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="175.3" cy="83.7" r="2.3" fill="#dcfce7"/>
-<circle cx="175.3" cy="33.2" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="175.3" cy="33.2" r="2.3" fill="#dcfce7"/>
-<circle cx="110.1" cy="27.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="110.1" cy="27.3" r="2.3" fill="#dcfce7"/>
-<circle cx="94.2" cy="27.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="94.2" cy="27.3" r="2.3" fill="#dcfce7"/>
-<text x="130.0" y="218" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1f2937">TAK Ø5→Ø7: 6× • NIE Ø5 ślepe: 5×</text>
+            <div><div class="hm-face-lbl">Strona od WS (+X) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (6×)</div><svg viewBox="0 0 300 395" class="hm-svg" data-scale="0.2500">
+<rect x="112.0" y="46.2" width="76.0" height="288.5" data-board="SOB-2" data-mm-w="304" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M119.6 48.2 C121.8 141.5 117.4 236.7 119.6 332.8"/>
+<path d="M134.8 48.2 C137.0 141.5 132.6 236.7 134.8 332.8"/>
+<path d="M150.0 48.2 C152.2 141.5 147.8 236.7 150.0 332.8"/>
+<path d="M165.2 48.2 C167.4 141.5 163.0 236.7 165.2 332.8"/>
+<path d="M180.4 48.2 C182.6 141.5 178.2 236.7 180.4 332.8"/>
+</g>
+<text x="150.0" y="328.8" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7c5326" opacity="0.85">SŁOJE ↕</text>
+<circle cx="160.6" cy="71.5" r="20.00" data-mm-r="80" fill="#e0f2fe" fill-opacity="0.72" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="3,2"/><text x="160.6" y="60.5" text-anchor="middle" font-size="6.4" font-weight="800" fill="#0369a1" stroke="#e0f2fe" stroke-width="2.0" paint-order="stroke">Ø160</text>
+<line x1="112.0" y1="46.2" x2="112.0" y2="334.8" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<text x="150.0" y="32.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">GÓRA (SOW)</text>
+<text x="150.0" y="356.8" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">DÓŁ</text>
+<text x="65.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(-90 65.0 190.5)">PRZÓD (OKLEINA)</text>
+<text x="235.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(90 235.0 190.5)">TYŁ</text>
+<line x1="112.0" y1="346.2" x2="188.0" y2="346.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="112.0" y1="343.1" x2="112.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<line x1="188.0" y1="343.1" x2="188.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<text x="150.0" y="342.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">304 mm</text>
+<line x1="222.0" y1="46.2" x2="222.0" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.8" y1="46.2" x2="225.2" y2="46.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.8" y1="334.8" x2="225.2" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<text x="226.2" y="190.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 226.2 190.5)">1154 mm</text>
+<circle cx="175.5" cy="256.3" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M173.6 254.4 L177.4 258.2 M177.4 254.4 L173.6 258.2" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="125.5" cy="256.3" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M123.6 254.4 L127.4 258.2 M127.4 254.4 L123.6 258.2" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="175.5" cy="177.2" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M173.6 175.3 L177.4 179.1 M177.4 175.3 L173.6 179.1" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="125.5" cy="177.2" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M123.6 175.3 L127.4 179.1 M127.4 175.3 L123.6 179.1" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="160.6" cy="71.5" r="4.6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/>
+<path d="M154.4 71.5 H166.8 M160.6 65.3 V77.7" stroke="#0369a1" stroke-width="1.3"/>
+<circle cx="185.8" cy="322.2" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="185.8" cy="322.2" r="1.5" fill="#dcfce7"/>
+<circle cx="185.8" cy="234.4" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="185.8" cy="234.4" r="1.5" fill="#dcfce7"/>
+<circle cx="185.8" cy="146.6" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="185.8" cy="146.6" r="1.5" fill="#dcfce7"/>
+<circle cx="185.8" cy="58.7" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="185.8" cy="58.7" r="1.5" fill="#dcfce7"/>
+<circle cx="134.2" cy="48.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="134.2" cy="48.5" r="1.5" fill="#dcfce7"/>
+<circle cx="121.8" cy="48.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="121.8" cy="48.5" r="1.5" fill="#dcfce7"/>
+<path d="M110.0 48.5 L104.0 48.5 L99.0 50.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="52.5" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">1145</text>
+<path d="M110.0 58.7 L104.0 58.7 L99.0 63.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="65.5" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">1104</text>
+<path d="M110.0 146.6 L104.0 146.6 L99.0 146.6" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="148.9" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">752,7</text>
+<path d="M110.0 234.4 L104.0 234.4 L99.0 234.4" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="236.7" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">401,3</text>
+<path d="M110.0 322.2 L104.0 322.2 L99.0 322.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="324.6" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">50</text>
+<line x1="121.8" y1="44.8" x2="121.8" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="121.8" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">265</text>
+<line x1="134.2" y1="44.8" x2="141.8" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="141.8" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">215</text>
+<line x1="185.8" y1="44.8" x2="185.8" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="185.8" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">9</text>
+<text x="150.0" y="380" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f2937">TAK Ø5→Ø7: 6× • NIE ślepe Ø5: 4× • ⊕ środek: 1×</text>
+<text x="150.0" y="391" text-anchor="middle" font-size="6.8" font-weight="700" fill="#b91c1c">⊕ (1053; 109,5) = środek cyrkla Ø160 — NIE Ø7!</text>
 </svg></div>
-            <div><div class="hm-face-lbl">Strona od SO (-X) — fazownik dla 4× zielonych</div><svg viewBox="0 0 260 220" class="hm-svg">
-<rect x="81.9" y="26.0" width="96.2" height="166.0" rx="2" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
-<ellipse cx="116.6" cy="40.5" rx="25.3" ry="11.5" fill="#ffffff" fill-opacity="0.72" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="3,2"/><text x="128.7" y="61.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4b5563">Ø160</text>
-<text x="130.0" y="18.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">GÓRA (SOW)</text>
-<text x="130.0" y="208.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">DÓŁ</text>
-<text x="70.9" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(-90 70.9 109.0)">TYŁ</text>
-<text x="189.1" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(90 189.1 109.0)">PRZÓD (OKLEINA)</text>
-<circle cx="161.0" cy="180.3" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="104.0" cy="180.3" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="166.4" cy="145.5" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="166.4" cy="140.9" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="166.4" cy="93.8" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="166.4" cy="89.1" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="166.4" cy="42.9" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="166.4" cy="38.3" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="105.6" cy="152.9" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M103.0 150.3 L108.2 155.5 M108.2 150.3 L103.0 155.5" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="161.0" cy="152.9" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M158.4 150.3 L163.6 155.5 M163.6 150.3 L158.4 155.5" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="105.6" cy="107.1" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M103.0 104.5 L108.2 109.7 M108.2 104.5 L103.0 109.7" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="161.0" cy="107.1" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M158.4 104.5 L163.6 109.7 M163.6 104.5 L158.4 109.7" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="103.4" cy="190.7" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="103.4" cy="190.7" r="2.3" fill="#dcfce7"/>
-<circle cx="161.0" cy="190.7" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="161.0" cy="190.7" r="2.3" fill="#dcfce7"/>
-<circle cx="103.4" cy="54.1" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="103.4" cy="54.1" r="2.3" fill="#dcfce7"/>
-<circle cx="161.0" cy="54.1" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="161.0" cy="54.1" r="2.3" fill="#dcfce7"/>
-<text x="130.0" y="218" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1f2937">TAK Ø5→Ø7: 4× • NIE Ø5 ślepe: 4× • Ø3 piloty: 8×</text>
+            <div><div class="hm-face-lbl">Strona od SO (-X) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (4×)</div><svg viewBox="0 0 300 395" class="hm-svg" data-scale="0.2500">
+<rect x="112.0" y="46.2" width="76.0" height="288.5" data-board="SOB-2" data-mm-w="304" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M119.6 48.2 C121.8 141.5 117.4 236.7 119.6 332.8"/>
+<path d="M134.8 48.2 C137.0 141.5 132.6 236.7 134.8 332.8"/>
+<path d="M150.0 48.2 C152.2 141.5 147.8 236.7 150.0 332.8"/>
+<path d="M165.2 48.2 C167.4 141.5 163.0 236.7 165.2 332.8"/>
+<path d="M180.4 48.2 C182.6 141.5 178.2 236.7 180.4 332.8"/>
+</g>
+<text x="150.0" y="328.8" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7c5326" opacity="0.85">SŁOJE ↕</text>
+<circle cx="139.4" cy="71.5" r="20.00" data-mm-r="80" fill="#e0f2fe" fill-opacity="0.72" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="3,2"/><text x="139.4" y="60.5" text-anchor="middle" font-size="6.4" font-weight="800" fill="#0369a1" stroke="#e0f2fe" stroke-width="2.0" paint-order="stroke">Ø160</text>
+<line x1="188.0" y1="46.2" x2="188.0" y2="334.8" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<text x="150.0" y="32.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">GÓRA (SOW)</text>
+<text x="150.0" y="356.8" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">DÓŁ</text>
+<text x="65.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(-90 65.0 190.5)">TYŁ</text>
+<text x="235.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(90 235.0 190.5)">PRZÓD (OKLEINA)</text>
+<line x1="112.0" y1="346.2" x2="188.0" y2="346.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="112.0" y1="343.1" x2="112.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<line x1="188.0" y1="343.1" x2="188.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<text x="150.0" y="342.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">304 mm</text>
+<line x1="222.0" y1="46.2" x2="222.0" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.8" y1="46.2" x2="225.2" y2="46.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.8" y1="334.8" x2="225.2" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<text x="226.2" y="190.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 226.2 190.5)">1154 mm</text>
+<circle cx="174.5" cy="314.5" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="129.5" cy="314.5" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="178.8" cy="254.0" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="178.8" cy="246.0" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="178.8" cy="164.0" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="178.8" cy="156.0" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="178.8" cy="75.6" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="178.8" cy="67.6" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="130.8" cy="266.8" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M128.8 264.9 L132.7 268.6 M132.7 264.9 L128.8 268.6" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="174.5" cy="266.8" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M172.6 264.9 L176.4 268.6 M176.4 264.9 L172.6 268.6" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="130.8" cy="187.2" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M128.8 185.3 L132.7 189.2 M132.7 185.3 L128.8 189.2" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="174.5" cy="187.2" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M172.6 185.3 L176.4 189.2 M176.4 185.3 L172.6 189.2" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="129.0" cy="332.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="129.0" cy="332.5" r="1.5" fill="#dcfce7"/>
+<circle cx="174.5" cy="332.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="174.5" cy="332.5" r="1.5" fill="#dcfce7"/>
+<circle cx="129.0" cy="95.0" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="129.0" cy="95.0" r="1.5" fill="#dcfce7"/>
+<circle cx="174.5" cy="95.0" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="174.5" cy="95.0" r="1.5" fill="#dcfce7"/>
+<path d="M110.0 95.0 L104.0 95.0 L99.0 95.0" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="97.3" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">959</text>
+<path d="M110.0 332.5 L104.0 332.5 L99.0 332.5" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="334.8" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">9</text>
+<line x1="129.0" y1="44.8" x2="129.0" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="129.0" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">68</text>
+<line x1="174.5" y1="44.8" x2="174.5" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="174.5" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">250</text>
+<text x="150.0" y="380" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f2937">TAK Ø5→Ø7: 4× • NIE ślepe Ø5: 4× • Ø3: 8×</text>
 </svg></div>
           </div>
         </div>
         <div class="hm-card hm-card-wide">
-          <div class="hm-title"><span><code>WSB-2</code> (1154 × 300 mm) — OBIE STRONY</span><span class="hm-pill hm-pill-ok">9× Ø5→Ø7 • 5× NIE</span></div>
-          <div class="hm-sub">Wszystkie 9 fazowników robisz <strong>od zewnątrz (od ścianki)</strong> — wpuścić łby <strong>~0,5 mm poniżej lica</strong> (zostaje tylko 2 mm luzu do ścianki!). Na wewnętrznym licu od WS są wyłącznie ślepe otwory pod podpórki.</div>
+          <div class="hm-head-row">
+            <svg viewBox="0 0 64 54" width="64" height="54" class="hm-loc-svg" aria-label="Położenie w kuchni"><rect x="1" y="1" width="62" height="52" rx="4" fill="#faf7f0" stroke="#d4cfc4" stroke-width="1"/><rect x="3" y="8" width="2" height="40" fill="#cbd5e1"/><polygon points="5,38 12,38 10,43 5,43" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="12" y="38" width="28" height="3.2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="41.5" y="10" width="10" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="51" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="13.2" height="2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="22" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="30" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="6.5" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="59.4" y="10" width="2.2" height="29" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/><rect x="53.2" y="10" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="15.5" width="8.4" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="37.2" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><text x="20" y="34" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">P1+P3</text><text x="46.5" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">SO</text><text x="57" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">WS</text></svg>
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>WSB-2</code> (1154 × 300 mm) — OBIE STRONY (skala 1:1 = 0.25 px/mm)</span><span class="hm-pill hm-pill-ok">9× Ø5→Ø7 • 4× ślepe + 1× ⊕ U 140</span></div>
+              <div class="hm-sub">Wszystkie 9 fazowników robisz <strong>od zewnątrz (od ścianki +X)</strong> — wpuścić łby <strong>~0,5 mm poniżej lica</strong> (zostaje tylko 2 mm luzu do ścianki!). Na wewnętrznym licu od <code>WS</code> są wyłącznie ślepe otwory pod podpórki.</div>
+            </div>
+          </div>
+          <div class="hm-howto"><strong>Jak rozpoznać i jak położyć na stole:</strong> <code>WSB-2</code> (<strong>300 mm</strong> — o 4 mm węższa od <code>SOB-1/2</code>!) ma wycięcie <strong><code>U 140 / R70</code></strong> od tyłu + <strong>9×</strong> przelotowe + <strong><code>0× Ø3</code></strong>. Połóż stroną z <code>4×</code> ślepymi <code>Ø5×10</code> (<code>WSP</code>) <strong>do stołu</strong> i okleiną po lewej — łby wpuścić <code>-0,5 mm</code>!</div>
           <div class="hm-subgrid">
-            <div><div class="hm-face-lbl">Strona od ścianki (+X) — fazownik dla 9× zielonych</div><svg viewBox="0 0 260 220" class="hm-svg">
-<rect x="82.5" y="26.0" width="94.9" height="166.0" rx="2" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
-<path d="M177.5 30.5 H146.8 A22.2 10.1 0 0 0 146.8 50.6 H177.5 Z" fill="#fee2e2" fill-opacity="0.65" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="130.0" y="59.1" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">U 140</text>
-<text x="130.0" y="18.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">GÓRA (WSW)</text>
-<text x="130.0" y="208.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">DÓŁ</text>
-<text x="71.5" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(-90 71.5 109.0)">PRZÓD (OKLEINA)</text>
-<text x="188.5" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(90 188.5 109.0)">TYŁ</text>
-<circle cx="146.8" cy="40.5" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M144.2 37.9 L149.4 43.1 M149.4 37.9 L144.2 43.1" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="174.6" cy="184.8" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="174.6" cy="184.8" r="2.3" fill="#dcfce7"/>
-<circle cx="174.6" cy="134.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="174.6" cy="134.3" r="2.3" fill="#dcfce7"/>
-<circle cx="174.6" cy="83.7" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="174.6" cy="83.7" r="2.3" fill="#dcfce7"/>
-<circle cx="156.0" cy="190.7" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="156.0" cy="190.7" r="2.3" fill="#dcfce7"/>
-<circle cx="98.4" cy="190.7" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="98.4" cy="190.7" r="2.3" fill="#dcfce7"/>
-<circle cx="109.4" cy="27.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="109.4" cy="27.3" r="2.3" fill="#dcfce7"/>
-<circle cx="93.6" cy="27.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="93.6" cy="27.3" r="2.3" fill="#dcfce7"/>
-<circle cx="156.0" cy="54.1" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="156.0" cy="54.1" r="2.3" fill="#dcfce7"/>
-<circle cx="98.4" cy="54.1" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="98.4" cy="54.1" r="2.3" fill="#dcfce7"/>
-<text x="130.0" y="218" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1f2937">TAK Ø5→Ø7: 9× • NIE Ø5 ślepe: 1×</text>
+            <div><div class="hm-face-lbl">Strona od ścianki (+X) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (9×)</div><svg viewBox="0 0 300 395" class="hm-svg" data-scale="0.2500">
+<rect x="112.5" y="46.2" width="75.0" height="288.5" data-board="WSB-2" data-mm-w="300" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M120.0 48.2 C122.2 141.5 117.8 236.7 120.0 332.8"/>
+<path d="M135.0 48.2 C137.2 141.5 132.8 236.7 135.0 332.8"/>
+<path d="M150.0 48.2 C152.2 141.5 147.8 236.7 150.0 332.8"/>
+<path d="M165.0 48.2 C167.2 141.5 162.8 236.7 165.0 332.8"/>
+<path d="M180.0 48.2 C182.2 141.5 177.8 236.7 180.0 332.8"/>
+</g>
+<text x="150.0" y="328.8" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7c5326" opacity="0.85">SŁOJE ↕</text>
+<path d="M187.5 54.0 H163.2 A17.50 17.50 0 0 0 163.2 89.0 H187.5 Z" fill="#fee2e2" fill-opacity="0.68" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="150.0" y="97.5" text-anchor="middle" font-size="6.4" font-weight="800" fill="#991b1b">U 140</text>
+<line x1="112.5" y1="46.2" x2="112.5" y2="334.8" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<text x="150.0" y="32.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">GÓRA (WSW)</text>
+<text x="150.0" y="356.8" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">DÓŁ</text>
+<text x="65.5" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(-90 65.5 190.5)">PRZÓD (OKLEINA)</text>
+<text x="234.5" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(90 234.5 190.5)">TYŁ</text>
+<line x1="112.5" y1="346.2" x2="187.5" y2="346.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="112.5" y1="343.1" x2="112.5" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<line x1="187.5" y1="343.1" x2="187.5" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<text x="150.0" y="342.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">300 mm</text>
+<line x1="221.5" y1="46.2" x2="221.5" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.3" y1="46.2" x2="224.7" y2="46.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.3" y1="334.8" x2="224.7" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<text x="225.7" y="190.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 225.7 190.5)">1154 mm</text>
+<circle cx="163.2" cy="71.5" r="4.6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/>
+<path d="M157.1 71.5 H169.4 M163.2 65.3 V77.7" stroke="#0369a1" stroke-width="1.3"/>
+<circle cx="185.2" cy="322.2" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="185.2" cy="322.2" r="1.5" fill="#dcfce7"/>
+<circle cx="185.2" cy="234.4" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="185.2" cy="234.4" r="1.5" fill="#dcfce7"/>
+<circle cx="185.2" cy="146.6" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="185.2" cy="146.6" r="1.5" fill="#dcfce7"/>
+<circle cx="170.5" cy="332.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="170.5" cy="332.5" r="1.5" fill="#dcfce7"/>
+<circle cx="125.0" cy="332.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="125.0" cy="332.5" r="1.5" fill="#dcfce7"/>
+<circle cx="133.8" cy="48.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="133.8" cy="48.5" r="1.5" fill="#dcfce7"/>
+<circle cx="121.2" cy="48.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="121.2" cy="48.5" r="1.5" fill="#dcfce7"/>
+<circle cx="170.5" cy="95.0" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="170.5" cy="95.0" r="1.5" fill="#dcfce7"/>
+<circle cx="125.0" cy="95.0" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="125.0" cy="95.0" r="1.5" fill="#dcfce7"/>
+<path d="M110.5 48.5 L104.5 48.5 L99.5 50.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.5" y="52.5" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">1145</text>
+<path d="M110.5 95.0 L104.5 95.0 L99.5 95.0" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.5" y="97.3" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">959</text>
+<path d="M110.5 146.6 L104.5 146.6 L99.5 146.6" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.5" y="148.9" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">752,7</text>
+<path d="M110.5 234.4 L104.5 234.4 L99.5 234.4" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.5" y="236.7" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">401,3</text>
+<path d="M110.5 322.2 L104.5 322.2 L99.5 319.8" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.5" y="322.1" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">50</text>
+<path d="M110.5 332.5 L104.5 332.5 L99.5 332.8" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.5" y="335.1" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">9</text>
+<line x1="121.2" y1="44.8" x2="121.2" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="121.2" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">265</text>
+<line x1="125.0" y1="44.8" x2="141.2" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="141.2" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">250</text>
+<line x1="133.8" y1="44.8" x2="161.2" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="161.2" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">215</text>
+<line x1="170.5" y1="44.8" x2="181.2" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="181.2" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">68</text>
+<line x1="185.2" y1="44.8" x2="201.2" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="201.2" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">9</text>
+<text x="150.0" y="380" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f2937">TAK Ø5→Ø7: 9× • ⊕ środek: 1×</text>
+<text x="150.0" y="391" text-anchor="middle" font-size="6.8" font-weight="700" fill="#b91c1c">Łby konfirmatów wpuścić -0,5 mm!</text>
 </svg></div>
-            <div><div class="hm-face-lbl">Strona od wnętrza WS (-X) — TYLKO NIE!</div><svg viewBox="0 0 260 220" class="hm-svg">
-<rect x="82.5" y="26.0" width="94.9" height="166.0" rx="2" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
-<path d="M82.5 30.5 H113.2 A22.2 10.1 0 0 1 113.2 50.6 H82.5 Z" fill="#fee2e2" fill-opacity="0.65" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="130.0" y="59.1" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">U 140</text>
-<text x="130.0" y="18.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">GÓRA (WSW)</text>
-<text x="130.0" y="208.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">DÓŁ</text>
-<text x="71.5" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(-90 71.5 109.0)">TYŁ</text>
-<text x="188.5" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(90 188.5 109.0)">PRZÓD (OKLEINA)</text>
-<circle cx="98.4" cy="146.9" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M95.8 144.3 L101.0 149.5 M101.0 144.3 L95.8 149.5" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="161.6" cy="146.9" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M159.0 144.3 L164.2 149.5 M164.2 144.3 L159.0 149.5" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="98.4" cy="101.3" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M95.8 98.7 L101.0 103.9 M101.0 98.7 L95.8 103.9" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="161.6" cy="101.3" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M159.0 98.7 L164.2 103.9 M164.2 98.7 L159.0 103.9" stroke="#b91c1c" stroke-width="1.3"/>
-<text x="130.0" y="218" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1f2937">NIE Ø5 ślepe: 4×</text>
+            <div><div class="hm-face-lbl">Strona od wnętrza WS (-X) — Tylko ślepe / orientacyjne — NIE wiercić Ø7!</div><svg viewBox="0 0 300 395" class="hm-svg" data-scale="0.2500">
+<rect x="112.5" y="46.2" width="75.0" height="288.5" data-board="WSB-2" data-mm-w="300" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M120.0 48.2 C122.2 141.5 117.8 236.7 120.0 332.8"/>
+<path d="M135.0 48.2 C137.2 141.5 132.8 236.7 135.0 332.8"/>
+<path d="M150.0 48.2 C152.2 141.5 147.8 236.7 150.0 332.8"/>
+<path d="M165.0 48.2 C167.2 141.5 162.8 236.7 165.0 332.8"/>
+<path d="M180.0 48.2 C182.2 141.5 177.8 236.7 180.0 332.8"/>
+</g>
+<text x="150.0" y="328.8" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7c5326" opacity="0.85">SŁOJE ↕</text>
+<path d="M112.5 54.0 H136.8 A17.50 17.50 0 0 1 136.8 89.0 H112.5 Z" fill="#fee2e2" fill-opacity="0.68" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="150.0" y="97.5" text-anchor="middle" font-size="6.4" font-weight="800" fill="#991b1b">U 140</text>
+<line x1="187.5" y1="46.2" x2="187.5" y2="334.8" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<text x="150.0" y="32.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">GÓRA (WSW)</text>
+<text x="150.0" y="356.8" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">DÓŁ</text>
+<text x="65.5" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(-90 65.5 190.5)">TYŁ</text>
+<text x="234.5" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(90 234.5 190.5)">PRZÓD (OKLEINA)</text>
+<line x1="112.5" y1="346.2" x2="187.5" y2="346.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="112.5" y1="343.1" x2="112.5" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<line x1="187.5" y1="343.1" x2="187.5" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<text x="150.0" y="342.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">300 mm</text>
+<line x1="221.5" y1="46.2" x2="221.5" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.3" y1="46.2" x2="224.7" y2="46.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.3" y1="334.8" x2="224.7" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<text x="225.7" y="190.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 225.7 190.5)">1154 mm</text>
+<circle cx="125.0" cy="256.3" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M123.1 254.4 L126.9 258.2 M126.9 254.4 L123.1 258.2" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="175.0" cy="256.3" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M173.1 254.4 L176.9 258.2 M176.9 254.4 L173.1 258.2" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="125.0" cy="177.2" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M123.1 175.3 L126.9 179.1 M126.9 175.3 L123.1 179.1" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="175.0" cy="177.2" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M173.1 175.3 L176.9 179.1 M176.9 175.3 L173.1 179.1" stroke="#b91c1c" stroke-width="1.05"/>
+<path d="M110.5 177.2 L104.5 177.2 L99.5 177.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.5" y="179.5" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">630,3</text>
+<path d="M110.5 256.3 L104.5 256.3 L99.5 256.3" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.5" y="258.6" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">313,7</text>
+<line x1="125.0" y1="44.8" x2="125.0" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="125.0" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">50</text>
+<line x1="175.0" y1="44.8" x2="175.0" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="175.0" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">250</text>
+<text x="150.0" y="380" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f2937">NIE ślepe Ø5: 4×</text>
 </svg></div>
           </div>
         </div>
         <div class="hm-card">
-          <div class="hm-title"><span><code>SOT</code> (1154 × 516 mm)</span><span class="hm-pill hm-pill-ok">3× Ø5→Ø7 • 1× NIE</span></div>
-          <div class="hm-sub">Fazownik <strong>od zewnątrz (od ściany głównej)</strong> dla 3 otworów przy samej górnej krawędzi (<code>SOW</code>). Otworu <code>Ø5×5</code> (<code>Ø25</code>) nie poszerzać na <code>Ø7</code>.</div>
-          <svg viewBox="0 0 260 220" class="hm-svg">
-<rect x="48.4" y="26.0" width="163.3" height="166.0" rx="2" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
-<circle cx="68.0" cy="95.8" r="8.5" fill="#fee2e2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="68.0" y="84.8" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">Ø25</text>
-<text x="130.0" y="18.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">GÓRA (SOW)</text>
-<text x="130.0" y="208.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">DÓŁ</text>
-<text x="37.4" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(-90 37.4 109.0)">PRAWA (SOB-2)</text>
-<text x="222.6" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(90 222.6 109.0)">LEWA (SOB-1)</text>
-<circle cx="195.8" cy="27.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="195.8" cy="27.3" r="2.3" fill="#dcfce7"/>
-<circle cx="130.0" cy="27.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="130.0" cy="27.3" r="2.3" fill="#dcfce7"/>
-<circle cx="64.2" cy="27.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="64.2" cy="27.3" r="2.3" fill="#dcfce7"/>
-<text x="130.0" y="218" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1f2937">TAK Ø5→Ø7: 3×</text>
+          <div class="hm-head-row">
+            <svg viewBox="0 0 64 54" width="64" height="54" class="hm-loc-svg" aria-label="Położenie w kuchni"><rect x="1" y="1" width="62" height="52" rx="4" fill="#faf7f0" stroke="#d4cfc4" stroke-width="1"/><rect x="3" y="8" width="2" height="40" fill="#cbd5e1"/><polygon points="5,38 12,38 10,43 5,43" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="12" y="38" width="28" height="3.2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="41.5" y="10" width="10" height="29" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/><rect x="40" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="51" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="13.2" height="2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="22" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="30" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="6.5" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="59.4" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="15.5" width="8.4" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="37.2" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><text x="20" y="34" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">P1+P3</text><text x="46.5" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">SO</text><text x="57" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">WS</text></svg>
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>SOT</code> (1154 × 516 mm)</span><span class="hm-pill hm-pill-ok">3× Ø5→Ø7 • 1× ⊕ Ø25</span></div>
+              <div class="hm-sub">Skala 1:1 (0.25 px/mm). Otworu <code>Ø5×5</code> (<code>Ø25</code>) nie poszerzać na <code>Ø7</code>! Przerywane <code>Ø15</code> to gniazda Minifix od spodu.</div>
+            </div>
+          </div>
+          <div class="hm-howto"><strong>Jak rozpoznać i jak położyć na stole:</strong> <code>SOT</code> (<code>1154×516</code>, <strong>BEZ okleiny</strong>): od środka ma <strong><code>3×</code> duże gniazda <code>Ø15×14</code> Minifix</strong> → połóż dużymi gniazdami <strong><code>Ø15</code> DO STOŁU</strong>! Wtedy u góry masz dokładnie <code>3× Ø5→Ø7</code> przy górnej krawędzi (<code>SOW</code>).</div>
+          <div class="hm-face-lbl">Strona od ściany (-Z) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (3×)</div>
+          <svg viewBox="0 0 300 395" class="hm-svg" data-scale="0.2500">
+<rect x="85.5" y="46.2" width="129.0" height="288.5" data-board="SOT" data-mm-w="516" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M98.4 48.2 C100.6 141.5 96.2 236.7 98.4 332.8"/>
+<path d="M124.2 48.2 C126.4 141.5 122.0 236.7 124.2 332.8"/>
+<path d="M150.0 48.2 C152.2 141.5 147.8 236.7 150.0 332.8"/>
+<path d="M175.8 48.2 C178.0 141.5 173.6 236.7 175.8 332.8"/>
+<path d="M201.6 48.2 C203.8 141.5 199.4 236.7 201.6 332.8"/>
+</g>
+<text x="150.0" y="328.8" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7c5326" opacity="0.85">SŁOJE ↕</text>
+<circle cx="101.0" cy="167.5" r="3.12" data-mm-r="12.5" fill="#fee2e2" fill-opacity="0.78" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="2.5,1.5"/><text x="101.0" y="160.9" text-anchor="middle" font-size="6.4" font-weight="800" fill="#991b1b">Ø25</text>
+<text x="150.0" y="22.2" text-anchor="middle" font-size="6.8" font-weight="900" fill="#64748b">BEZ OKLEINY — 4 KRAWĘDZIE SUROWE</text>
+<text x="150.0" y="32.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">GÓRA (SOW)</text>
+<text x="150.0" y="356.8" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">DÓŁ</text>
+<text x="38.5" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(-90 38.5 190.5)">PRAWA (SOB-2)</text>
+<text x="261.5" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(90 261.5 190.5)">LEWA (SOB-1)</text>
+<line x1="85.5" y1="346.2" x2="214.5" y2="346.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="85.5" y1="343.1" x2="85.5" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<line x1="214.5" y1="343.1" x2="214.5" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<text x="150.0" y="342.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">516 mm</text>
+<line x1="248.5" y1="46.2" x2="248.5" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="245.3" y1="46.2" x2="251.7" y2="46.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="245.3" y1="334.8" x2="251.7" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<text x="252.7" y="190.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 252.7 190.5)">1154 mm</text>
+<line x1="85.5" y1="322.2" x2="94.2" y2="322.2" stroke="#15803d" stroke-width="1.5"/>
+<line x1="85.5" y1="234.4" x2="94.2" y2="234.4" stroke="#15803d" stroke-width="1.5"/>
+<line x1="85.5" y1="146.6" x2="94.2" y2="146.6" stroke="#15803d" stroke-width="1.5"/>
+<line x1="85.5" y1="58.7" x2="94.2" y2="58.7" stroke="#15803d" stroke-width="1.5"/>
+<line x1="214.5" y1="317.5" x2="206.2" y2="317.5" stroke="#0f766e" stroke-width="2.6"/>
+<line x1="214.5" y1="202.5" x2="206.2" y2="202.5" stroke="#0f766e" stroke-width="2.6"/>
+<line x1="214.5" y1="60.0" x2="206.2" y2="60.0" stroke="#0f766e" stroke-width="2.6"/>
+<line x1="214.5" y1="255.0" x2="209.0" y2="255.0" stroke="#0f766e" stroke-width="2.6"/>
+<line x1="214.5" y1="125.0" x2="209.0" y2="125.0" stroke="#0f766e" stroke-width="2.6"/>
+<circle cx="208.5" cy="317.5" r="3.20" fill="#f1f5f9" fill-opacity="0.7" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2.5,1.8"/>
+<text x="204.5" y="319.5" text-anchor="end" font-size="5.9" font-weight="800" fill="#475569" stroke="#f3ebd8" stroke-width="2.2" paint-order="stroke">Ø15</text>
+<circle cx="208.5" cy="202.5" r="3.20" fill="#f1f5f9" fill-opacity="0.7" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2.5,1.8"/>
+<text x="204.5" y="204.5" text-anchor="end" font-size="5.9" font-weight="800" fill="#475569" stroke="#f3ebd8" stroke-width="2.2" paint-order="stroke">Ø15</text>
+<circle cx="208.5" cy="60.0" r="3.20" fill="#f1f5f9" fill-opacity="0.7" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2.5,1.8"/>
+<text x="204.5" y="62.0" text-anchor="end" font-size="5.9" font-weight="800" fill="#475569" stroke="#f3ebd8" stroke-width="2.2" paint-order="stroke">Ø15</text>
+<circle cx="202.0" cy="48.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="202.0" cy="48.5" r="1.5" fill="#dcfce7"/>
+<circle cx="150.0" cy="48.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="150.0" cy="48.5" r="1.5" fill="#dcfce7"/>
+<circle cx="98.0" cy="48.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="98.0" cy="48.5" r="1.5" fill="#dcfce7"/>
+<path d="M83.5 48.5 L77.5 48.5 L72.5 50.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="70.5" y="52.5" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">1145</text>
+<line x1="98.0" y1="44.8" x2="98.0" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="98.0" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">466</text>
+<line x1="150.0" y1="44.8" x2="150.0" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="150.0" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">258</text>
+<line x1="202.0" y1="44.8" x2="202.0" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="202.0" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">50</text>
+<text x="150.0" y="380" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f2937">TAK Ø5→Ø7: 3×</text>
+<text x="150.0" y="391" text-anchor="middle" font-size="6.8" font-weight="700" fill="#b91c1c">3× Ø15×14 OD SPODU (DO STOŁU!)</text>
 </svg>
         </div>
         <div class="hm-card">
-          <div class="hm-title"><span><code>WST</code> (1154 × 256 mm)</span><span class="hm-pill hm-pill-ok">6× Ø5→Ø7</span></div>
-          <div class="hm-sub">Fazownik <strong>od zewnątrz (od ściany głównej)</strong>: 2× góra (<code>WSW</code>), 2× pod skrzynką (<code>WSS</code>, 195 mm od góry) i 2× dół (<code>WSD</code>).</div>
-          <svg viewBox="0 0 260 220" class="hm-svg">
-<rect x="89.5" y="26.0" width="81.0" height="166.0" rx="2" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
-<rect x="89.5" y="30.5" width="31.6" height="20.1" fill="#fee2e2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="105.3" y="42.8" text-anchor="middle" font-size="6.5" font-weight="800" fill="#991b1b">100×140</text>
-<text x="130.0" y="18.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">GÓRA (WSW)</text>
-<text x="130.0" y="208.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">DÓŁ</text>
-<text x="78.5" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(-90 78.5 109.0)">PRAWA (WSB-2)</text>
-<text x="181.5" y="109.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(90 181.5 109.0)">LEWA (SOB-2)</text>
-<circle cx="154.7" cy="190.7" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="154.7" cy="190.7" r="2.3" fill="#dcfce7"/>
-<circle cx="105.3" cy="190.7" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="105.3" cy="190.7" r="2.3" fill="#dcfce7"/>
-<circle cx="154.7" cy="27.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="154.7" cy="27.3" r="2.3" fill="#dcfce7"/>
-<circle cx="105.3" cy="27.3" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="105.3" cy="27.3" r="2.3" fill="#dcfce7"/>
-<circle cx="154.7" cy="54.1" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="154.7" cy="54.1" r="2.3" fill="#dcfce7"/>
-<circle cx="105.3" cy="54.1" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
-<circle cx="105.3" cy="54.1" r="2.3" fill="#dcfce7"/>
-<text x="130.0" y="218" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1f2937">TAK Ø5→Ø7: 6×</text>
+          <div class="hm-head-row">
+            <svg viewBox="0 0 64 54" width="64" height="54" class="hm-loc-svg" aria-label="Położenie w kuchni"><rect x="1" y="1" width="62" height="52" rx="4" fill="#faf7f0" stroke="#d4cfc4" stroke-width="1"/><rect x="3" y="8" width="2" height="40" fill="#cbd5e1"/><polygon points="5,38 12,38 10,43 5,43" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="12" y="38" width="28" height="3.2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="41.5" y="10" width="10" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="51" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="13.2" height="2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="22" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="30" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="6.5" height="29" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/><rect x="59.4" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="15.5" width="8.4" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="37.2" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><text x="20" y="34" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">P1+P3</text><text x="46.5" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">SO</text><text x="57" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">WS</text></svg>
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>WST</code> (1154 × 256 mm)</span><span class="hm-pill hm-pill-ok">6× Ø5→Ø7</span></div>
+              <div class="hm-sub">Skala 1:1 (0.25 px/mm). 2× góra (<code>WSW</code>), 2× pod skrzynką (<code>WSS</code>, 195 mm od góry) i 2× dół (<code>WSD</code>).</div>
+            </div>
+          </div>
+          <div class="hm-howto"><strong>Jak rozpoznać i jak położyć na stole:</strong> <code>WST</code> (<code>1154×256</code>, <strong>BEZ okleiny</strong>, najwęższa z płyt <code>1154 mm</code>) ma wycięcie <strong><code>100×140</code></strong>. Połóż tak, aby wycięcie <code>100×140</code> było po <strong>LEWEJ u góry</strong> (strona <code>WSB-2</code>, widok <code>-Z</code> od ściany głównej) → u góry masz wszystkie <code>6× Ø5→Ø7</code>.</div>
+          <div class="hm-face-lbl">Strona od ściany (-Z) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (6×)</div>
+          <svg viewBox="0 0 300 395" class="hm-svg" data-scale="0.2500">
+<rect x="118.0" y="46.2" width="64.0" height="288.5" data-board="WST" data-mm-w="256" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M124.4 48.2 C126.6 141.5 122.2 236.7 124.4 332.8"/>
+<path d="M137.2 48.2 C139.4 141.5 135.0 236.7 137.2 332.8"/>
+<path d="M150.0 48.2 C152.2 141.5 147.8 236.7 150.0 332.8"/>
+<path d="M162.8 48.2 C165.0 141.5 160.6 236.7 162.8 332.8"/>
+<path d="M175.6 48.2 C177.8 141.5 173.4 236.7 175.6 332.8"/>
+</g>
+<text x="150.0" y="328.8" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7c5326" opacity="0.85">SŁOJE ↕</text>
+<rect x="118.0" y="54.0" width="25.0" height="35.0" fill="#fee2e2" fill-opacity="0.74" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="146.5" y="73.5" text-anchor="start" font-size="6.0" font-weight="800" fill="#991b1b" stroke="#f3ebd8" stroke-width="2.0" paint-order="stroke">100×140</text>
+<text x="150.0" y="22.2" text-anchor="middle" font-size="6.8" font-weight="900" fill="#64748b">BEZ OKLEINY — 4 KRAWĘDZIE SUROWE</text>
+<text x="150.0" y="32.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">GÓRA (WSW)</text>
+<text x="150.0" y="356.8" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">DÓŁ</text>
+<text x="71.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(-90 71.0 190.5)">PRAWA (WSB-2)</text>
+<text x="229.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(90 229.0 190.5)">LEWA (SOB-2)</text>
+<line x1="118.0" y1="346.2" x2="182.0" y2="346.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="118.0" y1="343.1" x2="118.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<line x1="182.0" y1="343.1" x2="182.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<text x="150.0" y="342.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">256 mm</text>
+<line x1="216.0" y1="46.2" x2="216.0" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="212.8" y1="46.2" x2="219.2" y2="46.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="212.8" y1="334.8" x2="219.2" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<text x="220.2" y="190.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 220.2 190.5)">1154 mm</text>
+<line x1="118.0" y1="322.2" x2="126.8" y2="322.2" stroke="#15803d" stroke-width="1.5"/>
+<line x1="118.0" y1="234.4" x2="126.8" y2="234.4" stroke="#15803d" stroke-width="1.5"/>
+<line x1="118.0" y1="146.6" x2="126.8" y2="146.6" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="169.5" cy="332.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="169.5" cy="332.5" r="1.5" fill="#dcfce7"/>
+<circle cx="130.5" cy="332.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="130.5" cy="332.5" r="1.5" fill="#dcfce7"/>
+<circle cx="169.5" cy="48.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="169.5" cy="48.5" r="1.5" fill="#dcfce7"/>
+<circle cx="130.5" cy="48.5" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="130.5" cy="48.5" r="1.5" fill="#dcfce7"/>
+<circle cx="169.5" cy="95.0" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="169.5" cy="95.0" r="1.5" fill="#dcfce7"/>
+<circle cx="130.5" cy="95.0" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+<circle cx="130.5" cy="95.0" r="1.5" fill="#dcfce7"/>
+<path d="M116.0 48.5 L110.0 48.5 L105.0 50.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="103.0" y="52.5" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">1145</text>
+<path d="M116.0 95.0 L110.0 95.0 L105.0 95.0" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="103.0" y="97.3" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">959</text>
+<path d="M116.0 332.5 L110.0 332.5 L105.0 332.5" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="103.0" y="334.8" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">9</text>
+<line x1="130.5" y1="44.8" x2="130.5" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="130.5" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">206</text>
+<line x1="169.5" y1="44.8" x2="169.5" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="169.5" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">50</text>
+<text x="150.0" y="380" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f2937">TAK Ø5→Ø7: 6×</text>
 </svg>
         </div>
         <div class="hm-card hm-card-wide hm-card-stop">
-          <div class="hm-title"><span><code>SOB-1</code> (1154 × 304 mm) — WIDOCZNY BOK</span><span class="hm-pill hm-pill-no">0× Ø7 — NIC NIE POSZERZAĆ!</span></div>
-          <div class="hm-sub">Wszystkie 8 otworów <code>Ø5</code> od wnętrza <code>SO</code> są <strong>ślepe</strong> (<code>4× Ø5×10</code> podpórki <code>SOD/SOP</code> + <code>4× Ø5×11</code> krótkie trzpienie <code>Minifix B24</code>). Zewnętrzne lico jest gładkie!</div>
-          <svg viewBox="0 0 420 205" class="hm-svg">
-<rect x="166.2" y="26.0" width="87.5" height="151.0" rx="2" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
-<text x="210.0" y="18.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">GÓRA</text>
-<text x="210.0" y="193.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">DÓŁ</text>
-<text x="155.2" y="101.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(-90 155.2 101.5)">PRZÓD (OKLEINA)</text>
-<text x="264.8" y="101.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(90 264.8 101.5)">TYŁ</text>
-<circle cx="181.8" cy="166.4" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="233.6" cy="166.4" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-<circle cx="232.2" cy="141.4" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M229.6 138.8 L234.8 144.0 M234.8 138.8 L229.6 144.0" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="181.8" cy="141.4" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M179.2 138.8 L184.4 144.0 M184.4 138.8 L179.2 144.0" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="232.2" cy="99.8" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M229.6 97.2 L234.8 102.4 M234.8 97.2 L229.6 102.4" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="181.8" cy="99.8" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M179.2 97.2 L184.4 102.4 M184.4 97.2 L179.2 102.4" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="251.2" cy="168.0" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M248.6 165.4 L253.8 170.6 M253.8 165.4 L248.6 170.6" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="251.2" cy="107.8" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M248.6 105.2 L253.8 110.4 M253.8 105.2 L248.6 110.4" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="251.2" cy="33.2" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M248.6 30.6 L253.8 35.8 M253.8 30.6 L248.6 35.8" stroke="#b91c1c" stroke-width="1.3"/>
-<circle cx="208.0" cy="27.2" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-<path d="M205.4 24.6 L210.6 29.8 M210.6 24.6 L205.4 29.8" stroke="#b91c1c" stroke-width="1.3"/>
-<text x="210.0" y="203" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1f2937">NIE Ø5 ślepe: 8× • Ø3 piloty: 2×</text>
-</svg>
+          <div class="hm-head-row">
+            <svg viewBox="0 0 64 54" width="64" height="54" class="hm-loc-svg" aria-label="Położenie w kuchni"><rect x="1" y="1" width="62" height="52" rx="4" fill="#faf7f0" stroke="#d4cfc4" stroke-width="1"/><rect x="3" y="8" width="2" height="40" fill="#cbd5e1"/><polygon points="5,38 12,38 10,43 5,43" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="12" y="38" width="28" height="3.2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="41.5" y="10" width="10" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="2.2" height="29" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/><rect x="51" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="40" y="10" width="13.2" height="2" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="22" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="42.2" y="30" width="8.8" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="6.5" height="29" fill="#efeae0" stroke="#57534e" stroke-width="0.8"/><rect x="59.4" y="10" width="2.2" height="29" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="10" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="15.5" width="8.4" height="1.6" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><rect x="53.2" y="37.2" width="8.4" height="1.8" fill="#e5e0d5" stroke="#57534e" stroke-width="0.8"/><text x="20" y="34" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">P1+P3</text><text x="46.5" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">SO</text><text x="57" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">WS</text></svg>
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>SOB-1</code> (1154 × 304 mm) — WIDOCZNY BOK (skala 1:1 = 0.25 px/mm)</span><span class="hm-pill hm-pill-no">0× Ø7 — NIC NIE POSZERZAĆ!</span></div>
+              <div class="hm-sub">Wszystkie 8 otworów <code>Ø5</code> od wnętrza <code>SO</code> są <strong>ślepe</strong> (<code>4× Ø5×10</code> podpórki <code>SOD/SOP</code> + <code>4× Ø5×11</code> krótkie trzpienie <code>Minifix B24</code>), plus <strong><code>4×</code> grube <code>Ø8×10</code></strong> pod kołki i <code>2× Ø3×5</code> okap. Zewnętrzne lico jest gładkie!</div>
+            </div>
+          </div>
+          <div class="hm-howto"><strong>Jak rozpoznać i jak położyć na stole:</strong> <code>SOB-1</code> (<strong>304 mm</strong>) = <strong><code>0×</code> przelotowych</strong>, <strong>gładkie zewnętrzne lico</strong>, od środka <strong><code>4×</code> grube <code>Ø8×10</code></strong> pod kołki (<code>u=1145: 60 i 260 mm</code> od tyłu; <code>u=319, 839: 9 mm</code>) + <code>4× Ø5×11</code> (<code>B24</code>) + <code>4× Ø5×10</code> (<code>SOD/SOP</code>) + <code>2× Ø3×5</code> (okap). Odłóż na bok — NIE wiercić <code>Ø7</code>!</div>
+          <div class="hm-subgrid">
+            <div><div class="hm-face-lbl">Strona od wnętrza SO (+X) — Tylko ślepe / orientacyjne — NIE wiercić Ø7!</div><svg viewBox="0 0 300 395" class="hm-svg" data-scale="0.2500">
+<rect x="112.0" y="46.2" width="76.0" height="288.5" data-board="SOB-1" data-mm-w="304" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M119.6 48.2 C121.8 141.5 117.4 236.7 119.6 332.8"/>
+<path d="M134.8 48.2 C137.0 141.5 132.6 236.7 134.8 332.8"/>
+<path d="M150.0 48.2 C152.2 141.5 147.8 236.7 150.0 332.8"/>
+<path d="M165.2 48.2 C167.4 141.5 163.0 236.7 165.2 332.8"/>
+<path d="M180.4 48.2 C182.6 141.5 178.2 236.7 180.4 332.8"/>
+</g>
+<text x="150.0" y="328.8" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7c5326" opacity="0.85">SŁOJE ↕</text>
+<line x1="112.0" y1="46.2" x2="112.0" y2="334.8" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<text x="150.0" y="32.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">GÓRA (SOW)</text>
+<text x="150.0" y="356.8" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">DÓŁ</text>
+<text x="65.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(-90 65.0 190.5)">PRZÓD (OKLEINA)</text>
+<text x="235.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(90 235.0 190.5)">TYŁ</text>
+<line x1="112.0" y1="346.2" x2="188.0" y2="346.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="112.0" y1="343.1" x2="112.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<line x1="188.0" y1="343.1" x2="188.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<text x="150.0" y="342.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">304 mm</text>
+<line x1="222.0" y1="46.2" x2="222.0" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.8" y1="46.2" x2="225.2" y2="46.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.8" y1="334.8" x2="225.2" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<text x="226.2" y="190.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 226.2 190.5)">1154 mm</text>
+<circle cx="125.5" cy="314.5" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="170.5" cy="314.5" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>
+<circle cx="185.8" cy="255.0" r="3.9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>
+<circle cx="185.8" cy="125.0" r="3.9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>
+<circle cx="173.0" cy="48.5" r="3.9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>
+<text x="173.0" y="59.0" text-anchor="middle" font-size="6.0" font-weight="800" fill="#5b21b6" stroke="#f3ebd8" stroke-width="2.0" paint-order="stroke">60</text>
+<circle cx="123.0" cy="48.5" r="3.9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>
+<text x="123.0" y="59.0" text-anchor="middle" font-size="6.0" font-weight="800" fill="#5b21b6" stroke="#f3ebd8" stroke-width="2.0" paint-order="stroke">260</text>
+<circle cx="169.2" cy="266.8" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M167.3 264.9 L171.2 268.6 M171.2 264.9 L167.3 268.6" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="125.5" cy="266.8" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M123.6 264.9 L127.4 268.6 M127.4 264.9 L123.6 268.6" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="169.2" cy="187.2" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M167.3 185.3 L171.2 189.2 M171.2 185.3 L167.3 189.2" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="125.5" cy="187.2" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M123.6 185.3 L127.4 189.2 M127.4 185.3 L123.6 189.2" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="185.8" cy="317.5" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M183.8 315.6 L187.7 319.4 M187.7 315.6 L183.8 319.4" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="185.8" cy="202.5" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M183.8 200.6 L187.7 204.4 M187.7 200.6 L183.8 204.4" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="185.8" cy="60.0" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M183.8 58.1 L187.7 61.9 M187.7 58.1 L183.8 61.9" stroke="#b91c1c" stroke-width="1.05"/>
+<circle cx="148.2" cy="48.5" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M146.3 46.6 L150.2 50.4 M150.2 46.6 L146.3 50.4" stroke="#b91c1c" stroke-width="1.05"/>
+<path d="M110.0 48.5 L104.0 48.5 L99.0 50.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="52.5" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">1145</text>
+<path d="M110.0 60.0 L104.0 60.0 L99.0 63.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="65.5" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">1099</text>
+<path d="M110.0 187.2 L104.0 187.2 L99.0 187.2" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="189.6" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">590</text>
+<path d="M110.0 202.5 L104.0 202.5 L99.0 202.5" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="204.8" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">529</text>
+<path d="M110.0 266.8 L104.0 266.8 L99.0 266.8" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="269.1" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">272</text>
+<path d="M110.0 317.5 L104.0 317.5 L99.0 317.5" fill="none" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="97.0" y="319.8" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">69</text>
+<line x1="125.5" y1="44.8" x2="125.5" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="125.5" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">250</text>
+<line x1="148.2" y1="44.8" x2="148.2" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="148.2" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">159</text>
+<line x1="169.2" y1="44.8" x2="169.2" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="169.2" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">75</text>
+<line x1="185.8" y1="44.8" x2="189.2" y2="40.8" stroke="#94a3b8" stroke-width="0.7"/>
+<text x="189.2" y="39.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">9</text>
+<text x="150.0" y="380" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f2937">NIE ślepe Ø5: 8× • Ø8×10: 4× • Ø3: 2×</text>
+<text x="150.0" y="391" text-anchor="middle" font-size="6.8" font-weight="700" fill="#b91c1c">Kołki Ø8×10 (u=1145): 60 i 260 mm od tyłu — NIE Ø7!</text>
+</svg></div>
+            <div><div class="hm-face-lbl">Strona zewnętrzna (-X) — Gładkie lico — 0 otworów, NIE wiercić!</div><svg viewBox="0 0 300 395" class="hm-svg" data-scale="0.2500">
+<rect x="112.0" y="46.2" width="76.0" height="288.5" data-board="SOB-1" data-mm-w="304" data-mm-h="1154" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>
+<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">
+<path d="M119.6 48.2 C121.8 141.5 117.4 236.7 119.6 332.8"/>
+<path d="M134.8 48.2 C137.0 141.5 132.6 236.7 134.8 332.8"/>
+<path d="M150.0 48.2 C152.2 141.5 147.8 236.7 150.0 332.8"/>
+<path d="M165.2 48.2 C167.4 141.5 163.0 236.7 165.2 332.8"/>
+<path d="M180.4 48.2 C182.6 141.5 178.2 236.7 180.4 332.8"/>
+</g>
+<text x="150.0" y="328.8" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7c5326" opacity="0.85">SŁOJE ↕</text>
+<line x1="188.0" y1="46.2" x2="188.0" y2="334.8" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>
+<text x="150.0" y="32.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">GÓRA (SOW)</text>
+<text x="150.0" y="356.8" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">DÓŁ</text>
+<text x="65.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(-90 65.0 190.5)">TYŁ</text>
+<text x="235.0" y="190.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(90 235.0 190.5)">PRZÓD (OKLEINA)</text>
+<line x1="112.0" y1="346.2" x2="188.0" y2="346.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="112.0" y1="343.1" x2="112.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<line x1="188.0" y1="343.1" x2="188.0" y2="349.4" stroke="#334155" stroke-width="0.9"/>
+<text x="150.0" y="342.2" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">304 mm</text>
+<line x1="222.0" y1="46.2" x2="222.0" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.8" y1="46.2" x2="225.2" y2="46.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="218.8" y1="334.8" x2="225.2" y2="334.8" stroke="#334155" stroke-width="0.9"/>
+<text x="226.2" y="190.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#334155" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(90 226.2 190.5)">1154 mm</text>
+<text x="150.0" y="380" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f2937">Gładkie lico — 0 otworów</text>
+</svg></div>
+          </div>
         </div>
       </div>
     </section>

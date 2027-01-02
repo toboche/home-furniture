@@ -990,63 +990,6 @@ def kuchnia_lupka(step_idx):
     )
 
 
-def build_cutout_sheet_kuchnia():
-    """Rysunki ortograficzne 2D wycięć ręcznych kuchni (do sprawdzenia w Kroku 01)."""
-    return '''
-    <div class="ortho-grid">
-      <div class="ortho-card">
-        <div class="ortho-title">WSB-2 (1154 × 300) — WYCIĘCIE U NA RURĘ RU</div>
-        <svg viewBox="0 0 260 155" class="ortho-svg">
-          <path d="M24 20 H236 V132 H24 V88 H74 A22 22 0 0 0 74 44 H24 Z" fill="#f3efe6" stroke="#141413" stroke-width="1.8"/>
-          <path d="M24 44 H74 A22 22 0 0 1 74 88 H24" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,2"/>
-          <circle cx="74" cy="66" r="2.8" fill="#b91c1c"/>
-          <text x="104" y="69" font-size="9.5" font-weight="800" fill="#b91c1c">R70 (140)</text>
-          <text x="150" y="39" text-anchor="middle" font-size="9" font-weight="700">ŚRODEK: Z=97, Y=2564</text>
-          <text x="150" y="114" text-anchor="middle" font-size="9" fill="#166534" font-weight="700">OTWARTE OD TYŁU (Z=0)</text>
-          <text x="130" y="146" text-anchor="middle" font-size="8.6" fill="#4b5563">Już wycięte — sprawdź luz wokół rury Ø130</text>
-        </svg>
-      </div>
-      <div class="ortho-card">
-        <div class="ortho-title">WST (1154 × 256) — WYCIĘCIE 100 × 140</div>
-        <svg viewBox="0 0 260 155" class="ortho-svg">
-          <path d="M28 18 H232 V38 H160 V98 H232 V134 H28 Z" fill="#f3efe6" stroke="#141413" stroke-width="1.8"/>
-          <rect x="160" y="38" width="72" height="60" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,2"/>
-          <text x="196" y="71" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c">100 × 140</text>
-          <text x="196" y="31" text-anchor="middle" font-size="8.0" font-weight="800" fill="#141413">PASEK 31 MM</text>
-          <circle cx="76" cy="52" r="4" fill="#166534"/><circle cx="122" cy="52" r="4" fill="#166534"/>
-          <text x="96" y="72" text-anchor="middle" font-size="8.4" font-weight="700" fill="#166534">KOTWY NA LEWO</text>
-          <text x="130" y="146" text-anchor="middle" font-size="8.6" fill="#4b5563">Od prawej krawędzi (strona WSB-2)</text>
-        </svg>
-      </div>
-      <div class="ortho-card">
-        <div class="ortho-title">SOP (514 × 284) — WYCIĘCIE U + PODCIĘCIE 25×25</div>
-        <svg viewBox="0 0 260 155" class="ortho-svg">
-          <path d="M24 22 H92 V64 A38 26 0 0 0 168 64 V22 H214 V40 H236 V130 H24 Z" fill="#f3efe6" stroke="#141413" stroke-width="1.8"/>
-          <path d="M92 22 V64 A38 26 0 0 0 168 64 V22 Z" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>
-          <rect x="214" y="22" width="22" height="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3,2"/>
-          <text x="130" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#b91c1c">U 170 (+15–20 W PRAWO)</text>
-          <text x="218" y="52" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">25×25</text>
-          <line x1="24" y1="130" x2="236" y2="130" stroke="#166534" stroke-width="3"/>
-          <text x="130" y="146" text-anchor="middle" font-size="8.6" fill="#4b5563">Otwarte od tyłu (Z=18); przód cały z okleiną</text>
-        </svg>
-      </div>
-      <div class="ortho-card">
-        <div class="ortho-title">SOD (514 × 284) — KU9-02: U OTWARTE OD TYŁU!</div>
-        <svg viewBox="0 0 260 155" class="ortho-svg">
-          <path d="M24 22 H84 V74 A46 28 0 0 0 176 74 V22 H214 V40 H236 V130 H24 Z" fill="#ffe39a" stroke="#141413" stroke-width="1.8"/>
-          <path d="M84 22 V74 A46 28 0 0 0 176 74 V22 Z" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,2"/>
-          <rect x="214" y="22" width="22" height="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3,2"/>
-          <text x="130" y="56" text-anchor="middle" font-size="9.2" font-weight="800" fill="#b91c1c">U 170 / R85</text>
-          <text x="130" y="71" text-anchor="middle" font-size="7.8" font-weight="700" fill="#b91c1c">ŚR. 120 OD TYŁU</text>
-          <text x="218" y="52" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">25×25</text>
-          <line x1="24" y1="130" x2="236" y2="130" stroke="#166534" stroke-width="3"/>
-          <text x="130" y="146" text-anchor="middle" font-size="8.6" font-weight="700" fill="#166534">PRZÓD CAŁY — WSUWANA BEZ KOLIZJI!</text>
-        </svg>
-      </div>
-    </div>
-    '''
-
-
 # ---------- Definicja 12 kroków (Kuchnia, zatwierdzona kolejność 2026-12-29) ----------
 STEPS = [
     dict(
@@ -1067,7 +1010,7 @@ STEPS = [
             'WYJĄĆ <code>tulejka_centrujaca_frez10.stl</code> przed włączeniem frezarki; frezować <code>Ø160</code> z obu stron po <code>~3 mm</code>; sprawdzić, czy wycięcie <code>U</code> w <code>SOD</code> jest otwarte <strong>OD TYŁU</strong> (<code>KU9-02</code>).',
             'NIE włączać frezarki z założoną tulejką centrującą; NIE pogłębiać otworów w <code>P1</code>/<code>P3</code> z ręki bez prowadnicy 3D (zostaje tylko <code>5 mm</code> ścianki z każdej strony!).'
         ),
-        extra_html=build_cutout_sheet_kuchnia(),
+        extra_html=None,
     ),
     dict(
         num='02',
@@ -1385,7 +1328,7 @@ def build_inventory_html(formatki, otwory, podsum):
     )
 
 
-def render_step_card(model, idx, step):
+def render_step_card(model, idx, step, extra_override=None):
     iso_svg = build_kuchnia_iso(model, idx)
     lupka_html = kuchnia_lupka(idx)
     parts_html = ''.join('<span class="chip chip-part">%s</span>' % esc(p) for p in step['parts'])
@@ -1411,7 +1354,7 @@ def render_step_card(model, idx, step):
         </div>
         ''' % (tak_txt, nie_txt)
 
-    extra = step.get('extra_html', '')
+    extra = extra_override if extra_override is not None else step.get('extra_html', '')
 
     return '''
     <article id="krok-%s" class="step-card" data-step="%s" data-warn="%s">
@@ -1602,6 +1545,9 @@ tr.row-warn td{background:rgba(220,38,38,0.06)}
 }
 .lupka-ico{font-size:14px;line-height:1}
 .iso-svg,.lupka-svg,.ortho-svg{display:block;width:100%;height:auto}
+.svg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:4px 0 6px}
+.scroll-hint{display:none;font-size:11px;font-weight:700;color:#475569;text-align:center;margin:2px 0 4px}
+.hm-strip-svg,.hm-p-svg{display:block;width:100%;height:auto}
 .taknie-grid{
   display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px;
   break-inside:avoid;
@@ -1613,32 +1559,46 @@ tr.row-warn td{background:rgba(220,38,38,0.06)}
 .tn-badge{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:0.06em;padding:2px 8px;border-radius:4px}
 .tak-badge{background:#166534;color:#ffffff}
 .nie-badge{background:#b91c1c;color:#ffffff}
-.ortho-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-.ortho-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:9px;padding:8px}
-.ortho-title{font-size:11px;font-weight:800;text-align:center;margin-bottom:4px;color:#141413}
-.hm-legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:12.5px;margin:10px 0 12px;padding:8px 12px;border-radius:8px;background:var(--content,#f7f5f0);border:1px solid var(--border,#d4cfc4)}
+.ortho-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.ortho-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:9px;padding:10px;min-width:0;break-inside:avoid}
+.ortho-card-wide{grid-column:1 / -1}
+.ortho-title{font-size:11.5px;font-weight:800;text-align:center;margin-bottom:5px;color:#141413}
+.hm-legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px;margin:10px 0 12px;padding:8px 12px;border-radius:8px;background:var(--content,#f7f5f0);border:1px solid var(--border,#d4cfc4)}
 .hm-lg-item{display:inline-flex;align-items:center;gap:6px}
 .hm-dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
 .hm-dot-ok{background:#16a34a;border:2px solid #14532d;box-shadow:0 0 0 2px #dcfce7 inset}
 .hm-dot-no{background:#fee2e2;border:2px solid #b91c1c;color:#b91c1c;font-size:9px;font-weight:900;line-height:9px;text-align:center}
-.hm-dot-pilot{background:#e5e7eb;border:1.5px solid #6b7280;width:9px;height:9px}
-.hm-dot-deep{background:#fef3c7;border:2px solid #d97706}
+.hm-dot-ctr{background:#e0f2fe;border:2px solid #0369a1;color:#0369a1;font-size:10px;font-weight:900;line-height:9px;text-align:center}
+.hm-dot-pilot{background:#e5e7eb;border:1.5px solid #475569;width:9px;height:9px}
+.hm-dot-dowel{background:#ede9fe;border:2px solid #6d28d9}
+.hm-dot-deep{background:#fee2e2;border:2px solid #b91c1c;border-radius:2px;width:14px;height:8px}
+.hm-bar-abs{display:inline-block;width:18px;height:5px;background:#ea580c;border-radius:1px;flex:none}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
-.hm-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:10px;padding:10px;break-inside:avoid}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0;align-items:start}
+.hm-card{background:#fcfbf8;color:#141413;border:1.5px solid #d4cfc4;border-radius:10px;padding:12px;min-width:0;break-inside:avoid}
 .hm-card-wide{grid-column:1 / -1}
 .hm-card-stop{border:2px solid #b91c1c;background:#fff8f8}
-.hm-title{font-size:12.5px;font-weight:900;margin-bottom:2px;color:#141413;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
-.hm-sub{font-size:11.5px;color:#44403c;margin-bottom:6px;line-height:1.35}
+.hm-ruler-card{margin:10px 0 12px;background:#ffffff}
+.hm-head-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+.hm-loc-svg{flex:0 0 64px;width:64px;height:54px;border-radius:4px}
+.hm-howto{background:#fffbeb;border:1px solid #f59e0b;border-left:4px solid #d97706;border-radius:6px;padding:6px 10px;font-size:11.5px;line-height:1.4;color:#451a03;margin:6px 0 8px}
+.hm-title{font-size:13px;font-weight:900;margin-bottom:2px;color:#141413;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+.hm-sub{font-size:11.5px;color:#44403c;margin-bottom:4px;line-height:1.38}
 .hm-pill{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .hm-pill-ok{background:#dcfce7;color:#14532d;border:1px solid #166534}
 .hm-pill-no{background:#fee2e2;color:#7f1d1d;border:1px solid #b91c1c}
-.hm-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hm-pill-blue{background:#e0f2fe;color:#075985;border:1px solid #0284c7}
+.hm-pill-scale{background:#f1f5f9;color:#334155;border:1px solid #94a3b8}
+.hm-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hm-subgrid > div,.hm-subgrid-3 > div{min-width:0}
 .hm-subgrid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hm-face-lbl{font-size:11px;font-weight:800;text-align:center;color:#1f2937;margin-bottom:2px}
-.hm-svg{display:block;width:100%;height:auto}
+.hm-face-lbl{font-size:10.8px;font-weight:800;text-align:center;color:#1f2937;margin:4px 0 3px;padding:3px 6px;border-radius:5px;background:#f1f5f9}
+.hm-svg{display:block;width:100%;height:auto;max-width:100%}
+.inv-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.inv-head h2{margin:0;font-size:18px;font-weight:800}
+.badge{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#141413;color:#ffe299}
 .step-list{margin:10px 0 0;padding-left:20px}
-.step-list li{font-size:14px;margin-bottom:7px}
+.step-list li{font-size:14px;margin-bottom:7px;overflow-wrap:anywhere}
 .note-card{
   margin:12px 0;padding:12px 14px;border-radius:9px;
   background:#fffbeb;border:1.5px solid #d97706;color:#451a03;font-size:13.5px;
@@ -1653,19 +1613,27 @@ body.only-warn .step-card[data-warn="0"]{display:none}
   .ortho-grid{grid-template-columns:1fr}
   .hm-grid,.hm-subgrid,.hm-subgrid-3{grid-template-columns:1fr}
 }
-@media (max-width:520px){
+@media (max-width:720px){
   .page{padding:10px 8px 48px}
   .cover,.step-card,.inv-section{padding:12px}
+  .hm-card,.ortho-card{padding:9px}
+  .hm-head-row{gap:8px}
+  .hm-loc-svg{flex:0 0 56px;width:56px;height:47px}
   .step-num{min-width:44px;height:44px;font-size:22px}
   .toc-bar{position:static}
+  .hm-pill{white-space:normal}
+  .scroll-hint{display:block}
 }
 @media print{
   body{background:#ffffff !important;color:#000000 !important}
   .toc-bar,.cover-actions,.done-toggle,.back-top{display:none !important}
   .page{max-width:none;padding:0}
-  .cover,.step-card,.inv-section{border-color:#000000;box-shadow:none;break-inside:avoid}
-  .hm-card{break-inside:avoid}
+  .cover,.step-card,.inv-section{border-color:#000000;box-shadow:none}
+  .step-card{break-inside:auto}
+  .visual-grid,.taknie-grid,.hm-card,.ortho-card,.hm-howto{break-inside:avoid;page-break-inside:avoid}
   #otwory-powiekszenie{break-inside:auto}
+  .svg-scroll{overflow:visible}
+  .hm-strip-svg,.hm-p-svg{min-width:0 !important;width:100% !important}
   .step-card{page-break-after:auto}
 }
 '''
@@ -1722,12 +1690,62 @@ def _hole_world(p, h):
     u_ax, v_ax, t_ax = p['u'], p['v'], p['t']
     rh = _rh_axes(u_ax, v_ax, t_ax)
     du = p['DL'] - h['u'] if not rh else h['u']
-    pos = {
+    return {
         u_ax: p['lo'][u_ax] + du,
         v_ax: p['lo'][v_ax] + h['v'],
         t_ax: p['hi'][t_ax] if h['side'] == 'A' else p['lo'][t_ax],
     }
-    return pos
+
+
+def _edge_hole_world(p, h):
+    """Odtwarza rzeczywiste współrzędne (x, y, z) oraz wektor kierunku (w głąb płyty) otworu EDGE z otwory.json."""
+    u_ax, v_ax, t_ax = p['u'], p['v'], p['t']
+    rh = _rh_axes(u_ax, v_ax, t_ax)
+    if h['n_axis_is_u']:
+        n_ax, a_ax = u_ax, v_ax
+        dec = p['DL'] - h['edge_coord'] if not rh else h['edge_coord']
+        dal = h['along']
+        n_sign = -h['into'] if not rh else h['into']
+    else:
+        n_ax, a_ax = v_ax, u_ax
+        dec = h['edge_coord']
+        dal = p['DL'] - h['along'] if not rh else h['along']
+        n_sign = h['into']
+    pos = {
+        n_ax: p['lo'][n_ax] + dec,
+        a_ax: p['lo'][a_ax] + dal,
+        t_ax: (p['lo'][t_ax] + p['hi'][t_ax]) / 2.0,
+    }
+    return pos, n_ax, n_sign
+
+
+def _verify_all_holes(otwory):
+    """Programowa asercja poprawności odwzorowania FACE i EDGE (w tym rh == False) względem [lo, hi] i partnera."""
+    by_code = {p['code']: p for p in otwory}
+    for p in otwory:
+        assert _rh_axes(p['u'], p['v'], p['t']) == p['rh'], 'Zła orientacja rh dla %s' % p['code']
+        u_ax, v_ax = p['u'], p['v']
+        for h in p['holes']:
+            if h['kind'] == 'FACE':
+                pos = _hole_world(p, h)
+                for ax in ('x', 'y', 'z'):
+                    assert p['lo'][ax] - 0.2 <= pos[ax] <= p['hi'][ax] + 0.2, (p['code'], h, pos)
+                partner = by_code.get(h['partner'])
+                if partner and not h.get('pin') and not h.get('pilot'):
+                    # Otwór przelotowy konfirmatu musi trafiać w grubość krawędzi partnera (w płaszczyźnie płyty)
+                    for ax in (u_ax, v_ax):
+                        assert partner['lo'][ax] - 1.5 <= pos[ax] <= partner['hi'][ax] + 1.5, ('FACE partner', p['code'], h, pos, partner['lo'], partner['hi'])
+            else:
+                pos, n_ax, n_sign = _edge_hole_world(p, h)
+                for ax in ('x', 'y', 'z'):
+                    assert p['lo'][ax] - 0.2 <= pos[ax] <= p['hi'][ax] + 0.2, (p['code'], h, pos)
+                end_pos = dict(pos)
+                end_pos[n_ax] += n_sign * h['depth']
+                assert p['lo'][n_ax] - 0.2 <= end_pos[n_ax] <= p['hi'][n_ax] + 0.2, ('EDGE depth', p['code'], h, pos, end_pos)
+                partner = by_code.get(h['partner'])
+                if partner:
+                    for ax in ('x', 'y', 'z'):
+                        assert partner['lo'][ax] - 1.5 <= pos[ax] <= partner['hi'][ax] + 1.5, ('EDGE partner', p['code'], h, pos, partner['lo'], partner['hi'])
 
 
 def _fmt_mm(val):
@@ -1737,26 +1755,422 @@ def _fmt_mm(val):
     return ('%.1f' % val).replace('.', ',')
 
 
-def _render_kuchnia_face_svg(p, side_filter, w_ax, h_ax, labels, flip_w=False, cutout_fn=None, width=260, height=220):
-    """Rysuje skalowany widok jednego lica formatki kuchni z zaznaczeniem TAK (Ø5→Ø7) i NIE (ślepe Ø5, piloty Ø3)."""
+def _get_model_boards(model):
+    """Zwraca mapę kodów formatek -> wpis z model.js (np. sloje) oraz listy profili LED."""
+    boards = {}
+    leds = []
+    for it in model['items']:
+        n = it.get('n', '')
+        if ':' in n:
+            code = n.split(':', 1)[0].strip()
+            boards[code] = it
+        if n.startswith('Profil LED wpuszczany'):
+            leds.append(it)
+    return boards, leds
+
+
+def _get_formatki_map(formatki):
+    return {r['KOD']: r for r in formatki}
+
+
+def _ku_band_edges(code, formatki_map):
+    """Zwraca słownik oklejonych krawędzi ABS wg formatki.csv: klucz osi -> 'lo' lub 'hi'."""
+    base = code.split('-', 1)[0]
+    row = formatki_map.get(code) or formatki_map.get(base)
+    okl = (row['OKLEINA'] if row else '').strip()
+    if not okl:
+        return {}
+    if code == 'P1':
+        return {'x': 'hi'}
+    if code in ('SOB-1', 'SOB-2', 'WSB-2', 'SOW', 'SOD', 'SOP', 'WSD', 'WSW', 'WSS', 'WSP-1', 'WSP-2', 'P3'):
+        return {'z': 'hi'}
+    return {}
+
+
+def _ku_pilot_world(p, substr):
+    for h in p['holes']:
+        if h['kind'] == 'FACE' and h['d'] == 5 and h.get('pilot') and substr in h.get('partner', ''):
+            return _hole_world(p, h)
+    return None
+
+
+def _decollide_labels(items, min_gap=12.5, lo_bound=0.0, hi_bound=9999.0):
+    """Łączy wartości różniące się o < 2 mm i rozsuwa etykiety bliższe niż min_gap px.
+    items: lista (mm_val, px_coord). Zwraca listę (label_txt, orig_px, placed_px)."""
+    if not items:
+        return []
+    ordered = sorted(items, key=lambda t: t[0])
+    merged = []
+    for mm, px in ordered:
+        if merged and abs(mm - merged[-1][0]) < 2.0:
+            prev_mm, prev_px, cnt = merged[-1]
+            merged[-1] = ((prev_mm * cnt + mm) / (cnt + 1), (prev_px * cnt + px) / (cnt + 1), cnt + 1)
+        else:
+            merged.append([mm, px, 1])
+    out = [[_fmt_mm(m), p, p] for m, p, _ in merged]
+    # Sortuj po docelowym położeniu px (obsługuje też flip_w / odwróconą oś y)
+    out.sort(key=lambda t: t[1])
+    # Przejście wprzód
+    for i in range(1, len(out)):
+        if out[i][2] - out[i - 1][2] < min_gap:
+            out[i][2] = out[i - 1][2] + min_gap
+    # Jeśli ostatnia wystaje poza hi_bound, dociśnij w tył
+    if out[-1][2] > hi_bound:
+        out[-1][2] = hi_bound
+        for i in range(len(out) - 2, -1, -1):
+            if out[i + 1][2] - out[i][2] < min_gap:
+                out[i][2] = out[i + 1][2] - min_gap
+    # Jeśli pierwsza wystaje poza lo_bound, wypchnij w przód
+    if out[0][2] < lo_bound:
+        out[0][2] = lo_bound
+        for i in range(1, len(out)):
+            if out[i][2] - out[i - 1][2] < min_gap:
+                out[i][2] = out[i - 1][2] + min_gap
+    return out
+
+
+def _draw_wood_grain(ox, oy, bw, bh, vertical=True, show_badge=True):
+    """Subtelne linie kierunku słojów H3710 Orzech Carini."""
+    parts = ['<g opacity="0.26" stroke="#855828" stroke-width="0.85" fill="none">']
+    if vertical:
+        step = max(8.0, bw / 5.0)
+        x = ox + step * 0.5
+        while x < ox + bw - 3.0:
+            parts.append('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f"/>' % (
+                x, oy + 2, x + 2.2, oy + bh * 0.33, x - 2.2, oy + bh * 0.66, x, oy + bh - 2
+            ))
+            x += step
+    else:
+        step = max(8.0, bh / 4.0)
+        y = oy + step * 0.5
+        while y < oy + bh - 3.0:
+            parts.append('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f"/>' % (
+                ox + 2, y, ox + bw * 0.33, y + 2.0, ox + bw * 0.66, y - 2.0, ox + bw - 2, y
+            ))
+            y += step
+    parts.append('</g>')
+    if show_badge and bw >= 42 and bh >= 34:
+        g_txt = 'SŁOJE ↕' if vertical else 'SŁOJE ↔'
+        parts.append(
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7c5326" opacity="0.85">%s</text>'
+            % (ox + bw / 2.0, oy + bh - 6.0 if vertical else oy + bh - 4.5, g_txt)
+        )
+    return '\n'.join(parts)
+
+
+def _draw_dim_line_h(x1, x2, y, label, color='#334155', tick_y=None):
+    xm = (x1 + x2) / 2.0
+    parts = [
+        '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="0.9"/>' % (x1, y, x2, y, color),
+        '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="0.9"/>' % (x1, y - 3.2, x1, y + 3.2, color),
+        '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="0.9"/>' % (x2, y - 3.2, x2, y + 3.2, color),
+    ]
+    if tick_y is not None:
+        parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>' % (x1, tick_y, x1, y))
+        parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>' % (x2, tick_y, x2, y))
+    parts.append(
+        '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.6" font-weight="800" fill="%s" stroke="#fcfbf8" stroke-width="3" paint-order="stroke">%s</text>'
+        % (xm, y - 4.0, color, esc(label))
+    )
+    return '\n'.join(parts)
+
+
+def _draw_dim_line_v(y1, y2, x, label, color='#334155', tick_x=None, side='left'):
+    ym = (y1 + y2) / 2.0
+    parts = [
+        '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="0.9"/>' % (x, y1, x, y2, color),
+        '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="0.9"/>' % (x - 3.2, y1, x + 3.2, y1, color),
+        '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="0.9"/>' % (x - 3.2, y2, x + 3.2, y2, color),
+    ]
+    if tick_x is not None:
+        parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>' % (tick_x, y1, x, y1))
+        parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>' % (tick_x, y2, x, y2))
+    tx_off = -4.2 if side == 'left' else 4.2
+    rot = -90 if side == 'left' else 90
+    parts.append(
+        '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.6" font-weight="800" fill="%s" stroke="#fcfbf8" stroke-width="3" paint-order="stroke" transform="rotate(%d %.1f %.1f)">%s</text>'
+        % (x + tx_off, ym, color, rot, x + tx_off, ym, esc(label))
+    )
+    return '\n'.join(parts)
+
+
+def _draw_abs_band_edges(p, w_ax, h_ax, band_map, ox, oy, bw, bh, flip_w=False, flip_h=False):
+    """Rysuje grubą pomarańczową linię (#ea580c) na krawędziach z okleiną ABS."""
+    segs = []
+    if w_ax in band_map:
+        at_hi = band_map[w_ax] == 'hi'
+        is_right = (at_hi and not flip_w) or ((not at_hi) and flip_w)
+        x = ox + bw if is_right else ox
+        segs.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>' % (x, oy, x, oy + bh))
+    if h_ax in band_map:
+        at_hi = band_map[h_ax] == 'hi'
+        is_bot = (at_hi and flip_h) or ((not at_hi) and (not flip_h))
+        y = oy + bh if is_bot else oy
+        segs.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.5" stroke-linecap="butt"/>' % (ox, y, ox + bw, y))
+    return '\n'.join(segs)
+
+
+def _render_ku_mini_loc(codes):
+    """Mini-lokalizator 64×54 px 'Gdzie w meblu' dla kuchni (P1 + P3 + SO + WS)."""
+    active = set(codes if isinstance(codes, (list, tuple, set)) else [codes])
+
+    def st(names, base='#e5e0d5', stroke='#57534e', sw=0.8):
+        hit = any(n in active for n in names)
+        if hit:
+            return 'fill="#f97316" stroke="#9a3412" stroke-width="1.6"'
+        return 'fill="%s" stroke="%s" stroke-width="%.1f"' % (base, stroke, sw)
+
+    return (
+        '<svg viewBox="0 0 64 54" width="64" height="54" class="hm-loc-svg" aria-label="Położenie w kuchni">'
+        '<rect x="1" y="1" width="62" height="52" rx="4" fill="#faf7f0" stroke="#d4cfc4" stroke-width="1"/>'
+        # Ściana lewa / słupek podpowiedź
+        '<rect x="3" y="8" width="2" height="40" fill="#cbd5e1"/>'
+        # P1 (perspektywiczny pasek z lewej)
+        '<polygon points="5,38 12,38 10,43 5,43" %s/>'
+        # P3 (półka długa pod ścianą)
+        '<rect x="12" y="38" width="28" height="3.2" %s/>'
+        # SO: plecy SOT
+        '<rect x="41.5" y="10" width="10" height="29" %s/>'
+        # SO: boki SOB-1, SOB-2
+        '<rect x="40" y="10" width="2.2" height="29" %s/>'
+        '<rect x="51" y="10" width="2.2" height="29" %s/>'
+        # SO: SOW, SOP, SOD
+        '<rect x="40" y="10" width="13.2" height="2" %s/>'
+        '<rect x="42.2" y="22" width="8.8" height="1.6" %s/>'
+        '<rect x="42.2" y="30" width="8.8" height="1.6" %s/>'
+        # WS: plecy WST, bok WSB-2, WSW/WSS/WSD
+        '<rect x="53.2" y="10" width="6.5" height="29" %s/>'
+        '<rect x="59.4" y="10" width="2.2" height="29" %s/>'
+        '<rect x="53.2" y="10" width="8.4" height="1.8" %s/>'
+        '<rect x="53.2" y="15.5" width="8.4" height="1.6" %s/>'
+        '<rect x="53.2" y="37.2" width="8.4" height="1.8" %s/>'
+        '<text x="20" y="34" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">P1+P3</text>'
+        '<text x="46.5" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">SO</text>'
+        '<text x="57" y="8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#57534e">WS</text>'
+        '</svg>'
+    ) % (
+        st(['P1']), st(['P3']),
+        st(['SOT'], base='#efeae0'),
+        st(['SOB-1']), st(['SOB-2']),
+        st(['SOW']), st(['SOP']), st(['SOD']),
+        st(['WST'], base='#efeae0'), st(['WSB-2']),
+        st(['WSW']), st(['WSS']), st(['WSD']),
+    )
+
+
+def _ku_howto_box(title, body_html):
+    return '<div class="hm-howto"><strong>%s:</strong> %s</div>' % (esc(title), body_html)
+
+
+def _render_ku_compare_strip(otwory, formatki, model):
+    """01B-0: Sylwetki wszystkich formatek kuchni objętych obróbką w JEDNEJ globalnej skali 1:1."""
+    by_code = {p['code']: p for p in otwory}
+    fmap = _get_formatki_map(formatki)
+    boards_m, _ = _get_model_boards(model)
+    s = 0.24  # globalna skala px/mm dla całego paska porównawczego
+    W, H = 1060, 565
+    x_grid0 = 34.0
+
+    out = [
+        '<div class="hm-card hm-card-wide hm-ruler-card">',
+        '<div class="hm-title"><span>01B-0. Sylwetki wszystkich płyt kuchni w JEDNEJ wspólnej skali 1:1</span><span class="hm-pill hm-pill-scale">1:1 • %.2f px/mm</span></div>' % s,
+        '<div class="hm-sub">Szybkie rozróżnienie rozmiarów i „bliźniaków” (np. <code>SOB-2</code> 304 mm vs <code>SOB-1</code> 304 mm vs <code>WSB-2</code> 300 mm vs <code>WST</code> 256 mm oraz półek <code>P3</code> 1978 mm vs <code>P1</code> 804 mm). Pomarańczowa krawędź = okleina ABS.</div>',
+        '<div class="scroll-hint">← Przewiń w bok, aby zobaczyć wszystkie płyty →</div>',
+        '<div class="svg-scroll">',
+        '<svg viewBox="0 0 %d %d" class="hm-strip-svg" style="min-width:740px">' % (W, H),
+    ]
+    # Lekka siatka pomocnicza co 250 mm
+    for mm in range(0, 4501, 250):
+        gx = x_grid0 + mm * s
+        if gx > W - 12:
+            break
+        col = '#cbd5e1' if mm % 500 == 0 else '#e5e7eb'
+        out.append('<line x1="%.1f" y1="36" x2="%.1f" y2="%d" stroke="%s" stroke-width="%.1f"/>' % (gx, gx, H - 14, col, 1.0 if mm % 500 == 0 else 0.6))
+
+    # Podziałka milimetrowa 0 — 500 — 1000 — 1500 — 2000 mm
+    out.append('<line x1="%.1f" y1="28" x2="%.1f" y2="28" stroke="#141413" stroke-width="1.4"/>' % (x_grid0, x_grid0 + 2000 * s))
+    for mm in (0, 500, 1000, 1500, 2000):
+        tx_p = x_grid0 + mm * s
+        out.append('<line x1="%.1f" y1="21" x2="%.1f" y2="34" stroke="#141413" stroke-width="1.3"/>' % (tx_p, tx_p))
+        lbl = '%d mm' % mm if mm == 2000 else '%d' % mm
+        out.append('<text x="%.1f" y="17" text-anchor="middle" font-size="9.0" font-weight="800" fill="#141413">%s</text>' % (tx_p, lbl))
+    out.append('<text x="%.1f" y="17" text-anchor="end" font-size="8.6" font-weight="800" fill="#475569">WSPÓLNA SKALA 1:1 (osie X i Y identyczne)</text>' % (W - 18))
+
+    # Helper do rysowania pojedynczej sylwetki
+    def draw_sil(code, w_mm, h_mm, x_left, y_bot, fill, stroke, dash, abs_edges, lbl_line1, lbl_line2, inner_svg='', qty_txt='×1'):
+        bw, bh = w_mm * s, h_mm * s
+        y_top = y_bot - bh
+        da = ' stroke-dasharray="%s"' % dash if dash else ''
+        out.append(
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" data-board="%s" data-mm-w="%g" data-mm-h="%g" fill="%s" stroke="%s" stroke-width="1.9"%s/>'
+            % (x_left, y_top, bw, bh, esc(code), w_mm, h_mm, fill, stroke, da)
+        )
+        # Słój z model.js (jeśli dostępny)
+        mit = boards_m.get(code)
+        if mit and mit.get('sloje'):
+            is_vert = (code in ('SOB-1', 'SOB-2', 'WSB-2', 'SOT', 'WST'))
+            out.append(_draw_wood_grain(x_left, y_top, bw, bh, vertical=is_vert, show_badge=False))
+        # Okleina ABS
+        for edge in abs_edges:
+            if edge == 'bottom':
+                out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.2"/>' % (x_left, y_bot, x_left + bw, y_bot))
+            elif edge == 'top':
+                out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.2"/>' % (x_left, y_top, x_left + bw, y_top))
+            elif edge == 'left':
+                out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.2"/>' % (x_left, y_top, x_left, y_bot))
+            elif edge == 'right':
+                out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.2"/>' % (x_left + bw, y_top, x_left + bw, y_bot))
+        if inner_svg:
+            out.append(inner_svg(x_left, y_top, bw, bh))
+        cx = x_left + bw / 2.0
+        out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="9.5" font-weight="900" fill="#141413">%s <tspan fill="#475569" font-size="8.2">%s</tspan></text>' % (cx, y_bot + 14, esc(code), esc(qty_txt)))
+        out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">%s</text>' % (cx, y_bot + 26, esc(lbl_line1)))
+        out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.8" font-weight="800" fill="%s">%s</text>' % (cx, y_bot + 37, stroke, esc(lbl_line2)))
+
+    # Rząd 1: półki poziome (P3, P1, SOP, SOD) — wyrównane do y_bot=152
+    out.append('<text x="34" y="52" font-size="8.8" font-weight="900" fill="#475569">PÓŁKI I WYCIĘCIA POZIOME (1:1)</text>')
+    y1 = 152.0
+    x_cur = 34.0
+    # P3 (1978×200)
+    def in_p3(xl, yt, bw, bh):
+        # rowek LED i 5× Ø8×85
+        gy = yt + 152.3 * s
+        parts = ['<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="3,2"/>' % (xl, gy, 1958 * s, 17.2 * s)]
+        for hx in (150, 570, 990, 1410, 1830):
+            px = xl + hx * s
+            parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#141413" stroke-width="2.0"/>' % (px, yt, px, yt + 35 * s))
+            parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#d97706" stroke-width="2.0"/>' % (px, yt + 35 * s, px, yt + 85 * s))
+        return ''.join(parts)
+    draw_sil('P3', 1978, 200, x_cur, y1, '#e0f2fe', '#0369a1', '', ['bottom'], '1978 × 200 mm', '5× Ø8×35→85 + LED', in_p3)
+    x_cur += 1978 * s + 26.0
+
+    # P1 (804×400)
+    def in_p1(xl, yt, bw, bh):
+        parts = [
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="3,2"/>' % (xl + 152.3 * s, yt + 352.3 * s, 621.2 * s, 17.2 * s),
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="3,2"/>' % (xl + 756.3 * s, yt + 13 * s, 17.2 * s, 356.5 * s),
+        ]
+        for hz in (150, 400, 650):
+            px = xl + hz * s
+            parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#141413" stroke-width="2.0"/>' % (px, yt, px, yt + 35 * s))
+            parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#d97706" stroke-width="2.0"/>' % (px, yt + 35 * s, px, yt + 85 * s))
+        return ''.join(parts)
+    draw_sil('P1', 804, 400, x_cur, y1, '#e0f2fe', '#0369a1', '', ['bottom'], '804 × 400 mm', '3× Ø8×35→85 + LED', in_p1)
+    x_cur += 804 * s + 26.0
+
+    # SOP (514×284)
+    def in_sop(xl, yt, bw, bh):
+        r = 85 * s
+        cx = xl + 257 * s
+        cy = yt + 91.5 * s
+        return (
+            '<path d="M%.1f %.1f V%.1f A%.2f %.2f 0 0 0 %.1f %.1f V%.1f Z" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.0" stroke-dasharray="3,2"/>'
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fef2f2" stroke="#b91c1c" stroke-width="0.9"/>'
+        ) % (cx - r, yt, cy, r, r, cx + r, cy, yt, xl + 489 * s, yt, 25 * s, 25 * s)
+    draw_sil('SOP', 514, 284, x_cur, y1, '#f8fafc', '#0369a1', '', ['bottom'], '514 × 284 mm', '0× Ø7 • U 170 (tył)', in_sop)
+    x_cur += 514 * s + 26.0
+
+    # SOD (514×284)
+    def in_sod(xl, yt, bw, bh):
+        r = 85 * s
+        cx = xl + 257 * s
+        cy = yt + 120 * s
+        return (
+            '<path d="M%.1f %.1f V%.1f A%.2f %.2f 0 0 0 %.1f %.1f V%.1f Z" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.0" stroke-dasharray="3,2"/>'
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fef2f2" stroke="#b91c1c" stroke-width="0.9"/>'
+        ) % (cx - r, yt, cy, r, r, cx + r, cy, yt, xl + 489 * s, yt, 25 * s, 25 * s)
+    draw_sil('SOD', 514, 284, x_cur, y1, '#fff7ed', '#0369a1', '', ['bottom'], '514 × 284 mm', '0× Ø7 • U 170 (KU9-02)', in_sod)
+
+    # Rząd 2: płyty pionowe 1154 mm — wyrównane do y_bot=506
+    out.append('<text x="34" y="218" font-size="8.8" font-weight="900" fill="#475569">PŁYTY PIONOWE 1154 MM (1:1 — porównaj szerokości: 516 vs 304 vs 300 vs 256 mm!)</text>')
+    y2 = 506.0
+    xs2 = [55.0, 265.0, 440.0, 615.0, 795.0]
+    def in_sot(xl, yt, bw, bh):
+        # Ø25 w x=2850 -> na B (flip_w) 62 mm od lewej; y=2180 -> 485 mm od góry
+        cx = xl + 62 * s
+        cy = yt + 485 * s
+        return '<circle cx="%.1f" cy="%.1f" r="%.2f" data-mm-r="12.5" fill="#fef2f2" stroke="#0369a1" stroke-width="1.2"/>' % (cx, cy, 12.5 * s)
+    draw_sil('SOT', 516, 1154, xs2[0], y2, '#dcfce7', '#166534', '', [], '516 × 1154 mm', '3× Ø7 + Ø25 (bez okl.)', in_sot)
+
+    def in_sob2(xl, yt, bw, bh):
+        # Ø160 w y=2564 (101 od góry), z=109,5 -> od frontu (left) 194,5 mm
+        cx = xl + (304 - 109.5) * s
+        cy = yt + (2665 - 2564) * s
+        return '<circle cx="%.1f" cy="%.1f" r="%.2f" data-mm-r="80" fill="#e0f2fe" fill-opacity="0.82" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="3,2"/>' % (cx, cy, 80 * s)
+    draw_sil('SOB-2', 304, 1154, xs2[1], y2, '#dcfce7', '#166534', '', ['left'], '304 × 1154 mm', '10× Ø7 + Ø160', in_sob2)
+
+    draw_sil('SOB-1', 304, 1154, xs2[2], y2, '#fef2f2', '#b91c1c', '5,3', ['left'], '304 × 1154 mm', 'STOP: 0× Ø7!', None)
+
+    def in_wsb2(xl, yt, bw, bh):
+        # U 140 / R70 od tyłu (right) y=2564 (101 od góry), z=97
+        cy = yt + (2665 - 2564) * s
+        xr = xl + bw
+        xm = xl + (300 - 97) * s
+        r = 70 * s
+        return '<path d="M%.1f %.1f H%.1f A%.2f %.2f 0 0 0 %.1f %.1f H%.1f Z" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>' % (xr, cy - r, xm, r, r, xm, cy + r, xr)
+    draw_sil('WSB-2', 300, 1154, xs2[3], y2, '#dcfce7', '#166534', '', ['left'], '300 × 1154 mm', '9× Ø7 + U 140', in_wsb2)
+
+    def in_wst(xl, yt, bw, bh):
+        # 100×140 w górnym lewym rogu (strona WSB-2 na widoku -Z), pasek 31 mm od góry
+        return '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>' % (xl, yt + 31 * s, 100 * s, 140 * s)
+    draw_sil('WST', 256, 1154, xs2[4], y2, '#dcfce7', '#166534', '', [], '256 × 1154 mm', '6× Ø7 + 100×140', in_wst)
+
+    # Mini-legenda kolorów w wolnym prawym dolnym rogu
+    lx, ly = 900.0, 290.0
+    out.append('<rect x="%.1f" y="%.1f" width="144" height="120" rx="6" fill="#ffffff" stroke="#d4cfc4" stroke-width="1"/>' % (lx, ly))
+    out.append('<text x="%.1f" y="%.1f" font-size="8.0" font-weight="900" fill="#141413">LEGENDA SYLWETEK</text>' % (lx + 10, ly + 18))
+    leg_items = [
+        ('#dcfce7', '#166534', '', 'Ø5 → Ø7 (+ fazownik)'),
+        ('#e0f2fe', '#0369a1', '', 'Ø8×35→85 / Ø160 / Ø25'),
+        ('#fef2f2', '#b91c1c', '4,2', 'STOP: 0× Ø7'),
+        ('#ffedd5', '#ea580c', '', 'Krawędź z okleiną ABS'),
+    ]
+    for i, (fl, sk, da, txt) in enumerate(leg_items):
+        yy = ly + 32 + i * 21
+        if i == 3:
+            out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.2"/>' % (lx + 10, yy + 5, lx + 26, yy + 5))
+        else:
+            dstr = ' stroke-dasharray="%s"' % da if da else ''
+            out.append('<rect x="%.1f" y="%.1f" width="16" height="10" fill="%s" stroke="%s" stroke-width="1.6"%s/>' % (lx + 10, yy, fl, sk, dstr))
+        out.append('<text x="%.1f" y="%.1f" font-size="7.6" font-weight="700" fill="#1f2937">%s</text>' % (lx + 32, yy + 8.5, esc(txt)))
+
+    # Niezaznaczone info o innych formatkach
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1f2937">Bez obróbki Ø5/Ø8:</text>' % (lx + 72, ly + 111))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="700" fill="#334155">SOW, WSD, WSW, WSS, WSP, WSZ, F1</text>' % (lx + 72, ly + 122))
+
+    out.append('</svg></div></div>')
+    return '\n'.join(out)
+
+
+def _render_kuchnia_face_svg(
+    p,
+    side_filter,
+    w_ax,
+    h_ax,
+    labels,
+    scale,
+    formatki_map,
+    model_boards,
+    flip_w=False,
+    flip_h=False,
+    cutout_fn=None,
+    opp_markers=None,
+    width=300,
+    height=395,
+    extra_note='',
+):
+    """Rysuje jeden widok lica formatki kuchni w ŚCISŁEJ skali izotropowej 1:1 (sx == sy == scale)."""
     x0, x1 = p['lo'][w_ax], p['hi'][w_ax]
     y0, y1 = p['lo'][h_ax], p['hi'][h_ax]
     dw = x1 - x0
     dh = y1 - y0
-    # Marginesy pod opisy krawędzi
-    ml, mr, mt, mb = 36, 36, 26, 28
+    s = float(scale)
+    bw = dw * s
+    bh = dh * s
+    ml, mr, mt, mb = 64.0, 64.0, 42.0, 56.0
     avail_w = width - ml - mr
     avail_h = height - mt - mb
-    # Dla wysokich, wąskich boków utrzymujemy czytelną szerokość, skalując pion nieco bardziej kompaktowo
-    sx = avail_w / dw
-    sy = avail_h / dh
-    # Zamiast skrajnie chudego paska (1154×256) używamy spójnego rozciągnięcia tylko do czytelnego kadru
-    if sx / sy > 2.2:
-        sx = sy * 2.2
-    elif sy / sx > 2.2:
-        sy = sx * 2.2
-    bw = dw * sx
-    bh = dh * sy
+    assert bw <= avail_w + 0.5 and bh <= avail_h + 0.5, 'Formatka %s nie mieści się w SVG (%g×%g > %g×%g)' % (p['code'], bw, bh, avail_w, avail_h)
     ox = ml + (avail_w - bw) / 2.0
     oy = mt + (avail_h - bh) / 2.0
 
@@ -1767,89 +2181,635 @@ def _render_kuchnia_face_svg(p, side_filter, w_ax, h_ax, labels, flip_w=False, c
         return ox + frac * bw
 
     def ty(wy):
-        # oś y zawsze rośnie w górę na rysunku
-        return oy + (1.0 - (wy - y0) / dh) * bh
+        frac = (wy - y0) / dh
+        if flip_h:
+            return oy + frac * bh
+        return oy + (1.0 - frac) * bh
+
+    band_map = _ku_band_edges(p['code'], formatki_map)
+    mit = model_boards.get(p['code'])
+    sloje_ax = mit.get('sloje') if mit else None
 
     out = [
-        '<svg viewBox="0 0 %d %d" class="hm-svg">' % (width, height),
-        '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>' % (ox, oy, bw, bh),
+        '<svg viewBox="0 0 %d %d" class="hm-svg" data-scale="%.4f">' % (width, height, s),
+        '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" data-board="%s" data-mm-w="%g" data-mm-h="%g" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>'
+        % (ox, oy, bw, bh, esc(p['code']), dw, dh),
     ]
+    if sloje_ax:
+        out.append(_draw_wood_grain(ox, oy, bw, bh, vertical=(sloje_ax == h_ax), show_badge=True))
     if cutout_fn:
-        out.append(cutout_fn(tx, ty, ox, oy, bw, bh, sx, sy))
+        out.append(cutout_fn(tx, ty, ox, oy, bw, bh, s))
 
-    # Opisy 4 krawędzi: (lewa, prawa, góra, dół)
+    # Gruba pomarańczowa krawędź ABS
+    if band_map:
+        out.append(_draw_abs_band_edges(p, w_ax, h_ax, band_map, ox, oy, bw, bh, flip_w=flip_w, flip_h=flip_h))
+    else:
+        out.append(
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="900" fill="#64748b">BEZ OKLEINY — 4 KRAWĘDZIE SUROWE</text>'
+            % (ox + bw / 2.0, oy - 24.0)
+        )
+
+    # Opisy 4 krawędzi
     lbl_l, lbl_r, lbl_t, lbl_b = labels
-    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">%s</text>' % (ox + bw / 2, oy - 8, esc(lbl_t)))
-    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.6" font-weight="800" fill="#374151">%s</text>' % (ox + bw / 2, oy + bh + 16, esc(lbl_b)))
-    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(-90 %.1f %.1f)">%s</text>' % (ox - 11, oy + bh / 2, ox - 11, oy + bh / 2, esc(lbl_l)))
-    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4b5563" transform="rotate(90 %.1f %.1f)">%s</text>' % (ox + bw + 11, oy + bh / 2, ox + bw + 11, oy + bh / 2, esc(lbl_r)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">%s</text>' % (ox + bw / 2.0, oy - 14.0, esc(lbl_t)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.6" font-weight="800" fill="#374151">%s</text>' % (ox + bw / 2.0, oy + bh + 22.0, esc(lbl_b)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(-90 %.1f %.1f)">%s</text>' % (ox - 47.0, oy + bh / 2.0, ox - 47.0, oy + bh / 2.0, esc(lbl_l)))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4b5563" transform="rotate(90 %.1f %.1f)">%s</text>' % (ox + bw + 47.0, oy + bh / 2.0, ox + bw + 47.0, oy + bh / 2.0, esc(lbl_r)))
 
-    # Rysujemy otwory: najpierw szare piloty Ø3, potem czerwone NIE Ø5, na wierzchu zielone TAK Ø5→Ø7
+    # Linie wymiarowe gabarytu (DL i SZ)
+    out.append(_draw_dim_line_h(ox, ox + bw, oy + bh + 11.5, '%s mm' % _fmt_mm(dw)))
+    out.append(_draw_dim_line_v(oy, oy + bh, ox + bw + 34.0, '%s mm' % _fmt_mm(dh), side='right'))
+
+    # Otwory krawędziowe (EDGE) z pełnym uwzględnieniem rh == False
+    edge_holes = [h for h in p['holes'] if h['kind'] == 'EDGE']
+    for h in edge_holes:
+        pos, n_ax, n_sign = _edge_hole_world(p, h)
+        if n_ax not in (w_ax, h_ax):
+            continue
+        px1, py1 = tx(pos[w_ax]), ty(pos[h_ax])
+        pos2 = dict(pos)
+        pos2[n_ax] += n_sign * min(h['depth'], 45.0)
+        px2, py2 = tx(pos2[w_ax]), ty(pos2[h_ax])
+        col = '#0f766e' if h['d'] >= 8 else '#15803d'
+        sw = 2.6 if h['d'] >= 8 else 1.5
+        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f"/>' % (px1, py1, px2, py2, col, sw))
+
+    # Otwory orientacyjne z odwrotnego lica (przerywane, np. 3× Ø15×14 w SOT)
+    if opp_markers:
+        for h in p['holes']:
+            if h['kind'] == 'FACE' and h['side'] != side_filter and opp_markers(h):
+                pos = _hole_world(p, h)
+                cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
+                r_px = max(3.2, (h['d'] / 2.0) * s)
+                out.append('<circle cx="%.1f" cy="%.1f" r="%.2f" fill="#f1f5f9" fill-opacity="0.7" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2.5,1.8"/>' % (cx, cy, r_px))
+                if h['d'] >= 15:
+                    out.append('<text x="%.1f" y="%.1f" text-anchor="end" font-size="5.9" font-weight="800" fill="#475569" stroke="#f3ebd8" stroke-width="2.2" paint-order="stroke">Ø15</text>' % (cx - 4.0, cy + 2.0))
+
+    # Otwory na rysowanym licu
     face_holes = [h for h in p['holes'] if h['kind'] == 'FACE' and h['side'] == side_filter]
-    # Rysujemy również otwory przelotowe Ø5→Ø7 z przeciwnej strony? Nie — na danym licu pokazujemy tylko te, których łeb/wejście jest na tym licu,
-    # dzięki czemu użytkownik widzi dokładnie, którą stronę położyć do góry pod fazownik 10,4 mm!
-    pilots = [h for h in face_holes if h['d'] == 3]
-    no_holes = [h for h in face_holes if h['d'] == 5 and (h.get('pin') or h.get('pilot'))]
+    pilots_3 = [h for h in face_holes if h['d'] == 3]
+    dowels_8 = [h for h in face_holes if h['d'] == 8]
+    centers_5 = [h for h in face_holes if h['d'] == 5 and h.get('pilot')]
+    no_holes = [h for h in face_holes if h['d'] == 5 and h.get('pin')]
     ok_holes = [h for h in face_holes if h['d'] == 5 and not h.get('pin') and not h.get('pilot')]
 
-    for h in pilots:
+    for h in pilots_3:
         pos = _hole_world(p, h)
         cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
-        out.append('<circle cx="%.1f" cy="%.1f" r="2.6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>' % (cx, cy))
+        out.append('<circle cx="%.1f" cy="%.1f" r="2.1" fill="#e5e7eb" stroke="#475569" stroke-width="0.9"/>' % (cx, cy))
+
+    for h in dowels_8:
+        pos = _hole_world(p, h)
+        cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
+        out.append('<circle cx="%.1f" cy="%.1f" r="3.9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>' % (cx, cy))
+        if pos[h_ax] - y0 >= dh - 20.0:
+            v_mm = pos[w_ax] - x0
+            out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.0" font-weight="800" fill="#5b21b6" stroke="#f3ebd8" stroke-width="2.0" paint-order="stroke">%s</text>' % (cx, cy + 10.5, _fmt_mm(v_mm)))
 
     for h in no_holes:
         pos = _hole_world(p, h)
         cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
-        out.append('<circle cx="%.1f" cy="%.1f" r="5.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>' % (cx, cy))
-        out.append('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" stroke="#b91c1c" stroke-width="1.3"/>' % (cx - 2.6, cy - 2.6, cx + 2.6, cy + 2.6, cx + 2.6, cy - 2.6, cx - 2.6, cy + 2.6))
+        out.append('<circle cx="%.1f" cy="%.1f" r="3.7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>' % (cx, cy))
+        out.append('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" stroke="#b91c1c" stroke-width="1.05"/>' % (cx - 1.9, cy - 1.9, cx + 1.9, cy + 1.9, cx + 1.9, cy - 1.9, cx - 1.9, cy + 1.9))
+
+    for h in centers_5:
+        pos = _hole_world(p, h)
+        cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
+        # Wyraźny symbol ⊕ dla środka cyrkla Ø160 / Ø25
+        out.append('<circle cx="%.1f" cy="%.1f" r="4.6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/>' % (cx, cy))
+        out.append('<path d="M%.1f %.1f H%.1f M%.1f %.1f V%.1f" stroke="#0369a1" stroke-width="1.3"/>' % (cx - 6.2, cy, cx + 6.2, cx, cy - 6.2, cy + 6.2))
 
     for h in ok_holes:
         pos = _hole_world(p, h)
         cx, cy = tx(pos[w_ax]), ty(pos[h_ax])
-        out.append('<circle cx="%.1f" cy="%.1f" r="5.8" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>' % (cx, cy))
-        out.append('<circle cx="%.1f" cy="%.1f" r="2.3" fill="#dcfce7"/>' % (cx, cy))
+        out.append('<circle cx="%.1f" cy="%.1f" r="4.2" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>' % (cx, cy))
+        out.append('<circle cx="%.1f" cy="%.1f" r="1.5" fill="#dcfce7"/>' % (cx, cy))
 
-    # Krótki bilans pod wykresem
+    # Znaczniki współrzędnych mm na marginesach dla otworów do poszerzenia (lub ślepych jeśli 0 ok)
+    coord_src = ok_holes if ok_holes else (no_holes + centers_5)
+    if coord_src:
+        y_items = []
+        x_items = []
+        for h in coord_src:
+            pos = _hole_world(p, h)
+            y_mm = pos[h_ax] - y0
+            y_items.append((y_mm, ty(pos[h_ax])))
+            x_mm = pos[w_ax] - x0
+            x_items.append((x_mm, tx(pos[w_ax])))
+        # Pionowe współrzędne po lewej krawędzi (od dołu płyty w mm)
+        y_dec = _decollide_labels(y_items, min_gap=13.0, lo_bound=oy + 4.0, hi_bound=oy + bh - 2.0)
+        for lbl_t, orig_y, plac_y in y_dec:
+            out.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f" fill="none" stroke="#94a3b8" stroke-width="0.7"/>' % (ox - 2.0, orig_y, ox - 8.0, orig_y, ox - 13.0, plac_y))
+            out.append('<text x="%.1f" y="%.1f" text-anchor="end" font-size="6.8" font-weight="800" fill="#1e293b">%s</text>' % (ox - 15.0, plac_y + 2.3, esc(lbl_t)))
+        # Poziome współrzędne u góry (jeśli ≤ 6 unikalnych wartości)
+        x_dec = _decollide_labels(x_items, min_gap=20.0, lo_bound=ox - 22.0, hi_bound=ox + bw + 22.0)
+        if len(x_dec) <= 5:
+            for lbl_t, orig_x, plac_x in x_dec:
+                out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#94a3b8" stroke-width="0.7"/>' % (orig_x, oy - 1.5, plac_x, oy - 5.5))
+                out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">%s</text>' % (plac_x, oy - 6.8, esc(lbl_t)))
+
+    # Podsumowanie pod wykresem
     summary_parts = []
     if ok_holes:
         summary_parts.append('TAK Ø5→Ø7: %d×' % len(ok_holes))
     if no_holes:
-        summary_parts.append('NIE Ø5 ślepe: %d×' % len(no_holes))
-    if pilots:
-        summary_parts.append('Ø3 piloty: %d×' % len(pilots))
+        summary_parts.append('NIE ślepe Ø5: %d×' % len(no_holes))
+    if centers_5:
+        summary_parts.append('⊕ środek: %d×' % len(centers_5))
+    if dowels_8:
+        summary_parts.append('Ø8×10: %d×' % len(dowels_8))
+    if pilots_3:
+        summary_parts.append('Ø3: %d×' % len(pilots_3))
     if not summary_parts:
-        summary_parts.append('Brak otworów na tym licu')
-    out.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1f2937">%s</text>' % (width / 2, height - 2, esc(' • '.join(summary_parts))))
+        summary_parts.append('Gładkie lico — 0 otworów')
+    out.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f2937">%s</text>' % (width / 2.0, height - 15, esc(' • '.join(summary_parts))))
+    if extra_note:
+        out.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="6.8" font-weight="700" fill="#b91c1c">%s</text>' % (width / 2.0, height - 4, esc(extra_note)))
     out.append('</svg>')
     return '\n'.join(out)
 
 
-def build_widening_map_html(otwory):
+def _render_ku_p1_p3_card(otwory, formatki, model):
+    """Szeroka karta 1:1 dla półek P3 (1978×200) i P1 (804×400) — pogłębianie Ø8×35→85 + rowki MasterLED."""
     by_code = {p['code']: p for p in otwory}
+    boards_m, leds = _get_model_boards(model)
+    p3 = by_code['P3']
+    p1 = by_code['P1']
 
-    def cut_sob2(tx, ty, ox, oy, bw, bh, sx, sy):
-        cx, cy = tx(109.5), ty(2564)
-        rx, ry = 80 * sx, 80 * sy
-        return '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#ffffff" fill-opacity="0.72" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="3,2"/><text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4b5563">Ø160</text>' % (cx, cy, rx, ry, tx(148), cy + ry + 9.0)
+    s = 0.31  # wspólna ścisła skala 1:1 dla P3 i P1 (P3 ≈ 613×62 px, P1 ≈ 249×124 px)
+    W, H = 760, 416
 
-    def cut_wsb2(tx, ty, ox, oy, bw, bh, sx, sy):
-        cy = ty(2564)
+    # --- P3 (1978 × 200) ---
+    p3_x, p3_y = 68.0, 58.0
+    p3_w, p3_h = p3['DL'] * s, p3['SZ'] * s
+    p3_edge_x = []
+    for h in p3['holes']:
+        if h['kind'] == 'EDGE':
+            pos, n_ax, n_sign = _edge_hole_world(p3, h)
+            assert n_ax == 'z' and n_sign == 1, h
+            p3_edge_x.append(pos['x'] - p3['lo']['x'])
+    p3_edge_x.sort()
+    assert p3_edge_x == [150, 570, 990, 1410, 1830], p3_edge_x
+
+    # --- P1 (804 × 400) ---
+    p1_x, p1_y = 68.0, 214.0
+    p1_w, p1_h = p1['DL'] * s, p1['SZ'] * s
+    p1_edge_z = []
+    for h in p1['holes']:
+        if h['kind'] == 'EDGE':
+            pos, n_ax, n_sign = _edge_hole_world(p1, h)
+            assert n_ax == 'x' and n_sign == 1, h
+            p1_edge_z.append(pos['z'] - p1['lo']['z'])
+    p1_edge_z.sort()
+    assert p1_edge_z == [150, 400, 650], p1_edge_z
+
+    out = [
+        '<div class="hm-card hm-card-wide">',
+        '<div class="hm-head-row">',
+        _render_ku_mini_loc(['P1', 'P3']),
+        '<div style="flex:1;min-width:0">',
+        '<div class="hm-title"><span><code>P3</code> (1978 × 200) i <code>P1</code> (804 × 400) — pogłębianie czoła <code>Ø8 × 35 → 85 mm</code> + rowki <code>MasterLED</code></span><span class="hm-pill hm-pill-blue">8× Ø8×35→85 • SKALA 1:1 (%.2f px/mm)</span></div>' % s,
+        '<div class="hm-sub">Obie półki narysowane w <strong>jednej wspólnej ścisłej skali 1:1</strong>. UWAGA na różnicę <code>2 mm</code> na skrajnych końcach: <code>P3</code> ma ostatni otwór <strong><code>148 mm</code></strong> od prawego końca (przy <code>SOB-1</code>), a <code>P1</code> ma ostatni otwór <strong><code>154 mm</code></strong> od końca przy słupku!</div>',
+        '</div></div>',
+        _ku_howto_box(
+            'Jak rozpoznać i jak położyć na stole',
+            '<code>P3</code> = długa i wąska (<code>1978×200</code>, <code>5× Ø8×35</code> co <code>420 mm</code>); <code>P1</code> = krótka i szeroka (<code>804×400</code>, <code>3× Ø8×35</code>). Pomarańczową krawędź z okleiną ABS połóż <strong>DO SIEBIE (przód)</strong> — wiercisz i pogłębiasz wyłącznie w surowej tylnej krawędzi! Zaciśnij prowadnicę 3D z <code>2× 608-2Z</code>, flaga taśmy na <code>Drel Ø8×250</code> = <strong><code>140,0 mm</code></strong>.'
+        ),
+        '<div class="scroll-hint">← Przewiń w bok, aby zobaczyć całe półki P3 / P1 →</div>',
+        '<div class="svg-scroll">',
+        '<svg viewBox="0 0 %d %d" class="hm-p-svg" style="min-width:600px" data-scale="%.4f">' % (W, H, s),
+        '<text x="%.1f" y="18" font-size="9.5" font-weight="900" fill="#141413">P3 — 1978 × 200 MM (PRZÓD NA DOLE, OTWORY W TYLNEJ KRAWĘDZI Z=0 • ROZSTAW CO 420 MM)</text>' % p3_x,
+        '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" data-board="P3" data-mm-w="%g" data-mm-h="%g" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>' % (p3_x, p3_y, p3_w, p3_h, p3['DL'], p3['SZ']),
+        _draw_wood_grain(p3_x, p3_y, p3_w, p3_h, vertical=False, show_badge=False),
+        '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="800" fill="#7c5326" opacity="0.88">SŁOJE ↔</text>' % (p3_x + 1200 * s, p3_y + 92 * s),
+        '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.5"/>' % (p3_x, p3_y + p3_h, p3_x + p3_w, p3_y + p3_h),
+        '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="800" fill="#9a3412">PRZÓD Z OKLEINĄ ABS (Z=200)</text>' % (p3_x + p3_w / 2.0, p3_y + p3_h + 12.0),
+        '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569" transform="rotate(-90 %.1f %.1f)">PRZY P1</text>' % (p3_x - 12, p3_y + p3_h / 2.0, p3_x - 12, p3_y + p3_h / 2.0),
+        '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569" transform="rotate(90 %.1f %.1f)">SOB-1</text>' % (p3_x + p3_w + 12, p3_y + p3_h / 2.0, p3_x + p3_w + 12, p3_y + p3_h / 2.0),
+    ]
+    # Rowek LED pod P3 z model.js (z=152.3..169.5, x=400..2358)
+    for led in leds:
+        if 'pod P3' in led['n']:
+            lx0 = max(p3['lo']['x'], led['x'])
+            lx1 = min(p3['hi']['x'], led['x'] + led['w'])
+            lz0 = max(p3['lo']['z'], led['z'])
+            lz1 = min(p3['hi']['z'], led['z'] + led['d'])
+            out.append(
+                '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#e0f2fe" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4,2"/>'
+                % (p3_x + (lx0 - p3['lo']['x']) * s, p3_y + (lz0 - p3['lo']['z']) * s, (lx1 - lx0) * s, (lz1 - lz0) * s)
+            )
+            out.append(
+                '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0369a1">ROWEK MASTERLED 17,2×6 (30,5..47,7 mm od przodu, oś 39,1 • stop 20 mm przed SOB-1)</text>'
+                % (p3_x + p3_w / 2.0, p3_y + (lz0 - p3['lo']['z']) * s - 2.5)
+            )
+
+    # Dwustopniowe otwory w P3 (0..35 CNC ciągły, 35..85 do pogłębienia bursztynowy/czerwony)
+    for i, x_mm in enumerate(p3_edge_x):
+        hx = p3_x + x_mm * s
+        out.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#1e293b"/>' % (hx - 4 * s, p3_y, 8 * s, 35 * s))
+        out.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>' % (hx - 4 * s, p3_y + 35 * s, 8 * s, 50 * s))
+        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>' % (hx, p3_y - 16, hx, p3_y))
+        out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">%d</text>' % (hx, p3_y - 18, x_mm))
+        if i < len(p3_edge_x) - 1:
+            hx_n = p3_x + p3_edge_x[i + 1] * s
+            out.append(_draw_dim_line_h(hx, hx_n, p3_y - 5.0, '420', '#0369a1'))
+    # Skrajne wymiary P3: 150 od lewego i 148 od prawego!
+    out.append(_draw_dim_line_h(p3_x, p3_x + 150 * s, p3_y - 5.0, '150', '#166534'))
+    out.append(_draw_dim_line_h(p3_x + 1830 * s, p3_x + p3_w, p3_y - 5.0, '148!', '#b91c1c'))
+    out.append(_draw_dim_line_h(p3_x, p3_x + p3_w, p3_y + p3_h + 31.0, '1978 mm (X=400..2378)'))
+    out.append(_draw_dim_line_v(p3_y, p3_y + p3_h, p3_x + p3_w + 32.0, '200 mm', side='right'))
+    out.append(_draw_dim_line_v(p3_y, p3_y + 85 * s, p3_x - 32.0, '85', '#b91c1c', side='left'))
+
+    # --- P1 (804 × 400) ---
+    out.append('<text x="%.1f" y="182" font-size="9.5" font-weight="900" fill="#141413">P1 — 804 × 400 MM (PRZÓD NA DOLE, OTWORY W TYLNEJ KRAWĘDZI X=0)</text>' % p1_x)
+    out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" data-board="P1" data-mm-w="%g" data-mm-h="%g" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>' % (p1_x, p1_y, p1_w, p1_h, p1['DL'], p1['SZ']))
+    out.append(_draw_wood_grain(p1_x, p1_y, p1_w, p1_h, vertical=False, show_badge=False))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="800" fill="#7c5326" opacity="0.88">SŁOJE ↔</text>' % (p1_x + p1_w * 0.44, p1_y + p1_h * 0.50))
+    # Strefa bezpieczna wkrętów przy słupku: X <= 335 mm
+    out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#bbf7d0" fill-opacity="0.34" stroke="#166534" stroke-width="0.9" stroke-dasharray="3,2"/>' % (p1_x + p1_w - 22, p1_y, 22, 335 * s))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="end" font-size="6.4" font-weight="800" fill="#166534">3× Ø4×40: X ≤ 335</text>' % (p1_x + p1_w - 25, p1_y + 320 * s))
+    out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.5"/>' % (p1_x, p1_y + p1_h, p1_x + p1_w, p1_y + p1_h))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="800" fill="#9a3412">PRZÓD Z OKLEINĄ ABS (X=400)</text>' % (p1_x + p1_w / 2.0, p1_y + p1_h + 12.0))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569" transform="rotate(-90 %.1f %.1f)">Z=0 (P3)</text>' % (p1_x - 12, p1_y + p1_h / 2.0, p1_x - 12, p1_y + p1_h / 2.0))
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569" transform="rotate(90 %.1f %.1f)">SŁUPEK</text>' % (p1_x + p1_w + 12, p1_y + p1_h / 2.0, p1_x + p1_w + 12, p1_y + p1_h / 2.0))
+
+    # Rowki LED pod P1 z model.js (wzdłuż przodu i przy słupku)
+    for led in leds:
+        if 'pod P1' in led['n']:
+            lz0 = max(p1['lo']['z'], led['z'])
+            lz1 = min(p1['hi']['z'], led['z'] + led['d'])
+            lx0 = max(p1['lo']['x'], led['x'])
+            lx1 = min(p1['hi']['x'], led['x'] + led['w'])
+            out.append(
+                '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#e0f2fe" fill-opacity="0.6" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4,2"/>'
+                % (p1_x + (lz0 - p1['lo']['z']) * s, p1_y + (lx0 - p1['lo']['x']) * s, (lz1 - lz0) * s, (lx1 - lx0) * s)
+            )
+    out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.3" font-weight="800" fill="#0369a1">LED 17,2×6 (oś 39,1 od przodu i słupka)</text>' % (p1_x + 420 * s, p1_y + 340 * s))
+
+    # Dwustopniowe otwory w P1 (0..35 CNC, 35..85 do pogłębienia)
+    for i, z_mm in enumerate(p1_edge_z):
+        hx = p1_x + z_mm * s
+        out.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#1e293b"/>' % (hx - 4 * s, p1_y, 8 * s, 35 * s))
+        out.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="0.6"/>' % (hx - 4 * s, p1_y + 35 * s, 8 * s, 50 * s))
+        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/>' % (hx, p1_y - 16, hx, p1_y))
+        out.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="800" fill="#141413">%d</text>' % (hx, p1_y - 18, z_mm))
+        if i < len(p1_edge_z) - 1:
+            hx_n = p1_x + p1_edge_z[i + 1] * s
+            out.append(_draw_dim_line_h(hx, hx_n, p1_y - 5.0, '250', '#0369a1'))
+    out.append(_draw_dim_line_h(p1_x, p1_x + 150 * s, p1_y - 5.0, '150', '#166534'))
+    out.append(_draw_dim_line_h(p1_x + 650 * s, p1_x + p1_w, p1_y - 5.0, '154!', '#b91c1c'))
+    out.append(_draw_dim_line_h(p1_x, p1_x + p1_w, p1_y + p1_h + 28.0, '804 mm (Z=0..804)'))
+    out.append(_draw_dim_line_v(p1_y, p1_y + p1_h, p1_x + p1_w + 32.0, '400 mm', side='right'))
+    out.append(_draw_dim_line_v(p1_y, p1_y + 85 * s, p1_x - 32.0, '85', '#b91c1c', side='left'))
+
+    # Prawa strona obok P1: powiększony schemat dwustopniowego otworu (NIE w skali 1:1 — bez data-board)
+    zx, zy = 408.0, 200.0
+    out.extend([
+        '<rect x="%.1f" y="%.1f" width="320" height="162" rx="8" fill="#fffdf7" stroke="#d4cfc4" stroke-width="1.3"/>' % (zx, zy),
+        '<text x="%.1f" y="%.1f" font-size="8.6" font-weight="900" fill="#141413">SCHEMAT OTWORU W CZOLE Ø8 (POWIĘKSZENIE — NIE 1:1)</text>' % (zx + 14, zy + 18),
+        # Płyta 18 mm bokiem (pion 45 px = 18 mm -> 2.5 px/mm)
+        '<rect x="%.1f" y="%.1f" width="240" height="45" fill="#f3ebd8" stroke="#141413" stroke-width="1.5"/>' % (zx + 22, zy + 46),
+        # Odcinek CNC 0..35 mm
+        '<rect x="%.1f" y="%.1f" width="80" height="20" fill="#1e293b"/>' % (zx + 22, zy + 58.5),
+        '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.4" font-weight="800" fill="#ffffff">CNC 0..35</text>' % (zx + 62, zy + 71),
+        # Odcinek do pogłębienia 35..85 mm
+        '<rect x="%.1f" y="%.1f" width="114" height="20" fill="#dc2626" fill-opacity="0.88" stroke="#991b1b" stroke-width="1"/>' % (zx + 102, zy + 58.5),
+        '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.4" font-weight="800" fill="#ffffff">POGŁĘBIĆ 35..85</text>' % (zx + 159, zy + 71),
+        # Wymiar 5 mm ścianki z góry i dołu
+        '<text x="%.1f" y="%.1f" font-size="7.0" font-weight="800" fill="#b91c1c">5 mm</text>' % (zx + 268, zy + 56),
+        '<text x="%.1f" y="%.1f" font-size="7.0" font-weight="800" fill="#b91c1c">5 mm</text>' % (zx + 268, zy + 86),
+        '<text x="%.1f" y="%.1f" font-size="7.2" font-weight="700" fill="#475569">Płyta 18 mm</text>' % (zx + 268, zy + 71),
+        # Legenda kolorów w karcie
+        '<rect x="%.1f" y="%.1f" width="16" height="8" fill="#1e293b"/>' % (zx + 22, zy + 106),
+        '<text x="%.1f" y="%.1f" font-size="7.6" font-weight="700" fill="#141413">Istniejący otwór CNC: Ø8 × 35 mm</text>' % (zx + 44, zy + 113),
+        '<rect x="%.1f" y="%.1f" width="16" height="8" fill="#dc2626" stroke="#991b1b" stroke-width="0.6"/>' % (zx + 22, zy + 122),
+        '<text x="%.1f" y="%.1f" font-size="7.6" font-weight="700" fill="#b91c1c">Odcinek do pogłębienia: +50 mm (do 85 mm)</text>' % (zx + 44, zy + 129),
+        '<rect x="%.1f" y="%.1f" width="16" height="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,1.5"/>' % (zx + 22, zy + 138),
+        '<text x="%.1f" y="%.1f" font-size="7.6" font-weight="700" fill="#0369a1">Rowek MasterLED pod spodem (17,2 × 6 mm, oś 39,1)</text>' % (zx + 44, zy + 145),
+        '<text x="%.1f" y="%.1f" font-size="7.4" font-weight="800" fill="#166534">Drel Ø8×250 (6.2) + prowadnica 3D • FLAGA TAŚMY: 140,0 mm!</text>' % (zx + 22, zy + 157),
+    ])
+
+    out.append('</svg></div></div>')
+    return '\n'.join(out)
+
+
+def build_cutout_sheet_kuchnia(otwory, formatki, model):
+    """Rysunki wycięć ręcznych kuchni (Krok 01) generowane programowo w ŚCISŁEJ skali 1:1."""
+    by_code = {p['code']: p for p in otwory}
+    fmap = _get_formatki_map(formatki)
+    boards_m, _ = _get_model_boards(model)
+
+    s_full = 0.21  # wspólna pełna skala dla 4 płyt 1154 mm (242.3 px wys.)
+    s_zoom = 0.45  # wspólna skala powiększenia strefy cięcia (516 mm → 232.2 px szer.)
+    s_shlf = 0.50  # wspólna skala dla półek SOP i SOD (257 × 142 px)
+
+    def _side_full_and_zoom(code, title, note, zoom_y_lo, zoom_y_hi, cut_draw, band_left=True, face_lbl='WIDOK OD +X', foot_txt=''):
+        p = by_code[code]
+        w_ax, h_ax = 'z', 'y'
+        if code in ('WST', 'SOT'):
+            w_ax, h_ax = 'x', 'y'
+        x0, x1 = p['lo'][w_ax], p['hi'][w_ax]
+        y0, y1 = p['lo'][h_ax], p['hi'][h_ax]
+        dw, dh = x1 - x0, y1 - y0
+        # flip_w=True dla +X (SOB-2, WSB-2) oraz dla -Z (WST, SOT)
+        flip_w = True
+        band_map = _ku_band_edges(code, fmap)
+
+        W, H = 430, 310
+        # Lewa część: pełna sylwetka 1:1
+        fw, fh = dw * s_full, dh * s_full
+        fx, fy = 22.0 + (116.0 - fw) / 2.0, 28.0 + (248.0 - fh) / 2.0
+
+        def ftx(wx):
+            frac = (wx - x0) / dw
+            return fx + ((1.0 - frac) if flip_w else frac) * fw
+
+        def fty(wy):
+            return fy + (1.0 - (wy - y0) / dh) * fh
+
+        # Prawa część: powiększony wycinek strefy cięcia również w 1:1
+        z_dh = zoom_y_hi - zoom_y_lo
+        zw, zh = dw * s_zoom, z_dh * s_zoom
+        zx = 166.0 + (248.0 - zw) / 2.0
+        zy = 38.0 + (205.0 - zh) / 2.0
+        clip_id = 'clip-ku-%s' % code.lower().replace('-', '')
+
+        def ztx(wx):
+            frac = (wx - x0) / dw
+            return zx + ((1.0 - frac) if flip_w else frac) * zw
+
+        def zty(wy):
+            return zy + (1.0 - (wy - zoom_y_lo) / z_dh) * zh
+
+        parts = [
+            '<div class="ortho-card">',
+            '<div class="ortho-title">%s</div>' % title,
+            '<svg viewBox="0 0 %d %d" class="ortho-svg">' % (W, H),
+            '<defs><clipPath id="%s"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></clipPath></defs>' % (clip_id, zx - 4, zy - 4, zw + 8, zh + 8),
+            '<text x="%.1f" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">CAŁA PŁYTA 1:1 (%.2f px/mm)</text>' % (fx + fw / 2.0, s_full),
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" data-board="%s" data-mm-w="%g" data-mm-h="%g" fill="#f3ebd8" stroke="#141413" stroke-width="1.5"/>' % (fx, fy, fw, fh, esc(code), dw, dh),
+        ]
+        if boards_m.get(code, {}).get('sloje'):
+            parts.append(_draw_wood_grain(fx, fy, fw, fh, vertical=True, show_badge=False))
+        f_shape, _ = cut_draw(ftx, fty, s_full, False)
+        parts.append(f_shape)
+        if band_map:
+            parts.append(_draw_abs_band_edges(p, w_ax, h_ax, band_map, fx, fy, fw, fh, flip_w=flip_w))
+        # Ramka pokazująca strefę zoomu na pełnej sylwetce
+        parts.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#0369a1" stroke-width="1.1" stroke-dasharray="3,2"/>' % (fx - 2, fty(zoom_y_hi), fw + 4, (zoom_y_hi - zoom_y_lo) * s_full))
+        parts.append(_draw_dim_line_h(fx, fx + fw, fy + fh + 11.5, '%g' % dw))
+        parts.append(_draw_dim_line_v(fy, fy + fh, fx - 12.0, '%g' % dh, side='left'))
+
+        # Zoom 1:1 (wycinek strefy cięcia — zachowuje ścisłe sx == sy == s_zoom)
+        parts.append('<text x="%.1f" y="16" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0369a1">STREFA CIĘCIA 1:1 (%.2f px/mm • %s)</text>' % (zx + zw / 2.0, s_zoom, esc(face_lbl)))
+        parts.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" data-board="%s-ZOOM" data-mm-w="%g" data-mm-h="%g" fill="#f3ebd8" stroke="#141413" stroke-width="1.6"/>' % (zx, zy, zw, zh, esc(code), dw, z_dh))
+        z_shape, z_over = cut_draw(ztx, zty, s_zoom, True)
+        parts.append('<g clip-path="url(#%s)">' % clip_id)
+        if boards_m.get(code, {}).get('sloje'):
+            parts.append(_draw_wood_grain(zx, zy, zw, zh, vertical=True, show_badge=False))
+        parts.append(z_shape)
+        parts.append('</g>')
+        if band_map:
+            parts.append(_draw_abs_band_edges(p, w_ax, h_ax, band_map, zx, zy, zw, zh, flip_w=flip_w))
+        else:
+            parts.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="800" fill="#64748b">BEZ OKLEINY</text>' % (zx + zw / 2.0, zy + zh + 22.0))
+        if z_over:
+            parts.append(z_over)
+        parts.append(_draw_dim_line_h(zx, zx + zw, zy + zh + 11.5, '%g mm' % dw))
+        parts.append(_draw_dim_line_v(zy, zy + zh, zx - 10.0, 'wycinek %g mm' % z_dh, '#0369a1', side='left'))
+        parts.append('<text x="215" y="%d" text-anchor="middle" font-size="8.0" font-weight="800" fill="#1e293b">%s</text>' % (H - 18, esc(note)))
+        parts.append('<text x="215" y="%d" text-anchor="middle" font-size="7.4" font-weight="700" fill="#b91c1c">%s</text>' % (H - 6, esc(foot_txt)))
+        parts.append('</svg></div>')
+        return '\n'.join(parts)
+
+    # 1. SOB-2 Ø160
+    sob2_pil = _ku_pilot_world(by_code['SOB-2'], 'Ø160')
+    def draw_sob2_cut(tx, ty, s, is_zoom):
+        cx, cy = tx(sob2_pil['z']), ty(sob2_pil['y'])
+        r = 80.0 * s
+        shape = (
+            '<circle cx="%.1f" cy="%.1f" r="%.2f" data-mm-r="80" fill="#fee2e2" fill-opacity="0.82" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>'
+            '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#0369a1"/>'
+        ) % (cx, cy, r, cx, cy, 2.8 if is_zoom else 1.8)
+        if not is_zoom:
+            return shape, ''
+        over = ''.join([
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="9.6" font-weight="900" fill="#991b1b" stroke="#fee2e2" stroke-width="2.5" paint-order="stroke">Ø160</text>' % (cx, cy - 8.5),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.1" font-weight="800" fill="#0369a1" stroke="#fee2e2" stroke-width="2.2" paint-order="stroke">⊕ 1053; 109,5</text>' % (cx, cy + 12.0),
+            _draw_dim_line_h(cx, tx(0), ty(2665) - 10.0, '109,5', '#b91c1c'),
+            _draw_dim_line_v(ty(2665), cy, tx(0) + 12.0, '101', '#b91c1c', side='right'),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.5" font-weight="800" fill="#166534" stroke="#fcfbf8" stroke-width="2.4" paint-order="stroke">góra 21 mm pod wierzchem</text>' % (tx(152), ty(2665) - 23.0),
+        ])
+        return shape, over
+
+    # 2. WSB-2 U 140 / R70
+    wsb2_pil = _ku_pilot_world(by_code['WSB-2'], 'Ø140')
+    def draw_wsb2_cut(tx, ty, s, is_zoom):
+        cy = ty(wsb2_pil['y'])
+        xb = tx(0)
+        xm = tx(wsb2_pil['z'])
+        r = 70.0 * s
+        shape = (
+            '<path d="M%.1f %.1f H%.1f A%.2f %.2f 0 0 0 %.1f %.1f H%.1f Z" fill="#fee2e2" fill-opacity="0.86" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>'
+            '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#b91c1c"/>'
+        ) % (xb, cy - r, xm, r, r, xm, cy + r, xb, xm, cy, 2.5 if is_zoom else 1.5)
+        if not is_zoom:
+            return shape, ''
+        ux = xb - (97.0 + 70.0) * s * 0.48
+        over = ''.join([
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.8" font-weight="900" fill="#991b1b" stroke="#fee2e2" stroke-width="2.2" paint-order="stroke">U 140 / R70</text>' % (ux, cy - 8.0),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.4" font-weight="800" fill="#475569" stroke="#fee2e2" stroke-width="2.0" paint-order="stroke">Z=97, Y=2564</text>' % (ux, cy + 12.0),
+            _draw_dim_line_h(xm, xb, ty(2665) - 10.0, '97', '#b91c1c'),
+            _draw_dim_line_h(xm - r, xb, cy + r + 14.0, 'gł. 167 mm', '#b91c1c'),
+        ])
+        return shape, over
+
+    # 3. WST 100×140 (pasek 31 mm od góry, widok -Z => strona WSB-2 PO LEWEJ)
+    def draw_wst_cut(tx, ty, s, is_zoom):
+        xl, xr = min(tx(3186), tx(3086)), max(tx(3186), tx(3086))
+        yt, yb = min(ty(2634), ty(2494)), max(ty(2634), ty(2494))
+        shape = '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fee2e2" fill-opacity="0.86" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>' % (xl, yt, xr - xl, yb - yt)
+        if not is_zoom:
+            return shape, ''
+        over = ''.join([
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="900" fill="#991b1b" stroke="#fee2e2" stroke-width="2.0" paint-order="stroke">100×140</text>' % ((xl + xr) / 2.0, (yt + yb) / 2.0 + 2.5),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.6" font-weight="800" fill="#141413" stroke="#fcfbf8" stroke-width="2.2" paint-order="stroke">PASEK 31 MM</text>' % ((xl + xr) / 2.0, ty(2665) - 5.0),
+            _draw_dim_line_h(xl, xr, yb + 12.0, '100', '#b91c1c'),
+            _draw_dim_line_v(yt, yb, xr + 10.0, '140', '#b91c1c', side='right'),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.4" font-weight="700" fill="#166534">kotwy</text>' % (xr + 42.0, (yt + yb) / 2.0 - 3.0),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.4" font-weight="700" fill="#166534">na prawo</text>' % (xr + 42.0, (yt + yb) / 2.0 + 6.0),
+        ])
+        return shape, over
+
+    # 4. SOT Ø25 (x=2850, y=2180; widok -Z => x=2850 PO LEWEJ)
+    sot_pil = _ku_pilot_world(by_code['SOT'], 'Ø25')
+    def draw_sot_cut(tx, ty, s, is_zoom):
+        cx, cy = tx(sot_pil['x']), ty(sot_pil['y'])
+        r = 12.5 * s
+        shape = '<circle cx="%.1f" cy="%.1f" r="%.2f" data-mm-r="12.5" fill="#fee2e2" fill-opacity="0.9" stroke="#b91c1c" stroke-width="1.5"/>' % (cx, cy, r)
+        if not is_zoom:
+            return shape, ''
+        cxm, cym = tx(2420), ty(2040)
+        over = ''.join([
+            '<text x="%.1f" y="%.1f" text-anchor="start" font-size="8.0" font-weight="900" fill="#991b1b" stroke="#f3ebd8" stroke-width="2.4" paint-order="stroke">Ø25 (X=2850, Y=2180)</text>' % (cx - 2.0, cy - r - 8.0),
+            _draw_dim_line_h(tx(2912), cx, cy + r + 14.0, ''),
+            '<text x="%.1f" y="%.1f" text-anchor="start" font-size="7.2" font-weight="800" fill="#b91c1c" stroke="#f3ebd8" stroke-width="2.4" paint-order="stroke">62 mm od SOB-2</text>' % (tx(2912) + 4.0, cy + r + 26.0),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.0" font-weight="700" fill="#475569">485 mm od góry (669 mm od dołu)</text>' % (tx(2654), cy + 54.0),
+            '<circle cx="%.1f" cy="%.1f" r="%.2f" fill="#f1f5f9" stroke="#64748b" stroke-width="1.1" stroke-dasharray="2,2"/>' % (cxm, cym, 7.5 * s),
+            '<text x="%.1f" y="%.1f" text-anchor="end" font-size="6.1" font-weight="700" fill="#475569">Ø15 (od spodu)</text>' % (cxm - 6.0, cym + 2.0),
+        ])
+        return shape, over
+
+    # 5 & 6. SOP i SOD (514 × 284 mm, wspólna ścisła skala s_shlf = 0.50)
+    sop_pil = _ku_pilot_world(by_code['SOP'], 'Ø170')
+    def _shelf_card(code, title, center_from_rear, note, foot_txt, extra_right=False, highlight_bg='#f3ebd8'):
+        p = by_code[code]
+        dw, dh = p['DL'], p['SZ']  # 514, 284
+        bw, bh = dw * s_shlf, dh * s_shlf
+        W, H = 430, 260
+        ox = (W - bw) / 2.0
+        oy = 44.0
+
+        def tx(wx):
+            return ox + (wx - p['lo']['x']) * s_shlf
+
+        def ty(wz):
+            return oy + (wz - p['lo']['z']) * s_shlf
+
+        cx = tx(2654.0)
+        cy = ty(p['lo']['z'] + center_from_rear)
+        r = 85.0 * s_shlf
+        # Notch 25×25 w tylnym prawym narożniku: x=2886..2911, z=18..43
+        nx, ny = tx(2886.0), ty(18.0)
+        nw, nh = 25.0 * s_shlf, 25.0 * s_shlf
+
+        parts = [
+            '<div class="ortho-card">',
+            '<div class="ortho-title">%s</div>' % title,
+            '<svg viewBox="0 0 %d %d" class="ortho-svg">' % (W, H),
+            '<text x="215" y="15" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">SKALA 1:1 (%.2f px/mm) • WIDOK Z GÓRY (+Y), TYŁ U GÓRY (Z=18)</text>' % s_shlf,
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" data-board="%s" data-mm-w="%g" data-mm-h="%g" fill="%s" stroke="#141413" stroke-width="1.6"/>' % (ox, oy, bw, bh, esc(code), dw, dh, highlight_bg),
+            _draw_wood_grain(ox, oy, bw, bh, vertical=False, show_badge=False),
+            # U 170 / R85 otwarte OD TYŁU (z=18), ścisłe rx == ry == 85 * s_shlf
+            '<path d="M%.1f %.1f V%.1f A%.2f %.2f 0 0 0 %.1f %.1f V%.1f Z" fill="#fee2e2" fill-opacity="0.86" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>' % (cx - r, oy, cy, r, r, cx + r, cy, oy),
+            '<circle cx="%.1f" cy="%.1f" r="2.8" fill="#b91c1c"/>' % (cx, cy),
+        ]
+        if extra_right:
+            # Sugerowane poszerzenie +15–20 mm w prawo po przymiarce kolan
+            parts.append('<path d="M%.1f %.1f V%.1f A%.2f %.2f 0 0 1 %.1f %.1f" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="3,2"/>' % (cx + r + 18 * s_shlf, oy, cy, r, r, cx + 18 * s_shlf, cy + r))
+            parts.append('<text x="%.1f" y="%.1f" text-anchor="start" font-size="6.8" font-weight="800" fill="#b45309">+15–20 mm</text>' % (cx + r + 4, oy + 46))
+        parts.extend([
+            # Podcięcie 25×25
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="2.5,1.5"/>' % (nx, ny, nw, nh),
+            '<text x="%.1f" y="%.1f" text-anchor="start" font-size="7.0" font-weight="800" fill="#b91c1c">25×25</text>' % (ox + bw + 4.5, ny + 9.0),
+            # Gruba pomarańczowa okleina na przedniej krawędzi (Z=302)
+            '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ea580c" stroke-width="4.5"/>' % (ox, oy + bh, ox + bw, oy + bh),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.4" font-weight="900" fill="#9a3412">PRZÓD Z OKLEINĄ ABS (CAŁY — Z=302)</text>' % (ox + bw / 2.0, oy + bh + 12.5),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="9.0" font-weight="900" fill="#991b1b">U 170 / R85</text>' % (cx, cy - 8),
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="7.2" font-weight="800" fill="#b91c1c">śr. %s od tyłu</text>' % (cx, cy + 12, _fmt_mm(center_from_rear)),
+            _draw_dim_line_h(cx - r, cx + r, oy - 7.0, '170 mm', '#b91c1c'),
+            _draw_dim_line_v(oy, cy, ox - 12.0, '%s' % _fmt_mm(center_from_rear), '#b91c1c', side='left'),
+            _draw_dim_line_v(oy, oy + bh, ox + bw + 14.0, '284 mm', side='right'),
+            _draw_dim_line_h(ox, ox + bw, oy + bh + 28.0, '514 mm (X=2397..2911)'),
+            '<text x="215" y="%d" text-anchor="middle" font-size="8.0" font-weight="800" fill="#1e293b">%s</text>' % (H - 18, esc(note)),
+            '<text x="215" y="%d" text-anchor="middle" font-size="7.5" font-weight="800" fill="#166534">%s</text>' % (H - 6, esc(foot_txt)),
+            '</svg></div>',
+        ])
+        return '\n'.join(parts)
+
+    return '\n'.join([
+        '<div class="ortho-grid">',
+        _side_full_and_zoom(
+            'SOB-2',
+            'SOB-2 (1154 × 304) — DO WYKONANIA Ø160 (CYRKIEL 3D)',
+            'Wokół pilota ⊕ 1053; 109,5 (przewiercić Ø5, frezować z obu stron po ~3 mm!)',
+            2425, 2665, draw_sob2_cut, face_lbl='OD WS +X', foot_txt='WYJĄĆ TULEJKĘ CENTRUJĄCĄ PRZED WŁĄCZENIEM FREZARKI!'
+        ),
+        _side_full_and_zoom(
+            'WSB-2',
+            'WSB-2 (1154 × 300) — KONTROLA U 140 / R70',
+            'Otwarte od tyłu Z=0 • środek Z=97, Y=2564 (1053 od dołu)',
+            2425, 2665, draw_wsb2_cut, face_lbl='OD ŚCIANKI +X', foot_txt='Sprawdź luz wokół rury RU Ø130 (wystaje 115 mm)'
+        ),
+        _side_full_and_zoom(
+            'WST',
+            'WST (1154 × 256) — KONTROLA 100 × 140 (PASEK 31 MM)',
+            'Od strony WSB-2 (na widoku -Z po lewej) • X=3086..3186, Y=2494..2634',
+            2425, 2665, draw_wst_cut, face_lbl='OD ŚCIANY -Z', foot_txt='BEZ OKLEINY — górne kotwy na lewo od wycięcia (patrząc od kuchni)'
+        ),
+        _side_full_and_zoom(
+            'SOT',
+            'SOT (1154 × 516) — KONTROLA Ø25 (PRZEWÓD OKAPU)',
+            'Środek X=2850, Y=2180 (62 mm od SOB-2, 485 mm od góry)',
+            2000, 2280, draw_sot_cut, face_lbl='OD ŚCIANY -Z', foot_txt='BEZ OKLEINY — KU9-06: przewód z przelotką PRZED dosunięciem SO!'
+        ),
+        _shelf_card(
+            'SOP',
+            'SOP (514 × 284) — U 170 / R85 + 25×25',
+            sop_pil['z'] - by_code['SOP']['lo']['z'],
+            'Pion Ø150: po przymiarce kolan 15° poszerzyć U o 15–20 mm w prawo!',
+            'Otwarte od tyłu Z=18 — przód z okleiną cały (zabezpieczyć silikonem)',
+            extra_right=True
+        ),
+        _shelf_card(
+            'SOD',
+            'SOD (514 × 284) — KU9-02: U 170 / R85 OTWARTE OD TYŁU!',
+            120.0,
+            'Środek 120 mm od tylnej krawędzi (Z=138, zostaje 79 mm przodu)',
+            'PRZÓD CAŁY Z OKLEINĄ — WSUWANA NA 4× 1D.10 BEZ KOLIZJI!',
+            extra_right=False,
+            highlight_bg='#fff4d6'
+        ),
+        '</div>',
+    ])
+
+
+def build_widening_map_html(otwory, formatki, model):
+    _verify_all_holes(otwory)
+    by_code = {p['code']: p for p in otwory}
+    fmap = _get_formatki_map(formatki)
+    boards_m, _ = _get_model_boards(model)
+
+    s_vert = 0.25  # wspólna ścisła skala 1:1 dla wszystkich 5 płyt pionowych 1154 mm (wys. = 288.5 px)
+    vw, vh = 300, 395
+
+    sob2_pil = _ku_pilot_world(by_code['SOB-2'], 'Ø160')
+    def cut_sob2(tx, ty, ox, oy, bw, bh, s):
+        cx, cy = tx(sob2_pil['z']), ty(sob2_pil['y'])
+        r = 80.0 * s
+        return (
+            '<circle cx="%.1f" cy="%.1f" r="%.2f" data-mm-r="80" fill="#e0f2fe" fill-opacity="0.72" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="3,2"/>'
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.4" font-weight="800" fill="#0369a1" stroke="#e0f2fe" stroke-width="2.0" paint-order="stroke">Ø160</text>'
+        ) % (cx, cy, r, cx, cy - r + 9.0)
+
+    wsb2_pil = _ku_pilot_world(by_code['WSB-2'], 'Ø140')
+    def cut_wsb2(tx, ty, ox, oy, bw, bh, s):
+        cy = ty(wsb2_pil['y'])
         x_back = tx(0)
-        x_mid = tx(97)
-        ry = 70 * sy
+        x_mid = tx(wsb2_pil['z'])
+        r = 70.0 * s
         sweep = 0 if x_mid < x_back else 1
-        lx = tx(150)
-        return '<path d="M%.1f %.1f H%.1f A%.1f %.1f 0 0 %d %.1f %.1f H%.1f Z" fill="#fee2e2" fill-opacity="0.65" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">U 140</text>' % (x_back, cy - ry, x_mid, 70 * sx, ry, sweep, x_mid, cy + ry, x_back, lx, cy + ry + 8.5)
+        return (
+            '<path d="M%.1f %.1f H%.1f A%.2f %.2f 0 0 %d %.1f %.1f H%.1f Z" fill="#fee2e2" fill-opacity="0.68" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>'
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.4" font-weight="800" fill="#991b1b">U 140</text>'
+        ) % (x_back, cy - r, x_mid, r, r, sweep, x_mid, cy + r, x_back, ox + bw / 2.0, cy + r + 8.5)
 
-    def cut_sot(tx, ty, ox, oy, bw, bh, sx, sy):
-        cx, cy = tx(2850), ty(2180)
-        return '<circle cx="%.1f" cy="%.1f" r="8.5" fill="#fee2e2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">Ø25</text>' % (cx, cy, cx, cy - 11)
+    sot_pil = _ku_pilot_world(by_code['SOT'], 'Ø25')
+    def cut_sot(tx, ty, ox, oy, bw, bh, s):
+        cx, cy = tx(sot_pil['x']), ty(sot_pil['y'])
+        r = 12.5 * s
+        return (
+            '<circle cx="%.1f" cy="%.1f" r="%.2f" data-mm-r="12.5" fill="#fee2e2" fill-opacity="0.78" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="2.5,1.5"/>'
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.4" font-weight="800" fill="#991b1b">Ø25</text>'
+        ) % (cx, cy, r, cx, cy - r - 3.5)
 
-    def cut_wst(tx, ty, ox, oy, bw, bh, sx, sy):
-        # x 3086..3186, y 2494..2634
+    def cut_wst(tx, ty, ox, oy, bw, bh, s):
         xl, xr = min(tx(3086), tx(3186)), max(tx(3086), tx(3186))
         yt, yb = min(ty(2634), ty(2494)), max(ty(2634), ty(2494))
-        return '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fee2e2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/><text x="%.1f" y="%.1f" text-anchor="middle" font-size="6.5" font-weight="800" fill="#991b1b">100×140</text>' % (xl, yt, xr - xl, yb - yt, (xl + xr) / 2, (yt + yb) / 2 + 2.3)
+        return (
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fee2e2" fill-opacity="0.74" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>'
+            '<text x="%.1f" y="%.1f" text-anchor="start" font-size="6.0" font-weight="800" fill="#991b1b" stroke="#f3ebd8" stroke-width="2.0" paint-order="stroke">100×140</text>'
+        ) % (xl, yt, xr - xl, yb - yt, xr + 3.5, (yt + yb) / 2.0 + 2.0)
 
     sob2 = by_code['SOB-2']
     wsb2 = by_code['WSB-2']
@@ -1857,17 +2817,22 @@ def build_widening_map_html(otwory):
     wst = by_code['WST']
     sob1 = by_code['SOB-1']
 
-    # Weryfikacja sumy z otwory.json
+    # Weryfikacja sum z otwory.json
     total_ok = 0
     for code in ('SOB-2', 'SOT', 'WSB-2', 'WST'):
         total_ok += sum(1 for h in by_code[code]['holes'] if h['kind'] == 'FACE' and h['d'] == 5 and not h.get('pin') and not h.get('pilot'))
     assert total_ok == 28, 'Oczekiwano 28 otworów Ø5→Ø7 w kuchni, wyszło %d' % total_ok
+    total_blind_5 = sum(
+        1 for p in otwory for h in p['holes']
+        if h['kind'] == 'FACE' and h['d'] == 5 and (h.get('pin') or h.get('pilot'))
+    )
+    assert total_blind_5 == 24, 'Oczekiwano 24 ślepych Ø5 w kuchni, wyszło %d' % total_blind_5
 
     return '''
     <section id="otwory-powiekszenie" class="inv-section">
       <div class="inv-head">
         <h2>01B. Mapa otworów do powiększenia (Ø5 → Ø7 + fazownik) i lista „NIE RUSZAĆ”</h2>
-        <span class="badge">28× Ø5→Ø7 • 24× ślepe Ø5 (NIE!) • 8× Ø8×35→85</span>
+        <span class="badge">28× Ø5→Ø7 • 24× ślepe Ø5 (w tym ⊕ Ø160) • 8× Ø8×35→85</span>
       </div>
       <div class="taknie-grid" style="margin-top:8px">
         <div class="tak-box">
@@ -1876,73 +2841,127 @@ def build_widening_map_html(otwory):
         </div>
         <div class="nie-box">
           <div class="tn-badge nie-badge">NIE &#10007; — ZOSTAWIĆ W SPOKOJU!</div>
-          <p><strong>Ślepe Ø5 (dno na 5 / 10 / 11 mm):</strong> <code>24×</code> otworów pod podpórki półek, trzpienie <code>Minifix B24</code> i środki otwornic (w tym <code>1× SOP Ø5×5</code>) — <strong>nie wiercić Ø7!</strong> Nie ruszać też małych pilotów <strong><code>Ø3</code></strong> ani otworów <strong><code>Ø4</code> w krawędziach</strong> (tam wkręca się gwint konfirmatu!).</p>
+          <p><strong>Ślepe Ø5 (dno na 5 / 10 / 11 mm):</strong> <code>24×</code> otworów w <code>otwory.json</code> — pod podpórki półek, trzpienie <code>Minifix B24</code> i środki otwornic (w tym <strong><code>⊕</code> środek cyrkla <code>Ø160</code> w <code>SOB-2</code></strong> oraz <code>1× SOP Ø5×5</code>) — <strong>nie wiercić Ø7!</strong> Nie ruszać też małych pilotów <strong><code>Ø3</code></strong> ani otworów <strong><code>Ø4</code> w krawędziach</strong> (tam wkręca się gwint konfirmatu!).</p>
         </div>
       </div>
       <div class="hm-legend">
         <span class="hm-lg-item"><span class="hm-dot hm-dot-ok"></span><strong>POSZERZYĆ Ø5 → Ø7 na wylot + fazownik na TYM licu</strong></span>
-        <span class="hm-lg-item"><span class="hm-dot hm-dot-no">&#10005;</span><strong>NIE RUSZAĆ (ślepe Ø5: podpórki / B24 / środki)</strong></span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-no">&#10005;</span><strong>NIE RUSZAĆ (ślepe Ø5: podpórki / B24)</strong></span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-ctr">&#8853;</span><strong>ŚRODEK CYRKLA / OTWORNICY (Ø5×5 — NIE Ø7!)</strong></span>
         <span class="hm-lg-item"><span class="hm-dot hm-dot-pilot"></span>NIE RUSZAĆ (piloty Ø3: okap / prowadniki F1)</span>
+        <span class="hm-lg-item"><span class="hm-dot hm-dot-dowel"></span>Ø8×10 kołki (SOB-1)</span>
         <span class="hm-lg-item"><span class="hm-dot hm-dot-deep"></span>Czoła P1/P3: Ø8×35 → <strong>pogłębić do 85</strong></span>
+        <span class="hm-lg-item"><span class="hm-bar-abs"></span>Okleina ABS</span>
       </div>
+      %s
+      <div class="scroll-hint">← Przewiń tabelę w bok, aby zobaczyć wszystkie kolumny →</div>
       <div class="table-wrap">
         <table class="inv-table">
           <thead>
             <tr><th>FORMATKA (MM)</th><th>DO POSZERZENIA Ø5 → Ø7</th><th>PO KTÓREJ STRONIE FAZOWNIK 10,4 MM</th><th>CZEGO NIE RUSZAĆ NA TEJ FORMATCE</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong><code>SOB-2</code></strong> (1154×304)</td><td><strong>10×</strong> (6× od WS + 4× od SO)</td><td><strong>Od WS (+X):</strong> 4× tył (<code>SOT</code>, 9 mm od tyłu) + 2× góra (<code>SOW</code>, 9 mm od góry, 215/265 mm od tyłu).<br><strong>Od SO (-X):</strong> 2× dół (<code>WSD</code>, 9 mm od dołu) + 2× pod skrzynką (<code>WSS</code>, 959 mm od dołu).</td><td><strong>9× ślepe Ø5</strong> (<code>4×</code> podpórki <code>WSP</code> od WS, <code>4×</code> podpórki <code>SOD/SOP</code> od SO, <code>1× Ø5×5</code> środek <code>Ø160</code>) + <strong>8× piloty Ø3</strong> (okap + prowadniki F1).</td></tr>
-            <tr><td><strong><code>SOT</code></strong> (1154×516)</td><td><strong>3×</strong></td><td><strong>Od zewnątrz / ściany głównej (-Z):</strong> 3× przy samej górnej krawędzi (<code>SOW</code>, 9 mm od góry, 50 / 258 / 466 mm od lewej).</td><td><strong>1× ślepe Ø5×5</strong> (środek <code>Ø25</code> pod przewód okapu).</td></tr>
-            <tr><td><strong><code>WSB-2</code></strong> (1154×300)</td><td><strong>9×</strong></td><td><strong>Wszystkie 9× od zewnątrz / ścianki (+X):</strong> 3× tył (<code>WST</code>, 9 mm od tyłu) + 2× dół (<code>WSD</code>) + 2× skrzynka (<code>WSS</code>, 959 mm od dołu) + 2× góra (<code>WSW</code>, 215/265 mm od tyłu).</td><td><strong>5× ślepe Ø5</strong> (<code>4×</code> podpórki <code>WSP-1/2</code> od strony wnętrza WS + <code>1× Ø5×5</code> środek wycięcia <code>U 140</code>).</td></tr>
-            <tr><td><strong><code>WST</code></strong> (1154×256)</td><td><strong>6×</strong></td><td><strong>Wszystkie 6× od zewnątrz / ściany głównej (-Z):</strong> 2× góra (<code>WSW</code>, 9 mm od góry), 2× skrzynka (<code>WSS</code>, 195 mm od góry), 2× dół (<code>WSD</code>, 9 mm od dołu) — po 50 mm od boków.</td><td>Wycięcie <code>100×140</code> (już wykonane).</td></tr>
-            <tr><td><strong><code>SOB-1</code></strong> (1154×304)</td><td><strong>0× (NIC!)</strong></td><td>— (widoczny bok na <code>Minifix B24</code> i kołki!)</td><td><strong>8× ślepe Ø5</strong> (<code>4× Ø5×10</code> <code>SOD/SOP</code> + <code>4× Ø5×11</code> <code>Minifix B24</code>) + <code>4× Ø8×10</code> + <code>2× Ø3×5</code> okap.</td></tr>
+            <tr><td><strong><code>SOB-2</code></strong> (1154×304)</td><td><strong>10×</strong> (6× od WS + 4× od SO)</td><td><strong>Od WS (+X):</strong> 4× tył (<code>SOT</code>, 9 mm od tyłu) + 2× góra (<code>SOW</code>, 9 mm od góry, 215/265 mm od tyłu).<br><strong>Od SO (-X):</strong> 2× dół (<code>WSD</code>, 9 mm od dołu) + 2× pod skrzynką (<code>WSS</code>, 959 mm od dołu).</td><td><strong>8× ślepe Ø5×10</strong> (<code>4×</code> podpórki <code>WSP</code> od WS, <code>4×</code> podpórki <code>SOD/SOP</code> od SO) + <strong><code>1× ⊕ Ø5×5</code> środek cyrkla <code>Ø160</code></strong> (przewiercić Ø5 pod kołek cyrkla, NIE Ø7!) + <strong>8× piloty Ø3</strong>.</td></tr>
+            <tr><td><strong><code>SOT</code></strong> (1154×516)</td><td><strong>3×</strong></td><td><strong>Od zewnątrz / ściany głównej (-Z):</strong> 3× przy samej górnej krawędzi (<code>SOW</code>, 9 mm od góry, 50 / 258 / 466 mm od lewej).</td><td><strong>1× ⊕ Ø5×5</strong> (środek <code>Ø25</code> pod przewód okapu) + <strong>3× Ø15×14 Minifix</strong> od środka (nie ruszać!).</td></tr>
+            <tr><td><strong><code>WSB-2</code></strong> (1154×300)</td><td><strong>9×</strong></td><td><strong>Wszystkie 9× od zewnątrz / ścianki (+X):</strong> 3× tył (<code>WST</code>, 9 mm od tyłu) + 2× dół (<code>WSD</code>) + 2× skrzynka (<code>WSS</code>, 959 mm od dołu) + 2× góra (<code>WSW</code>, 215/265 mm od tyłu).</td><td><strong>4× ślepe Ø5×10</strong> (podpórki <code>WSP-1/2</code> od wnętrza WS) + <strong>1× ⊕ Ø5×5</strong> (środek wycięcia <code>U 140</code>).</td></tr>
+            <tr><td><strong><code>WST</code></strong> (1154×256)</td><td><strong>6×</strong></td><td><strong>Wszystkie 6× od zewnątrz / ściany głównej (-Z):</strong> 2× góra (<code>WSW</code>, 9 mm od góry), 2× skrzynka (<code>WSS</code>, 195 mm od góry), 2× dół (<code>WSD</code>, 9 mm od dołu) — po 50 mm od boków.</td><td>Wycięcie <code>100×140</code> (już wykonane) + <strong>BEZ okleiny</strong>.</td></tr>
+            <tr><td><strong><code>SOB-1</code></strong> (1154×304)</td><td><strong>0× (NIC!)</strong></td><td>— (widoczny bok na <code>Minifix B24</code> i kołki!)</td><td><strong>8× ślepe Ø5</strong> (<code>4× Ø5×10</code> <code>SOD/SOP</code> + <code>4× Ø5×11</code> <code>Minifix B24</code>) + <strong><code>4× Ø8×10</code></strong> + <code>2× Ø3×5</code> okap.</td></tr>
             <tr><td><strong><code>P1</code> / <code>P3</code></strong> (804×400 / 1978×200)</td><td><strong>0× Ø5</strong></td><td>— (średnica <code>Ø8</code> BEZ zmian!)</td><td><strong>8× otwory w czole Ø8×35:</strong> <strong>pogłębić do 85 mm</strong> wiertłem <code>Drel Ø8×250</code> w prowadnicy 3D (<code>P1</code>: 3×, <code>P3</code>: 5×).</td></tr>
             <tr><td><strong><code>SOP</code>, <code>SOD</code>, <code>SOW</code>, <code>WSD</code>, <code>WSS</code>, <code>WSW</code>, <code>WSZ</code>, <code>WSP-1/2</code>, <code>F1</code></strong></td><td><strong>0×</strong></td><td>—</td><td><code>SOP</code>: <code>1× Ø5×5</code> środek <code>U 170</code>; pozostałe: wszystkie <strong><code>Ø4</code> w krawędziach</strong> i puszki <code>Ø35</code> w <code>F1</code> zostawić bez zmian!</td></tr>
           </tbody>
         </table>
       </div>
       <div class="hm-grid">
+        %s
         <div class="hm-card hm-card-wide">
-          <div class="hm-title"><span><code>SOB-2</code> (1154 × 304 mm) — OBIE STRONY!</span><span class="hm-pill hm-pill-ok">10× Ø5→Ø7 • 9× NIE</span></div>
-          <div class="hm-sub">Najbardziej podchwytliwa płyta w kuchni: ma <strong>19 otworów Ø5</strong> (10 przelotowych do poszerzenia i 9 ślepych, których NIE wolno ruszać). 6 fazowników robisz od strony WS, a 4 od strony SO!</div>
+          <div class="hm-head-row">
+            %s
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>SOB-2</code> (1154 × 304 mm) — OBIE STRONY! (skala 1:1 = %.2f px/mm)</span><span class="hm-pill hm-pill-ok">10× Ø5→Ø7 • 8× ślepe + 1× ⊕ Ø160</span></div>
+              <div class="hm-sub">Najbardziej podchwytliwa płyta w kuchni: <strong>10×</strong> przelotowe do poszerzenia, <strong>8×</strong> ślepe <code>Ø5×10</code> (NIE ruszać!), <strong><code>1× ⊕ Ø5×5</code></strong> (środek cyrkla <code>Ø160</code> — przewiercić <code>Ø5</code> pod kołek, <strong>NIE <code>Ø7</code>!</strong>) oraz <strong>8× piloty <code>Ø3</code></strong>.</div>
+            </div>
+          </div>
+          %s
           <div class="hm-subgrid">
-            <div><div class="hm-face-lbl">Strona od WS (+X) — fazownik dla 6× zielonych</div>%s</div>
-            <div><div class="hm-face-lbl">Strona od SO (-X) — fazownik dla 4× zielonych</div>%s</div>
+            <div><div class="hm-face-lbl">Strona od WS (+X) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (6×)</div>%s</div>
+            <div><div class="hm-face-lbl">Strona od SO (-X) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (4×)</div>%s</div>
           </div>
         </div>
         <div class="hm-card hm-card-wide">
-          <div class="hm-title"><span><code>WSB-2</code> (1154 × 300 mm) — OBIE STRONY</span><span class="hm-pill hm-pill-ok">9× Ø5→Ø7 • 5× NIE</span></div>
-          <div class="hm-sub">Wszystkie 9 fazowników robisz <strong>od zewnątrz (od ścianki)</strong> — wpuścić łby <strong>~0,5 mm poniżej lica</strong> (zostaje tylko 2 mm luzu do ścianki!). Na wewnętrznym licu od WS są wyłącznie ślepe otwory pod podpórki.</div>
+          <div class="hm-head-row">
+            %s
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>WSB-2</code> (1154 × 300 mm) — OBIE STRONY (skala 1:1 = %.2f px/mm)</span><span class="hm-pill hm-pill-ok">9× Ø5→Ø7 • 4× ślepe + 1× ⊕ U 140</span></div>
+              <div class="hm-sub">Wszystkie 9 fazowników robisz <strong>od zewnątrz (od ścianki +X)</strong> — wpuścić łby <strong>~0,5 mm poniżej lica</strong> (zostaje tylko 2 mm luzu do ścianki!). Na wewnętrznym licu od <code>WS</code> są wyłącznie ślepe otwory pod podpórki.</div>
+            </div>
+          </div>
+          %s
           <div class="hm-subgrid">
-            <div><div class="hm-face-lbl">Strona od ścianki (+X) — fazownik dla 9× zielonych</div>%s</div>
-            <div><div class="hm-face-lbl">Strona od wnętrza WS (-X) — TYLKO NIE!</div>%s</div>
+            <div><div class="hm-face-lbl">Strona od ścianki (+X) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (9×)</div>%s</div>
+            <div><div class="hm-face-lbl">Strona od wnętrza WS (-X) — Tylko ślepe / orientacyjne — NIE wiercić Ø7!</div>%s</div>
           </div>
         </div>
         <div class="hm-card">
-          <div class="hm-title"><span><code>SOT</code> (1154 × 516 mm)</span><span class="hm-pill hm-pill-ok">3× Ø5→Ø7 • 1× NIE</span></div>
-          <div class="hm-sub">Fazownik <strong>od zewnątrz (od ściany głównej)</strong> dla 3 otworów przy samej górnej krawędzi (<code>SOW</code>). Otworu <code>Ø5×5</code> (<code>Ø25</code>) nie poszerzać na <code>Ø7</code>.</div>
+          <div class="hm-head-row">
+            %s
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>SOT</code> (1154 × 516 mm)</span><span class="hm-pill hm-pill-ok">3× Ø5→Ø7 • 1× ⊕ Ø25</span></div>
+              <div class="hm-sub">Skala 1:1 (%.2f px/mm). Otworu <code>Ø5×5</code> (<code>Ø25</code>) nie poszerzać na <code>Ø7</code>! Przerywane <code>Ø15</code> to gniazda Minifix od spodu.</div>
+            </div>
+          </div>
+          %s
+          <div class="hm-face-lbl">Strona od ściany (-Z) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (3×)</div>
           %s
         </div>
         <div class="hm-card">
-          <div class="hm-title"><span><code>WST</code> (1154 × 256 mm)</span><span class="hm-pill hm-pill-ok">6× Ø5→Ø7</span></div>
-          <div class="hm-sub">Fazownik <strong>od zewnątrz (od ściany głównej)</strong>: 2× góra (<code>WSW</code>), 2× pod skrzynką (<code>WSS</code>, 195 mm od góry) i 2× dół (<code>WSD</code>).</div>
+          <div class="hm-head-row">
+            %s
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>WST</code> (1154 × 256 mm)</span><span class="hm-pill hm-pill-ok">6× Ø5→Ø7</span></div>
+              <div class="hm-sub">Skala 1:1 (%.2f px/mm). 2× góra (<code>WSW</code>), 2× pod skrzynką (<code>WSS</code>, 195 mm od góry) i 2× dół (<code>WSD</code>).</div>
+            </div>
+          </div>
+          %s
+          <div class="hm-face-lbl">Strona od ściany (-Z) — 1) Wiertło Ø7 na wylot + 2) Fazownik 10,4 mm NA TYM LICU (6×)</div>
           %s
         </div>
         <div class="hm-card hm-card-wide hm-card-stop">
-          <div class="hm-title"><span><code>SOB-1</code> (1154 × 304 mm) — WIDOCZNY BOK</span><span class="hm-pill hm-pill-no">0× Ø7 — NIC NIE POSZERZAĆ!</span></div>
-          <div class="hm-sub">Wszystkie 8 otworów <code>Ø5</code> od wnętrza <code>SO</code> są <strong>ślepe</strong> (<code>4× Ø5×10</code> podpórki <code>SOD/SOP</code> + <code>4× Ø5×11</code> krótkie trzpienie <code>Minifix B24</code>). Zewnętrzne lico jest gładkie!</div>
+          <div class="hm-head-row">
+            %s
+            <div style="flex:1;min-width:0">
+              <div class="hm-title"><span><code>SOB-1</code> (1154 × 304 mm) — WIDOCZNY BOK (skala 1:1 = %.2f px/mm)</span><span class="hm-pill hm-pill-no">0× Ø7 — NIC NIE POSZERZAĆ!</span></div>
+              <div class="hm-sub">Wszystkie 8 otworów <code>Ø5</code> od wnętrza <code>SO</code> są <strong>ślepe</strong> (<code>4× Ø5×10</code> podpórki <code>SOD/SOP</code> + <code>4× Ø5×11</code> krótkie trzpienie <code>Minifix B24</code>), plus <strong><code>4×</code> grube <code>Ø8×10</code></strong> pod kołki i <code>2× Ø3×5</code> okap. Zewnętrzne lico jest gładkie!</div>
+            </div>
+          </div>
           %s
+          <div class="hm-subgrid">
+            <div><div class="hm-face-lbl">Strona od wnętrza SO (+X) — Tylko ślepe / orientacyjne — NIE wiercić Ø7!</div>%s</div>
+            <div><div class="hm-face-lbl">Strona zewnętrzna (-X) — Gładkie lico — 0 otworów, NIE wiercić!</div>%s</div>
+          </div>
         </div>
       </div>
     </section>
     ''' % (
-        _render_kuchnia_face_svg(sob2, 'A', 'z', 'y', ('PRZÓD (OKLEINA)', 'TYŁ', 'GÓRA (SOW)', 'DÓŁ'), flip_w=True, cutout_fn=cut_sob2),
-        _render_kuchnia_face_svg(sob2, 'B', 'z', 'y', ('TYŁ', 'PRZÓD (OKLEINA)', 'GÓRA (SOW)', 'DÓŁ'), flip_w=False, cutout_fn=cut_sob2),
-        _render_kuchnia_face_svg(wsb2, 'A', 'z', 'y', ('PRZÓD (OKLEINA)', 'TYŁ', 'GÓRA (WSW)', 'DÓŁ'), flip_w=True, cutout_fn=cut_wsb2),
-        _render_kuchnia_face_svg(wsb2, 'B', 'z', 'y', ('TYŁ', 'PRZÓD (OKLEINA)', 'GÓRA (WSW)', 'DÓŁ'), flip_w=False, cutout_fn=cut_wsb2),
-        _render_kuchnia_face_svg(sot, 'B', 'x', 'y', ('PRAWA (SOB-2)', 'LEWA (SOB-1)', 'GÓRA (SOW)', 'DÓŁ'), flip_w=True, cutout_fn=cut_sot),
-        _render_kuchnia_face_svg(wst, 'B', 'x', 'y', ('PRAWA (WSB-2)', 'LEWA (SOB-2)', 'GÓRA (WSW)', 'DÓŁ'), flip_w=True, cutout_fn=cut_wst),
-        _render_kuchnia_face_svg(sob1, 'A', 'z', 'y', ('PRZÓD (OKLEINA)', 'TYŁ', 'GÓRA', 'DÓŁ'), flip_w=True, cutout_fn=None, width=420, height=205),
+        _render_ku_compare_strip(otwory, formatki, model),
+        _render_ku_p1_p3_card(otwory, formatki, model),
+        _render_ku_mini_loc('SOB-2'), s_vert,
+        _ku_howto_box('Jak rozpoznać i jak położyć na stole', '<code>SOB-2</code> (<strong>304 mm</strong>) ma <strong>10×</strong> przelotowe + <strong><code>⊕</code> środek <code>Ø160</code></strong> + <strong><code>8× Ø3</code></strong> (bez wycięcia <code>U</code>!). Na start połóż stroną z <strong><code>6× Ø3</code></strong> (prowadniki <code>F1</code>) <strong>do stołu</strong> i okleiną po lewej → fazujesz 6× zielone (<code>+X</code>); potem odwróć i sfazuj 4× zielone (<code>-X</code>).'),
+        _render_kuchnia_face_svg(sob2, 'A', 'z', 'y', ('PRZÓD (OKLEINA)', 'TYŁ', 'GÓRA (SOW)', 'DÓŁ'), s_vert, fmap, boards_m, flip_w=True, cutout_fn=cut_sob2, width=vw, height=vh, extra_note='⊕ (1053; 109,5) = środek cyrkla Ø160 — NIE Ø7!'),
+        _render_kuchnia_face_svg(sob2, 'B', 'z', 'y', ('TYŁ', 'PRZÓD (OKLEINA)', 'GÓRA (SOW)', 'DÓŁ'), s_vert, fmap, boards_m, flip_w=False, cutout_fn=cut_sob2, width=vw, height=vh),
+        _render_ku_mini_loc('WSB-2'), s_vert,
+        _ku_howto_box('Jak rozpoznać i jak położyć na stole', '<code>WSB-2</code> (<strong>300 mm</strong> — o 4 mm węższa od <code>SOB-1/2</code>!) ma wycięcie <strong><code>U 140 / R70</code></strong> od tyłu + <strong>9×</strong> przelotowe + <strong><code>0× Ø3</code></strong>. Połóż stroną z <code>4×</code> ślepymi <code>Ø5×10</code> (<code>WSP</code>) <strong>do stołu</strong> i okleiną po lewej — łby wpuścić <code>-0,5 mm</code>!'),
+        _render_kuchnia_face_svg(wsb2, 'A', 'z', 'y', ('PRZÓD (OKLEINA)', 'TYŁ', 'GÓRA (WSW)', 'DÓŁ'), s_vert, fmap, boards_m, flip_w=True, cutout_fn=cut_wsb2, width=vw, height=vh, extra_note='Łby konfirmatów wpuścić -0,5 mm!'),
+        _render_kuchnia_face_svg(wsb2, 'B', 'z', 'y', ('TYŁ', 'PRZÓD (OKLEINA)', 'GÓRA (WSW)', 'DÓŁ'), s_vert, fmap, boards_m, flip_w=False, cutout_fn=cut_wsb2, width=vw, height=vh),
+        _render_ku_mini_loc('SOT'), s_vert,
+        _ku_howto_box('Jak rozpoznać i jak położyć na stole', '<code>SOT</code> (<code>1154×516</code>, <strong>BEZ okleiny</strong>): od środka ma <strong><code>3×</code> duże gniazda <code>Ø15×14</code> Minifix</strong> → połóż dużymi gniazdami <strong><code>Ø15</code> DO STOŁU</strong>! Wtedy u góry masz dokładnie <code>3× Ø5→Ø7</code> przy górnej krawędzi (<code>SOW</code>).'),
+        _render_kuchnia_face_svg(sot, 'B', 'x', 'y', ('PRAWA (SOB-2)', 'LEWA (SOB-1)', 'GÓRA (SOW)', 'DÓŁ'), s_vert, fmap, boards_m, flip_w=True, cutout_fn=cut_sot, opp_markers=lambda h: h['d'] == 15, width=vw, height=vh, extra_note='3× Ø15×14 OD SPODU (DO STOŁU!)'),
+        _render_ku_mini_loc('WST'), s_vert,
+        _ku_howto_box('Jak rozpoznać i jak położyć na stole', '<code>WST</code> (<code>1154×256</code>, <strong>BEZ okleiny</strong>, najwęższa z płyt <code>1154 mm</code>) ma wycięcie <strong><code>100×140</code></strong>. Połóż tak, aby wycięcie <code>100×140</code> było po <strong>LEWEJ u góry</strong> (strona <code>WSB-2</code>, widok <code>-Z</code> od ściany głównej) → u góry masz wszystkie <code>6× Ø5→Ø7</code>.'),
+        _render_kuchnia_face_svg(wst, 'B', 'x', 'y', ('PRAWA (WSB-2)', 'LEWA (SOB-2)', 'GÓRA (WSW)', 'DÓŁ'), s_vert, fmap, boards_m, flip_w=True, cutout_fn=cut_wst, width=vw, height=vh),
+        _render_ku_mini_loc('SOB-1'), s_vert,
+        _ku_howto_box('Jak rozpoznać i jak położyć na stole', '<code>SOB-1</code> (<strong>304 mm</strong>) = <strong><code>0×</code> przelotowych</strong>, <strong>gładkie zewnętrzne lico</strong>, od środka <strong><code>4×</code> grube <code>Ø8×10</code></strong> pod kołki (<code>u=1145: 60 i 260 mm</code> od tyłu; <code>u=319, 839: 9 mm</code>) + <code>4× Ø5×11</code> (<code>B24</code>) + <code>4× Ø5×10</code> (<code>SOD/SOP</code>) + <code>2× Ø3×5</code> (okap). Odłóż na bok — NIE wiercić <code>Ø7</code>!'),
+        _render_kuchnia_face_svg(sob1, 'A', 'z', 'y', ('PRZÓD (OKLEINA)', 'TYŁ', 'GÓRA (SOW)', 'DÓŁ'), s_vert, fmap, boards_m, flip_w=True, cutout_fn=None, width=vw, height=vh, extra_note='Kołki Ø8×10 (u=1145): 60 i 260 mm od tyłu — NIE Ø7!'),
+        _render_kuchnia_face_svg(sob1, 'B', 'z', 'y', ('TYŁ', 'PRZÓD (OKLEINA)', 'GÓRA (SOW)', 'DÓŁ'), s_vert, fmap, boards_m, flip_w=False, cutout_fn=None, width=vw, height=vh),
     )
 
 
@@ -1955,13 +2974,14 @@ def main():
 
     toc_chips = ['<a class="toc-chip" href="#inwentarz"><span class="tn">00</span> Inwentarz</a>']
     cards_html = []
-    widening_html = build_widening_map_html(otwory)
+    widening_html = build_widening_map_html(otwory, formatki, model)
+    cutout_html = build_cutout_sheet_kuchnia(otwory, formatki, model)
     for i, st in enumerate(STEPS):
         toc_chips.append(
             '<a id="toc-%s" class="toc-chip" href="#krok-%s"><span class="tn">%s</span> %s</a>'
             % (st['num'], st['num'], st['num'], esc(st['title'].split('(')[0].strip()))
         )
-        cards_html.append(render_step_card(model, i, st))
+        cards_html.append(render_step_card(model, i, st, extra_override=cutout_html if st['num'] == '01' else None))
         if st['num'] == '01':
             toc_chips.append('<a class="toc-chip" href="#otwory-powiekszenie"><span class="tn">01B</span> Otwory Ø5→Ø7</a>')
             cards_html.append(widening_html)
