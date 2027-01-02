@@ -162,5 +162,10 @@ Wszystkie 3 szuflady korzystają z uniwersalnych prowadnic **`Blum MOVENTO 766H7
   - pod ciężką szufladę na buty **`PP-SS`** założyć jednostkę **`Blum T60L7540` (`L3`, `15–40 kg`)**, a `2× T60L7340` (`L1`, `0–20 kg`) pod `PP-S1` / `PP-S2`;
   - rozety drążka `Ø25` przykręcać wkrętami **`Ø3,5 × 16`** (`5.5a`);
   - przed wierceniem `Fischer DuoPower 8 × 65` + `Domax CPW 6,0 × 100` (`ODS = 8 mm`) w ściance łazienki **zmierzyć jej grubość w `PP-D2`** (pod cienką ściankę przy `PP-NS` krótkie kołki np. `8 × 40 S`).
+- 2027-01-02: **audyt widocznych krawędzi przed zamówieniem płyt `PP` (`wspolne/zasady.md`) — 2 braki do dodania przy zamawianiu w `centrum.meble.pl` (i aktualizacji `przedpokoj/reguly.py` w PR zamówieniowym `PP`):**
+  1. **`PP-NSB-1` i `PP-NSB-2`** (`1724 × 100 mm`): dodać okleinę `ABS 0,8 mm` na **dolnej krawędzi `100 mm` (`+ 1SZ dół`)** — między blatem szezlonga `SZW` (`Y = 430`) a `NS` (`Y = 434`) jest `4 mm` szczeliny poza poduszką (`z = 0..100`), widocznej bezpośrednio przy drzwiach wejściowych `D2`!
+  2. **`PP-SGB-1` i `PP-SGB-2`** (`775 × 500 mm`): dodać okleinę `ABS 0,8 mm` na **dolnej krawędzi `775 mm` (`+ 1DL dół`)** — między `SD` (`Y = 2156`) a `SG` (`Y = 2160`) jest `4 mm` szczeliny dylatacyjnej (analogicznie jak ma już sąsiedni pawlacz `PP-PWB`).
+  *(Pozostałe dolne krawędzie na podłodze, dół pawlacza `PWB` oraz górne krawędzie `1DL (góra)` skrzynek szuflad `16 mm` `SS`, `S1`, `S2` są już uwzględnione w `przedpokoj/wyniki/formatki.csv`.)*
+
 
 

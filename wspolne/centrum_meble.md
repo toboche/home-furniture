@@ -136,6 +136,7 @@ Przed kliknięciem **`Do koszyka`** sprawdź w `Podsumowanie kosztów zlecenia`:
    - Pierwszy wiersz (`~12,42 zł/szt.` brutto) = **liczba frontów z szablonem zawiasów**.
    - Drugi wiersz (`~13,65 zł/szt.` brutto) = **łączna liczba sztuk (uwzględniając `SZT`!) wszystkich formatek z `Wręgowaniem i nawiertami` ze wszystkich płyt**.
    - Porównaj obie liczby z sumą kontrolną z `kalkulator_nawierty*.csv` i `zamowienie.md` — to najpewniejszy szybki test, że żaden wiersz nie został pominięty!
+4b. **Okleina wszystkich widocznych krawędzi (`wspolne/zasady.md`):** zanim dodasz rozkrój do koszyka, sprawdź poza frontami i krawędziami przednimi także: **spody szafek wiszących (`-Y`)**, **dolne krawędzie stojące na kafelkach/podłodze**, **krawędzie w szczelinach dylatacyjnych `≥ 2 mm` i uskokach między modułami** oraz **górne krawędzie (`+Y`) ścianek skrzynek szuflad `16 mm`** (bez oklejania dolnych krawędzi boków szuflad pod prowadnice `MOVENTO`!).
 5. **Koszyk (`/koszyk/`):** po kliknięciu `Do koszyka` sprawdź, że w koszyku jest właściwy numer rozkroju, termin, kwota i opcja odpadów (`NIE chcę odpadów` / `+5 PLN`). Zatrzymaj się na `/koszyk/` — **bez przechodzenia do kasy i bez płatności** aż do niezależnej weryfikacji przez użytkowników/agentów pomieszczeń.
 
 ---

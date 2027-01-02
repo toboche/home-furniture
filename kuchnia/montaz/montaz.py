@@ -19,6 +19,10 @@ POLKA_KAM = {'cel': [1150, 1550, 240], 'oko': [2250, 2420, 2200]}
 
 KROKI = [
     dict(tytul='Przygotowanie formatek na stole', kamera=SO_KAM, nowe=[], opis=[
+        'STOP PRZED SKRĘCENIEM WS i SO — oklejenie dolnych krawędzi (Y=1511 mm, 1,68 mb H3710): '
+        'dokleić obrzeże ABS Egger H3710 ST12 23×0,8 mm (lub melaminę z klejem ~0,35 mm) na spody WSB-2 (300), SOB-1 (304), SOB-2 (304), WST (256), SOT (516) '
+        '(+ opcjonalnie obwód WSZ 0,84 mb). UWAGA na luz 2,0 mm pod sufitem (KU9-07): przymierzyć na sucho goły bok WSB-2/SOB-1 na płytkach; '
+        'jeśli luz < 1,5–2 mm, kleić ABS 0,8 mm tylko od przodu do 13 mm przed tyłem (z=13..304) albo zeszlifować ~0,8 mm z surowej góry.',
         'Sprawdzenie wycięć ręcznych (już wykonanych przez użytkownika): WSB-2 wycięcie U od tyłu (140 / R70 wokół Z=97), '
         'WST wycięcie 100 × 140 od prawej krawędzi (31 mm od góry), SOD wycięcie U otwarte OD TYŁU (170 / R85, środek 120 mm od tyłu — KU9-02!) '
         '+ podcięcie 25 × 25, SOP wycięcie U 170 od tyłu + podcięcie 25 × 25, SOT otwór Ø25 (X=2850, Y=2180).',

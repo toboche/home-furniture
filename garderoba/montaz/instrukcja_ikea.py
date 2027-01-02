@@ -935,14 +935,15 @@ STEPS = [
         hardware=['34× konfirmat 5×40 (5.15)', '2× T51.7601L (1B.6)', '2× T51.7601R (1B.7)', 'Ø3,5×15 (5.5b)', 'wałek T60.1125W (1B.3)'],
         tools=['wkretarka', 'hex', 'sciski', 'druk3d', 'pila'],
         bullets=[
+            '<strong>Zalecane oklejenie przed złożeniem (opcjonalnie):</strong> białe płyty <code>16 mm W960</code> przyszły bez okleiny — przed skręceniem możesz okleić białym obrzeżem z klejem pod żelazko (<code>Biały W960 / mat</code>, <code>19–22 mm</code>) <strong>WYŁĄCZNIE górne krawędzie (<code>+Y</code>)</strong> ścianek widocznych po wysunięciu: <code>2× S1B (490) + 2× S1C (492) + 2× S2B (590) + 2× S2C (834) = 4,81 mb</code>. <strong>ZAKAZ oklejania dolnych krawędzi boków <code>S1B</code>/<code>S2B</code></strong> (prowadnice <code>MOVENTO</code> wymagają dokładnie <code>13 mm</code> podcięcia dna!).',
             'Skręć poza garderobą obie białe skrzynki <code>16 mm</code> (<code>GD-SZ1</code>: <code>16 szt.</code>, <code>GD-SZ2</code>: <code>18 szt.</code>) używając <strong>WYŁĄCZNIE konfirmatów <code>5 × 40 mm</code> (<code>5.15</code>)</strong>. Wszystkie łby pod dnami <code>S1D</code>/<code>S2D</code> i na zewnątrz boków muszą być zlicowane na równo (prześwit <code>MOVENTO</code>!).',
             '<strong>Wariant Blum bez podcięć tyłu:</strong> w tylnej krawędzi dna <code>S1D</code> i <code>S2D</code> wywierć po <code>2× Ø6 × 10 mm</code> pod haki prowadnic — dokładnie <code>7 mm</code> nad spodem dna (<code>20 mm</code> nad dołem boków) i <code>11 mm</code> od wewnętrznego lica boków (użyj wzornika 3D <code>Blum T65.1000.02</code>).',
             'Przykręć sprzęgła <code>MOVENTO</code> lewe i prawe (<code>T51.7601L</code> <code>1B.6</code> + <code>T51.7601R</code> <code>1B.7</code>) pod przodem dna <code>16 mm</code> używając <strong>WYŁĄCZNIE krótkich wkrętów <code>Ø3,5 × 15 mm</code> (<code>5.5b</code>)</strong>.',
             'Dotnij piłą do metalu jeden wałek synchronizacji <strong><code>Blum T60.1125W</code> (<code>1B.3</code>)</strong> na dwa odcinki: <strong><code>267 mm</code></strong> (<code>SZ1</code>) oraz <strong><code>609 mm</code></strong> (<code>SZ2</code>) — razem <code>876 mm ≤ 1125 mm</code>.',
         ],
         tak_nie=(
-            'Do skrzynek <code>16 mm</code> używać WYŁĄCZNIE konfirmatów <strong><code>5 × 40 mm</code> (<code>5.15</code>)</strong> z licowaniem łbów oraz wkrętów <strong><code>Ø3,5 × 15 mm</code> (<code>5.5b</code>)</strong> pod sprzęgła <code>T51.7601L/R</code>.',
-            'NIE wkręcać konfirmatów <strong><code>7 × 50</code> (<code>1D.4</code>)</strong> w płytę <code>16 mm</code> (rozsadzą krawędź!); NIE używać <code>3,5 × 16</code> ani <code>4,0 × 16</code> pod sprzęgła (przebiją dno <code>16 mm</code>!).'
+            'Do skrzynek <code>16 mm</code> używać WYŁĄCZNIE konfirmatów <strong><code>5 × 40 mm</code> (<code>5.15</code>)</strong> z licowaniem łbów oraz wkrętów <strong><code>Ø3,5 × 15 mm</code> (<code>5.5b</code>)</strong> pod sprzęgła <code>T51.7601L/R</code>; ewentualną białą okleinę kleić tylko na <strong>górnych krawędziach (<code>+Y</code>)</strong>.',
+            'NIE oklejać dolnych krawędzi boków <code>S1B</code>/<code>S2B</code> (kolizja z <code>MOVENTO</code>!); NIE wkręcać konfirmatów <strong><code>7 × 50</code> (<code>1D.4</code>)</strong> w płytę <code>16 mm</code> (rozsadzą krawędź!); NIE używać <code>3,5 × 16</code> ani <code>4,0 × 16</code> pod sprzęgła (przebiją dno <code>16 mm</code>!).'
         ),
     ),
     dict(

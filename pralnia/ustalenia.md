@@ -368,3 +368,9 @@ Sekcja B audytu v3 (bramki w kalkulatorze meble.pl) jest w `zamowienie.md`; Sekc
   - przy zawiasach `71B3590` (`1C.1`) **odrzucić dołączone prowadniki fasolkowe `173L6100`** i zamontować **mimośrodowe `173H7100` (`1B.5`)** (a na `PR-F6` `2× 173H7130` `3 mm` z `1B.4`) wkrętami **`Ø4,0 × 16 mm`** (`5.4`);
   - ręczne nawierty Wariantu B (`PR-KP1`, `PR-KP2`, `PR-KP3`, `PR-LF6`): `12× Ø8` wiercić na `20 mm`, a `13× Ø4 × 35` transferować wiertłem `Ø4 mm` przez fabryczne otwory CNC `Ø5` partnerów **ZANIM** rozwiercisz je do `Ø7` wiertłem stopniowym `Maro 7×50`;
   - boki `36 mm` (`PR-L2B-2 ↔ PR-NWB-1`, `PR-NWB-2 ↔ PR-KB3`) skręcać złączami `Ø8/M6 30–38 mm` (`1D.12`); magnesy `Ø10 × 3` w `PR-KT1A/B/C` wklejać kroplą `Mamuta` (nie `Wikolem`!) w gniazda wyfrezowane frezem prostym `Ø10 mm`; pustak za `PR-PB2`/`PR-PB3` wiercić **bez udaru** wiertłem `Bosch CYL-9 Ø8 × 250` (`6.3`) i kotwić `DuoPower 8×65` + `Domax CPW 6×100 TX30` pełny gwint + podkładki `M6 DIN 9021`; dobijać wyłącznie **białą** stroną młotka `Yato YT-4601`.
+
+## 2027-01-02 – uzupełnienie okleiny dolnych krawędzi szafki wiszącej nad suszarką (`PR-NWB-1`, `PR-NWB-2`)
+- Audyt widocznych krawędzi we wszystkich `4` pomieszczeniach (`wspolne/zasady.md`): wszystkie `6` formatek stojących na kafelkach (`L1B1`, `L1B2`, `L1T`, `KB1`, `PB1`, `PT1`) ma już okleinę dolną `ABS 0,8 mm`.
+- **Wykryty brak na szafce wiszącej nad suszarką (`Y = 1743 mm`, `30 mm` widocznej szczeliny nad suszarką na wysokości oczu):** dolne krawędzie boków **`PR-NWB-1` i `PR-NWB-2`** (`2 × 635 mm =` **`1,27 mb`**; ew. `+ 570 mm` spód pleców `PR-NWT` = `1,84 mb` + opcjonalnie krawędzie klapek `KT1A/B/C`).
+- **Plan:** przed montażem szafki `NW` dokupić `5 mb` obrzeża **`Egger U702 ST9 Kaszmir`** (`22/23 mm`, z klejem pod żelazko lub `ABS 23 × 0,8 mm` na klej kontaktowy; w pralni nad `NW` jest duży zapas luzu do sufitu).
+

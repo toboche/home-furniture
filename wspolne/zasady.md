@@ -12,7 +12,7 @@ w swoim `ustalenia.md` (tam jest źródło prawdy dla pomieszczenia).
 - Płyta Egger 18 mm cięta na wymiar w centrum.meble.pl (w pralni: U702 ST9 Kaszmir na wszystkie elementy, od 2026-11-19; wcześniej W1200 ST9 Biały porcelanowy).
   Inna grubość (np. 16 mm na boki skrzynek szuflad) tylko tam, gdzie wymaga tego okucie; osobna lista formatek.
 - Zamówienie: wszystkie elementy z nawiertami. Wymiary formatek podawane z okleiną.
-- Okleina: fronty bezspoinowa 1 mm, pozostałe widoczne krawędzie ABS.
+- Okleina: fronty bezspoinowa 1 mm, pozostałe widoczne krawędzie ABS. **Każdy element musi być oklejony z każdej strony widocznej podczas normalnego użytkowania** — dotyczy to nie tylko krawędzi przednich (`+Z`), lecz także: **(a)** dolnych krawędzi (`-Y`) boków i pleców szafek wiszących / podwieszanych (nad blatem, nad pralką/suszarką, bez pełnego dna nakładanego), **(b)** krawędzi w szczelinach dylatacyjnych `≥ 2 mm` i uskokach między modułami, **(c)** bocznych krawędzi przy drzwiach i zakończeniach zabudowy, **(d)** górnych krawędzi (`+Y`) ścianek wewnętrznych skrzynek szuflad widocznych po wysunięciu (bez oklejania dolnych krawędzi boków szuflad pod prowadnice `MOVENTO`), oraz **(e)** wszystkich dolnych krawędzi stojących na kafelkach/podłodze (ochrona przed wilgocią). Nigdy nie zostawiać surowej płyty wiórowej na ekspozycji wzrokowej ani nad źródłami pary/wody.
 - Kalkulator sklepu wierci Ø5 w powierzchni i Ø4 w krawędzi; Ø7 w powierzchni nie do zamówienia,
   otwory pod konfirmaty poszerza się samodzielnie. Puszki zawiasów Ø35 wybierane w kalkulatorze (szablony frontów).
 - Otwory większe (np. kratka, gniazdko) wycina się samodzielnie; sklep robi tylko nawiert środka Ø5 x 5.
@@ -30,4 +30,4 @@ w swoim `ustalenia.md` (tam jest źródło prawdy dla pomieszczenia).
 2. Wizualizacja pustego pokoju, potrzeby, koncepcja.
 3. Konstrukcja w `model.js`, reguły w `reguly.py`, przeliczenie `python3 wspolne/pipeline/run.py NAZWA`.
 4. Zestawienie okuć, instrukcja montażu.
-5. Ręczna, niezależna weryfikacja wymiarów i składania przed zamówieniem; drobne poprawki od razu w modelu i ustaleniach.
+5. Ręczna, niezależna weryfikacja wymiarów i składania przed zamówieniem — **w tym obowiązkowy audyt wszystkich `4` wąskich krawędzi każdej formatki w modelu 3D (`-Y`, `+Y`, `±X`, `±Z`) pod kątem ekspozycji wzrokowej (szczeliny `≥ 2 mm`, spody szafek wiszących, góry skrzynek szuflad) i wilgoci**; drobne poprawki od razu w modelu i ustaleniach.

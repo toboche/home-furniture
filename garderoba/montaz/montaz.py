@@ -35,6 +35,8 @@ KROKI = [
         'Zdjąć lub osłonić oczko w suficie (L1=1131, L2=1000).']),
     dict(tytul='Skrzynki szuflad GD-SZ1 i GD-SZ2 (16 mm, poza garderobą)', kamera=SZ_KAM,
          nowe=['S1B-', 'S1D:', 'S1C-', 'S2B-', 'S2D:', 'S2C-'], opis=[
+        'Zalecane oklejenie przed złożeniem (opcjonalnie): białe płyty 16 mm W960 są bez okleiny — można okleić białym obrzeżem z klejem '
+        '(4,81 mb) WYŁĄCZNIE górne krawędzie (+Y) ścianek S1B-1/2, S1C-1/2, S2B-1/2, S2C-1/2. ZAKAZ oklejania dolnych krawędzi boków S1B/S2B pod MOVENTO (13 mm podcięcia)!',
         'Składane na rozgrzewkę poza garderobą z 10 białych formatek 16 mm W960 SM: WYŁĄCZNIE konfirmaty 5 × 40 mm (5.15, 34 szt.) '
         'z licowaniem łbów pogłębiaczem 10,4 mm (6.5b) — NIE używać konfirmatów 7 × 50 (1D.4)!',
         'Wariant Blum bez podcięć tyłu (czoło i tył na dnie): wywiercić 2× Ø6 × 10 mm w tylnej krawędzi dna (7 mm nad spodem dna / 20 mm nad dołem boków, '

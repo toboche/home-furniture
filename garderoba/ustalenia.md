@@ -326,3 +326,9 @@ USTALENIA Z KALKULATORA:
   - sprzęgła `MOVENTO T51.7601L/R` (`1B.6/1B.7`) przykręcać do dna `16 mm` **wyłącznie krótkimi wkrętami `Ø3,5 × 15 mm` (`5.5b`)** (NIE `3,5 × 16` ani `4,0 × 16`!);
   - fronty szuflad `GD-F3`/`GD-F4` przykręcać od środka skrzynki `16 mm` **wkrętami podkładkowymi/talerzykowymi `Ø4,0 × 30 mm` (`5.6b`) z podkładkami poszerzanymi `M4 DIN 9021` (`5.12`)** (NIE stożkowymi `4 × 30` z `5.6a`!);
   - do drzwi `GD-F1`/`GD-F2` założyć prowadniki **mimośrodowe `173H7100` (`1B.5`)** wkrętami `Ø4,0 × 16 mm` (nie używać fasolkowych `173L6100` z paczki `1C.1` pralni!), długie `TIP-ON 956A1004` (`1E.1`) rozsunąć w przegrodzie `GD-GNP` w pionie o **`ΔY ≥ 30 mm`**; rozety drążków `Shop Line` przykręcać wkrętami `Ø3,5 × 16 mm` (`5.5a`) zamiast krótkich wkrętów z woreczka; kotwić do ściany `DuoPower 8×65` + `Domax CPW 6×100` pełny gwint + `M6 DIN 9021` przez podkładki `PETG 5 mm`.
+
+## 2027-01-02 – weryfikacja oklejania korpusów `18 mm` (100% OK) i opcjonalne oklejenie górnych krawędzi białych szuflad `16 mm W960`
+- **Korpusy kaszmirowe `18 mm U702 ST9` (`N, GN, L, GL, NO-1/2`):** audyt 3D (`wspolne/zasady.md`) potwierdził **100% oklejenia każdej widocznej krawędzi i wszystkich dolnych krawędzi na podłodze** (`GN` i `GL` stoją bez szczeliny na pełnych wieńcach `NW` i `LW`). Korpusy `18 mm` można składać od razu.
+- **Białe skrzynki szuflad `16 mm W960` (`GD-SZ1` i `GD-SZ2`):** zamówione bez okleiny — po wysunięciu szuflady od góry widać surowy wiór na **górnych krawędziach (`+Y`) 4 ścianek skrzynki**: `2× S1B (490)` + `2× S1C (492)` + `2× S2B (590)` + `2× S2C (834)` = **`4,81 mb`**.
+- **Zalecenie:** przed złożeniem skrzynek dokupić rolkę (`10 mb`) białego obrzeża z klejem pod żelazko (`Biały W960 / biały mat`, `19–22 mm`) i okleić **WYŁĄCZNIE górne krawędzie (`+Y`)**. **ZAKAZ oklejania dolnych krawędzi boków `S1B`/`S2B`** (prowadnice `Blum MOVENTO` wymagają dokładnie `13 mm` podcięcia dna!).
+
