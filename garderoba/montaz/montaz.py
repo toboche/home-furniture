@@ -25,8 +25,8 @@ KROKI = [
     dict(tytul='Przygotowanie formatek i otworów', kamera=ALL_KAM, nowe=[], opis=[
         'Segregacja wspólnej dostawy 21850722: 92 szt. kaszmirowych 18 mm U702 ST9 = 56 szt. pralni (PR-, w tym 2 zapasowe fronty PR-F8 i PR-F10 bez zawiasów — odłożyć!) '
         'oraz 36 szt. garderoby (GD-: korpusy N, GN, L, GL i 4 fronty GD-F1..GD-F4); 10 szt. białych 16 mm W960 SM bez okleiny = WYŁĄCZNIE skrzynki szuflad GD-SZ1 i GD-SZ2!',
-        'Poszerzenie przelotowych Ø5 → Ø7 (Maro 7 × 50 z 6.5a) + fazownik 10,4 mm (6.5b) wyłącznie w 10 formatkach N i GN (117×): '
-        'N (85×): NB-1 21× (od zewn.), NB-2 15× (od zewn.), NP 18× (12× prawa + 6× lewa), NT 24× (od ściany), NW 7× (od góry); '
+        'Poszerzenie przelotowych Ø5 → Ø7 (Maro 7 × 50 z 6.5a) + fazownik 10,4 mm (6.5b) wyłącznie w 10 formatkach N i GN (111×): '
+        'N (79×): NB-1 21× (od zewn.), NB-2 15× (od zewn.), NP 12× wyłącznie na prawym licu (+X; 6× otworów na lewym licu -X dla NS-4/5 POMINĄĆ — zasłonięte przez NS-1/2!), NT 24× (od ściany), NW 7× (od góry); '
         'GN (32×): GNB-1 8×, GNB-2 8×, GND 7× (od dołu), GNG 7× (od góry), GNT 2× (od ściany). '
         'NIE poszerzać 34× Ø5 w białych skrzynkach 16 mm (S1/S2 — konfirmaty 5 × 40, tylko lekkie sfazowanie łba!) ani środków Ø5×5 w LB2/GLB1, pilotów Ø3 i krawędzi Ø4!',
         'Wycięcia narożników wokół gzymsu/rury: LB1 (184 × 335) i LB2 (129 × 335). Otwór Ø127 mm w GLB1: uwaga na trzpień HEX 11 mm '
@@ -46,10 +46,10 @@ KROKI = [
         'Dociąć wałek synchronizacji Blum T60.1125W (1B.3): 267 mm dla SZ1 oraz 609 mm dla SZ2 (razem 876 mm ≤ 1125 mm).']),
     dict(tytul='Korpus dolny N (na wprost, 0–2120)', kamera=N_KAM,
          nowe=['NB-1:', 'NB-2:', 'NP:', 'NT:', 'NW:', 'NS-', 'NK:'], ukryj=UKRYJ_SZ, opis=[
-        'Skręcić na środku pustego pokoju na konfirmatach 7 × 50 mm (1D.4, 85 szt.), postawić (przekątna boku 2197 < sufit 2586) '
-        'i dosunąć do ściany tylnej z twardymi podkładkami dystansowymi 5 mm PET-G (ODS=5 mm; luz 3 mm do pionu, 4 mm do prawej ściany).',
-        'Zakotwić przez plecy NT przez podkładki 5 mm: Fischer DuoPower 8 × 65 (5.1) + wkręty z pełnym gwintem Domax CPW 6,0 × 100 TX30 (5.2a) '
-        '+ podkładki M6 DIN 9021 (5.2b).',
+        'Skręcić na środku pustego pokoju na 79× konfirmat 7 × 50 mm (1D.4; zamiast 85 szt.) + 4–6× komandorek Kaszmir U702 (1D.9 + Ø3,5×15 z 5.5b) pod NS-4 i NS-5 przy NP.',
+        'KOLEJNOŚĆ NA NP (KOLIZJA NS-1/NS-4 i NS-2/NS-5): najpierw przykręcić do NP lewą połowę (NS-1, NS-2, NS-3, NK = 12× konfirmat od prawego lica +X), licując na płasko (-0,5 mm) 6 łbów NS-1 i NS-2, bo przykryją je krawędzie NS-4/NS-5!',
+        'NS-4 i NS-5 (bok przesunięty 25 mm od okleiny skierować do NP, bok symetryczny 50 mm do NB-2): przykręcić konfirmatami do NB-2 (3+3) i NT (3+3); 6 zablokowanych konfirmatów w NP pominąć i podeprzeć półki od spodu przy NP po 2–3× komandorkami Kaszmir 1D.9 (~160 i ~430 mm od tyłu, poza osłoną NO-2 i otworami Ø4×35).',
+        'Postawić (przekątna boku 2197 < sufit 2586), dosunąć do ściany tylnej z twardymi podkładkami dystansowymi 5 mm PET-G (ODS=5 mm; luz 3 mm do pionu, 4 mm do prawej ściany) i zakotwić przez NT: Fischer DuoPower 8 × 65 (5.1) + Domax CPW 6,0 × 100 TX30 (5.2a) + M6 DIN 9021 (5.2b).',
         'Nakleić 6× zaślepki ABS 14 mm Kaszmir 5981 BS (1D.6) na 6 widocznych łbów konfirmatów w przegrodzie NP (połączenia NP → NK i NP → NS-3).']),
     dict(tytul='Korpus górny GN (2120–2582, PRZED korpusem L!)', kamera=GN_KAM,
          nowe=['GNB-1:', 'GNB-2:', 'GND:', 'GNG:', 'GNP:', 'GNT:'], ukryj=UKRYJ_SZ, opis=[

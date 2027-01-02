@@ -19,7 +19,7 @@ w swoim `ustalenia.md` (tam jest źródło prawdy dla pomieszczenia).
 
 ## Konstrukcja
 - Moduły korpusów stykają się bez przerw; fronty mają 3 mm odstępu między sobą.
-- Złącza korpusu: konfirmaty 7 x 50, łby wpuszczone na równo z licem; zaślepki w kolorze płyty tylko na widocznych łbach.
+- Złącza korpusu: konfirmaty 7 x 50, łby wpuszczone na równo z licem; zaślepki w kolorze płyty tylko na widocznych łbach. **Zakaz projektowania przelotowych konfirmatów z obu stron w tę samą przegrodę `18 mm` dla dwóch półek na tej samej wysokości** — pierwsza zamontowana półka fizycznie zasłania otwory wejściowe konfirmatów drugiej półki, więc samo przesunięcie otworów w osi głębokości `Z` nie rozwiązuje problemu (stosować mijankę wysokości, mimośrody `Minifix` z kołkami, podpórki albo łączniki od spodu).
 - Plecy z tej samej płyty 18 mm, wpuszczone między boki, równo z tylną krawędzią.
 - Fronty 18 mm, nakładane. Zawiasy Blum CLIP top BLUMOTION (soft-close), puszka Ø35 22,5 mm od krawędzi frontu.
 - Wysokie szafki: pod sufitem luz na wsunięcie modułu (w pralni projekt 3 mm poniżej najniższego punktu sufitu).
@@ -30,4 +30,4 @@ w swoim `ustalenia.md` (tam jest źródło prawdy dla pomieszczenia).
 2. Wizualizacja pustego pokoju, potrzeby, koncepcja.
 3. Konstrukcja w `model.js`, reguły w `reguly.py`, przeliczenie `python3 wspolne/pipeline/run.py NAZWA`.
 4. Zestawienie okuć, instrukcja montażu.
-5. Ręczna, niezależna weryfikacja wymiarów i składania przed zamówieniem — **w tym obowiązkowy audyt wszystkich `4` wąskich krawędzi każdej formatki w modelu 3D (`-Y`, `+Y`, `±X`, `±Z`) pod kątem ekspozycji wzrokowej (szczeliny `≥ 2 mm`, spody szafek wiszących, góry skrzynek szuflad) i wilgoci**; drobne poprawki od razu w modelu i ustaleniach.
+5. Ręczna, niezależna weryfikacja wymiarów i składania przed zamówieniem — **w tym obowiązkowy audyt wszystkich `4` wąskich krawędzi każdej formatki w modelu 3D (`-Y`, `+Y`, `±X`, `±Z`) pod kątem ekspozycji wzrokowej (szczeliny `≥ 2 mm`, spody szafek wiszących, góry skrzynek szuflad) i wilgoci oraz sprawdzenie dostępności wkręcania każdego konfirmatu w kolejności składania (brak zasłonięcia lica wejściowego przez inną formatkę tego samego modułu)**; drobne poprawki od razu w modelu i ustaleniach.
